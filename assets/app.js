@@ -219,13 +219,26 @@
     $$("[data-reveal]").forEach(function (el) { observer.observe(el); });
   }
 
-  /* ---- Copy email ----------------------------------------------------- */
+  /* ---- Copy buttons, print --------------------------------------------- */
 
   function initCopyButtons() {
     $$("[data-copy]").forEach(function (button) {
       button.addEventListener("click", function () {
         copyText(button.getAttribute("data-copy")).then(function (ok) { flashCopied(button, ok); });
       });
+    });
+    $$("[data-copy-from]").forEach(function (button) {
+      var source = document.getElementById(button.getAttribute("data-copy-from"));
+      if (!source) return;
+      button.addEventListener("click", function () {
+        copyText(source.textContent.replace(/\s*$/, "\n")).then(function (ok) { flashCopied(button, ok); });
+      });
+    });
+  }
+
+  function initPrint() {
+    $$("[data-print]").forEach(function (button) {
+      button.addEventListener("click", function () { window.print(); });
     });
   }
 
@@ -316,7 +329,7 @@
       });
     });
 
-    var requested = /[?&]track=(0[1-4])(?:&|$)/.exec(window.location.search);
+    var requested = /[?&]track=(0[1-5])(?:&|$)/.exec(window.location.search);
     if (requested) selectTrack(requested[1]);
 
     update();
@@ -409,7 +422,7 @@
       });
     }
 
-    var requested = /[?&]track=(0[1-4]|custom)(?:&|$)/.exec(window.location.search);
+    var requested = /[?&]track=(0[1-5]|custom)(?:&|$)/.exec(window.location.search);
     if (requested) {
       var radio = $('input[data-track="' + requested[1] + '"]', form);
       if (radio) radio.checked = true;
@@ -438,6 +451,7 @@
     initTabs();
     initReveal();
     initCopyButtons();
+    initPrint();
     initScoping();
     initOrder();
   }

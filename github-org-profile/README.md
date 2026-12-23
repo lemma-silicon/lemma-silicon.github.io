@@ -8,6 +8,36 @@
 
 Lemma Silicon finds what a passing testbench misses, with formal proof, mutation analysis and reproducible cloud OpenROAD runs, built to run inside your own cloud perimeter. The work complements commercial EDA flows with open-toolchain infrastructure.
 
+## lemma-gate v0.2.0
+
+[**lemma-gate**](https://github.com/lemma-silicon/lemma-gate) is our open-source formal gate, MIT-licensed. It proves your SystemVerilog assertions, shows that each one can trigger, and grades them on injected faults that their author did not see.
+
+```yaml
+on: pull_request
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lemma-silicon/lemma-gate@v0.2.0
+```
+
+Add a [`lemma.yaml`](https://github.com/lemma-silicon/lemma-gate#configuration) that names your RTL and assertions.
+
+### Flagship benchmark: OpenTitan `tlul_adapter_sram`
+
+Unmodified third-party RTL, one sealed run, a secret held-out split. **The gate verdict is FAIL**, and we publish it as it is.
+
+| Check | Result |
+| --- | --- |
+| Assertions proven without a bound | 47 / 47 |
+| Covers and triggers reached | 61 / 61 |
+| Tuning mutants killed | 74 / 109 (67.9%, threshold 80%) |
+| Held-out mutants killed | 41 / 72 (56.9%, threshold 80%) |
+| Held-out survivors proven equivalent, after the seal | 28 of 31 |
+
+The assertions were written by a language model, and this is not a clean blind result: read the [methodology](https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md) with the [report](https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md). CI repeats the grade on x64 Linux. OpenTitan is a third-party project, and no endorsement is implied.
+
 ## Services
 
 | Track | Scope | Typical duration | Indicative fee (USD) |
@@ -16,13 +46,15 @@ Lemma Silicon finds what a passing testbench misses, with formal proof, mutation
 | [02 · Formal equivalence and CI/CD hardening](https://lemmasilicon.dev/engagements.html#formal-ci) | Proofs and fail-closed gates in CI | 2–4 weeks | $2,500 – $5,000 |
 | [03 · Open-PDK physical sign-off and shuttle prep](https://lemmasilicon.dev/engagements.html#physical-signoff) | SKY130, layer-by-layer L1–L5 report | 1–3 weeks | $1,500 – $3,500 |
 | [04 · Zero-Trust BYOC infrastructure](https://lemmasilicon.dev/engagements.html#byoc) | The verification stack in your AWS, GCP or Modal account | 2–3 weeks | $3,000 – $6,000 |
+| [05 · Agentic SVA synthesis and commercial-portable collateral](https://lemmasilicon.dev/engagements.html#agentic-sva) | Graded `bind` assertions beside your VCS, Xcelium or Questa regression | 1–2 weeks | $1,800 – $3,800 |
 
-The compatibility screen is $0, with a written answer within 48 business hours. A $600 single-module pilot is credited toward a full sprint. [Q1 2027 Founding Design Partner slots](https://lemmasilicon.dev/engagements.html#design-partner) carry a 40% reduction.
+The compatibility screen is $0, with a written answer within 2 business days. A $600 single-module pilot is credited toward a full sprint. [Q1 2027 Founding Design Partner slots](https://lemmasilicon.dev/engagements.html#design-partner) carry a 40% reduction on Tracks 01–05. We reply within 1 business day, from a base in UTC+6, with scheduled overlap windows for EU, UK and US teams.
 
 ## Public work
 
 Independent technical contributions. No endorsement by any project or maintainer is implied.
 
+- **lemma-gate v0.2.0:** [record and limits](https://lemmasilicon.dev/evidence.html#lemma-gate), and the [OpenTitan record](https://lemmasilicon.dev/evidence.html#opentitan).
 - **Machdyne open hardware:** [machdyne/angst #1](https://github.com/machdyne/angst/pull/1), a health-test fix in a random-number core. Merged.
 - **OpenHW ecosystem:** [cv32e20-dv #80](https://github.com/openhwfoundation/cv32e20-dv/pull/80), bind-based SymbiYosys checks for the CV32E20 decoder and CSRs. Open and in review.
 - **AXI-Lite verification sample:** [reports with their limits](https://github.com/lemma-silicon/rtl-verification-sample-axi), including the CV32E20 formal case study.

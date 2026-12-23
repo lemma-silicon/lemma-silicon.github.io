@@ -162,7 +162,7 @@
         <div data-reveal>
           <p class="kicker">Why verification matters</p>
           <h2 id="why-title">A passing testbench is not proof.</h2>
-          <p>In our public AXI-Lite sample, all 30 regression executions passed. We then injected 31 faults into the design on purpose. The regression caught 30. <strong>One survived</strong>, and the formal properties did not catch it either.</p>
+          <p>In our first public AXI-Lite sample, all 30 regression executions passed. We then injected 31 faults into the design on purpose. The regression caught 30. <strong>One survived</strong>, and the formal properties did not catch it either.</p>
           <p>A green result tells you that nothing you tested failed. It cannot tell you what you never tested. We measure that gap in your block and show it to you, with the command to reproduce it.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/order.html?track=01">Order a mutation diagnostic <span aria-hidden="true">→</span></a>
@@ -213,12 +213,59 @@
     </div>
   </section>
 
+  <section class="section" id="lemma-gate" aria-labelledby="gate-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Live · open source · MIT</p>
+        <h2 id="gate-title">lemma-gate v0.2.0: the gate we use, free to run yourself.</h2>
+        <p>A GitHub Action and command-line tool that asks two questions about a block and its assertions. Do they hold? Would they notice if the design were wrong?</p>
+      </div>
+      <div class="gate-grid">
+        <div data-reveal>
+          <div class="snippet">
+            <div class="snippet-head"><span>.github/workflows/formal.yml</span><button class="btn btn--sm" type="button" data-copy-from="gate-yaml"><span data-copy-label>Copy YAML</span></button></div>
+            <pre id="gate-yaml" tabindex="0" aria-label="GitHub Actions workflow that runs lemma-gate">on: pull_request
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lemma-silicon/lemma-gate@v0.2.0</pre>
+          </div>
+          <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.2.0 record</a>
+          </div>
+        </div>
+        <div class="gate-stats" data-reveal>
+          <div class="stat"><p class="stat-label">Test suite</p><p class="stat-value">157 passed</p><p>In CI at the release commit; 1 skipped.</p></div>
+          <div class="stat"><p class="stat-label">Formal proofs</p><p class="stat-value">17</p><p>Assertions proven for unbounded time.</p></div>
+          <div class="stat"><p class="stat-label">Reachability</p><p class="stat-value">22/22</p><p>Covers and triggers reached.</p></div>
+          <div class="stat"><p class="stat-label">Tuning kills</p><p class="stat-value">31/36</p><p>Proven: the other 5 change no valid output.</p></div>
+          <div class="stat"><p class="stat-label">Held-out kills</p><p class="stat-value">23/23</p><p>Mutants kept out of the tuning set.</p></div>
+          <div class="stat"><p class="stat-label">Replay</p><p class="stat-value">Identical</p><p>Same inputs and tools, same bytes.</p></div>
+        </div>
+      </div>
+      <p class="small text-2 mt">Proof and mutation figures above are for the AXI-Lite reference block in the repository, which is our own small design.</p>
+      <!-- OPENTITAN_SUMMARY: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="card mt" data-reveal>
+        <span class="status status--fail">Gate verdict: FAIL</span>
+        <h3>Flagship benchmark: OpenTitan <code>tlul_adapter_sram</code></h3>
+        <p>Third-party RTL, unmodified, graded once under a secret split. Assertions: 47/47 proven. Covers and triggers: 61/61 reached. Held-out faults: 41 of 72 mutants killed, against a threshold of 80%. After the seal, 28 of the 31 held-out survivors were proven equivalent to the design. We publish the verdict as it is, and x64 Linux CI repeats it. The assertions were written by a language model, and this is not a clean blind result.</p>
+        <a class="card-link" href="/evidence.html#opentitan">Read the OpenTitan record and its limits <span aria-hidden="true">→</span></a>
+      </div>
+      <!-- /OPENTITAN_SUMMARY -->
+      <p class="note" data-reveal><strong>What the grade means.</strong> Held-out grading catches assertions that were fitted to the visible mutants. It does not catch assertions that copy the RTL, because those kill mutants in both sets. The guard against that is a spec-first checker that sees only the ports, so it has no internal signal to restate. SVA portability is checked statically against IEEE 1800; it has not been executed on commercial simulator or formal licenses.</p>
+    </div>
+  </section>
+
   <section class="section" id="engagements" aria-labelledby="engagements-title">
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="kicker">Services</p>
         <h2 id="engagements-title">Choose what you need. We scope it in writing.</h2>
-        <p>A focused diagnostic, a hardening sprint, a physical sign-off run or a deployment in your own cloud.</p>
+        <p>A focused diagnostic, a hardening sprint, a physical sign-off run, a deployment in your own cloud, or assertions for the commercial flow you already have.</p>
       </div>
 
       <div class="grid grid-2">
@@ -282,6 +329,21 @@
             <a class="card-link" href="/engagements.html#byoc">Full scope<span class="visually-hidden"> of track 04</span></a>
           </div>
         </article>
+        <article class="card svc svc--wide" data-reveal>
+          <div class="svc-head"><svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 8c-5 0-5 3-5 8s0 8-5 8c5 0 5 3 5 8s0 8 5 8M32 8c5 0 5 3 5 8s0 8 5 8c-5 0-5 3-5 8s0 8-5 8"/><path class="accent" d="M17 24.5l5 5 9.5-11"/></svg><span class="svc-badge">Beside VCS, Xcelium or Questa</span></div>
+          <ul class="meta-row"><li>Track 05</li><li>1–2 weeks</li><li>Fixed-scope hybrid</li></ul>
+          <h3>Agentic Formal SVA Synthesis &amp; Commercial-Portable Collateral</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>DV teams with a commercial regression who want graded assertions without giving up license seats.</dd>
+            <dt>You receive</dt>
+            <dd>Portable IEEE 1800 <code>bind</code> SVA, JasperGold and Questa starter scripts, and a joint gap report.</dd>
+          </dl>
+          <div class="svc-foot">
+            <a class="btn btn--primary btn--sm" href="/order.html?track=05">Order this <span aria-hidden="true">→</span></a>
+            <a class="card-link" href="/engagements.html#agentic-sva">Full scope<span class="visually-hidden"> of track 05</span></a>
+          </div>
+        </article>
       </div>
       <p class="help-line" data-reveal>Not sure which one fits? <a href="/order.html?track=custom">Describe your problem and we will suggest a track.</a></p>
     </div>
@@ -296,7 +358,7 @@
       </div>
       <ol class="steps">
         <li data-reveal><span class="step-num">1</span><h3>Send your brief</h3><p>Built in your browser and sent from your own email. No confidential files, and no payment on this site.</p></li>
-        <li data-reveal><span class="step-num">2</span><h3>We check the fit</h3><p>A non-confidential screen of your block, language and tool flow, written up within 48 business hours.</p></li>
+        <li data-reveal><span class="step-num">2</span><h3>We check the fit</h3><p>A non-confidential screen of your block, language and tool flow, written up within 2 business days.</p></li>
         <li data-reveal><span class="step-num">3</span><h3>You approve the scope</h3><p>Mutual NDA, access boundary and a statement of work with milestones and acceptance criteria.</p></li>
         <li data-reveal><span class="step-num">4</span><h3>We deliver evidence</h3><p>Findings, manifests and reproduction commands, with a walkthrough of what passed and what did not.</p></li>
       </ol>
@@ -496,8 +558,8 @@
         </div>
 
         <div class="tabpanel" role="tabpanel" id="panel-mutation" aria-labelledby="tab-mutation" tabindex="0">
-          <h3>Mutation &amp; Formal Audit · AXI-Lite interconnect</h3>
-          <p>A public methodology sample on third-party open-source RTL (<code>alexforencich/verilog-axi</code>) at a pinned commit.</p>
+          <h3>Mutation &amp; Formal Audit · archived AXI-Lite sample</h3>
+          <p>A public methodology sample on third-party open-source RTL (<code>alexforencich/verilog-axi</code>, since deprecated upstream) at a pinned commit.</p>
           <div class="mini-stats">
             <div><b>30/31</b><span>Injected mutations detected</span></div>
             <div><b>40/40</b><span>ABC PDR assertions proven</span></div>
@@ -555,10 +617,10 @@
           <a class="card-link" href="/evidence.html#axi-lite">Read the results <span aria-hidden="true">→</span></a>
         </article>
         <article class="card record-card" data-reveal>
-          <span class="status status--na">Planned</span>
-          <h3>Coming Open-Source Tool</h3>
-          <p><code>lemma-gate</code>, a GitHub Action aimed at a 2-minute CI verification pass on public Verilog and SystemVerilog repositories. Not yet released.</p>
-          <a class="card-link" href="https://github.com/lemma-silicon" rel="noopener">Follow the organization <span aria-hidden="true">→</span></a>
+          <span class="status status--pass">Released</span>
+          <h3>lemma-gate v0.2.0</h3>
+          <p>Our formal gate as a GitHub Action and command-line tool: proofs, reachability and held-out mutation grading, with a replayable attestation.</p>
+          <a class="card-link" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-silicon/lemma-gate <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -573,7 +635,7 @@
       <div class="faq" data-reveal>
         <details><summary>Do you need our RTL to give an answer?</summary><p>No. The first screen uses non-confidential details only: the kind of block, the language, the approximate size and your milestone.</p></details>
         <details><summary>What does it cost?</summary><p>The compatibility screen is $0. Indicative fees run from $1,200 to $6,000 by service, with a $600 single-module pilot. The exact fee is written into the statement of work, which you approve before any work starts. See the <a href="/engagements.html#pricing">pricing bands</a>.</p></details>
-        <details><summary>We already use VCS, Xcelium or Questa. Can you work with us?</summary><p>Yes, alongside them. Our open-toolchain verification, formal and mutation work is complementary to commercial UVM and sign-off flows. Commercial tools, vendor primitives and encrypted IP are scoped as agreed changes.</p></details>
+        <details><summary>We already use VCS, Xcelium or Questa. Can you work with us?</summary><p>Yes, alongside them. Our open-toolchain verification, formal and mutation work is complementary to commercial UVM and sign-off flows, and <a href="/engagements.html#agentic-sva">Track 05</a> is built for that case. Commercial tools, vendor primitives and encrypted IP are scoped as agreed changes.</p></details>
         <details><summary>Can our code stay inside our own cloud?</summary><p>That is what the BYOC track is designed for: the runners work inside your AWS, GCP or Modal account, and you can revoke our access.</p></details>
         <details><summary>What if you find nothing wrong?</summary><p>The report says so, together with what was checked, under which assumptions and what was not covered. That is still useful evidence for a review.</p></details>
         <details><summary>Can you guarantee a chip with no bugs?</summary><p>No honest team can. We state exactly what was proven, what was tested and where each claim stops.</p></details>

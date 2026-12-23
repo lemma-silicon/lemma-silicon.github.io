@@ -549,6 +549,7 @@ tr.group-start > * { border-top: 1px solid var(--border-strong); }
 .status--pass::before { content: "\2713"; }
 .status--fail { color: var(--fail); background: var(--fail-soft); border-color: var(--fail); }
 .status--fail::before { content: "\2715"; }
+.card > .status--fail + h3 { margin-top: 12px; }
 .status--gate { color: var(--amber-text); background: var(--amber-soft); border-color: var(--amber); }
 .status--gate::before { content: "!"; }
 .status--pending { color: var(--amber-text); background: var(--amber-soft); border-color: var(--amber); }
@@ -1002,7 +1003,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .order-form legend + * { clear: both; }
 .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pick-item { position: relative; display: block; }
-.pick-item--wide { grid-column: 1 / -1; }
 .pick-item input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .pick-body { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
 .pick-body .svc-icon { width: 38px; height: 38px; margin-bottom: 6px; }
@@ -1033,6 +1033,37 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .prose ul { color: var(--text-2); }
 
 .dock { display: none; }
+
+/* lemma-gate ---------------------------------------------------------------- */
+
+.gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.gate-grid > * { min-width: 0; }
+.gate-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gate-stats .stat { padding: 16px 18px; }
+.gate-stats .stat-label { margin-bottom: 8px; }
+.gate-stats .stat-value { font-size: 1.5rem; }
+.snippet { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; margin-bottom: 14px; }
+.snippet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.snippet-head span:first-child { font: 500 0.76rem var(--font-mono); color: var(--text-2); overflow-wrap: anywhere; }
+.snippet-head .btn { flex: none; }
+.snippet pre { margin: 0; padding: 18px; font: 400 0.82rem/1.8 var(--font-mono); overflow-x: auto; }
+.snippet pre:focus-visible { outline-offset: -3px; }
+.svc--wide { grid-column: 1 / -1; }
+.partner > ul { margin: 0; color: var(--text-2); }
+.partner > ul strong { color: var(--text); }
+.sc-bound--in { stroke: var(--accent); }
+.sc-bound--out { stroke: var(--amber); }
+.sop th[scope="row"] { min-width: 150px; }
+.sop td:last-child { font-weight: 600; min-width: 190px; }
+.sheet-head, .sheet-foot { display: none; }
+html:not(.js) [data-print] { display: none; }
+
+@media (max-width: 860px) {
+  .gate-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .snippet pre { padding: 14px; font-size: 0.72rem; }
+}
 
 /* Commercial, profile and evidence blocks ----------------------------------- */
 
@@ -1194,6 +1225,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .table-stack td.num { white-space: normal; }
   .table-stack td .delta { display: inline; margin-left: 6px; }
   .table-stack tr.group-start > * { border-top: 0; }
+  /* Sentences, code and links must flow as text, not as flex items. */
+  .table-prose td { display: block; text-align: left; padding-block: 6px; }
+  .table-prose td::before { display: block; }
 }
 
 @media (max-width: 560px) {
@@ -1245,4 +1279,38 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .grad-text { background: none; color: inherit; }
   .site-footer { background: none; }
   a { color: inherit; }
+}
+
+/* The security page prints as a two-page vendor fact sheet, not as a web page. */
+@media print {
+  .has-factsheet main > section:not(.sheet):not(.sheet-head), .has-factsheet .site-footer { display: none !important; }
+  .has-factsheet { font-size: 9.5pt; line-height: 1.45; }
+  .has-factsheet .container { max-width: none; padding: 0; }
+  .has-factsheet .section { padding-block: 0 5mm; border: 0; }
+  .has-factsheet .section-head { margin-bottom: 3mm; max-width: none; }
+  .has-factsheet .section-head p { font-size: 9.5pt; margin: 0; }
+  .has-factsheet .kicker { display: none; }
+  .has-factsheet h2 { font-size: 13pt; margin-bottom: 1mm; }
+  .has-factsheet h3 { font-size: 10pt; margin-bottom: 1mm; }
+  .sheet-head { display: block; margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 2px solid var(--accent); }
+  .sheet-head .sheet-title { font: 800 20pt/1.2 var(--font-head); margin: 0 0 1mm; }
+  .sheet-head p { margin: 0; max-width: none; color: var(--text-2); }
+  .sheet-head .sheet-title { color: var(--text); }
+  .sheet-head dl { margin: 4mm 0 0; }
+  .sheet-head dl div { display: grid; grid-template-columns: 38mm 1fr; gap: 4mm; padding: 1mm 0; }
+  .sheet-head dt { font-weight: 600; }
+  .sheet-head dd { margin: 0; }
+  .has-factsheet .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .has-factsheet .card { padding: 3mm 4mm; }
+  .has-factsheet .schematic { padding: 3mm; margin: 0; }
+  .has-factsheet .schematic .schematic-wide { display: block; }
+  .has-factsheet .schematic .schematic-tall { display: none; }
+  .has-factsheet .schematic figcaption { margin-top: 2mm; font-size: 8.5pt; }
+  .has-factsheet .sc-wire { animation: none; stroke-dasharray: none; }
+  .sheet--page { break-before: page; }
+  .has-factsheet .table-wrap { overflow: hidden; }
+  .has-factsheet .sop { font-size: 9pt; }
+  .has-factsheet .sop th, .has-factsheet .sop td { padding: 2.5mm 3mm; }
+  .has-factsheet .sop thead th { font-size: 8pt; }
+  .sheet-foot { display: block; margin-top: 5mm; max-width: none; font-size: 8.5pt; color: var(--text-2); }
 }

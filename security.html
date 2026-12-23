@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security, IP Governance &amp; BYOC · Lemma Silicon</title>
-  <meta name="description" content="Client IP ownership, zero training on client RTL, BYOC and ephemeral execution topologies, SHA-256 provenance and responsible disclosure.">
+  <meta name="description" content="Vendor security packet: BYOC data flow, access, retention, revocation, subprocessors and incident response, with a printable fact sheet for InfoSec.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/security.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
   <meta property="og:title" content="Security, IP Governance &amp; BYOC · Lemma Silicon">
-  <meta property="og:description" content="Client IP ownership, zero training on client RTL, BYOC and ephemeral execution topologies, SHA-256 provenance and responsible disclosure.">
+  <meta property="og:description" content="Vendor security packet: BYOC data flow, access, retention, revocation, subprocessors and incident response, with a printable fact sheet for InfoSec.">
   <meta property="og:url" content="https://lemmasilicon.dev/security.html">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Security, IP Governance &amp; BYOC · Lemma Silicon">
-  <meta name="twitter:description" content="Client IP ownership, zero training on client RTL, BYOC and ephemeral execution topologies, SHA-256 provenance and responsible disclosure.">
+  <meta name="twitter:description" content="Vendor security packet: BYOC data flow, access, retention, revocation, subprocessors and incident response, with a printable fact sheet for InfoSec.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/app.js"></script>
 </head>
-<body>
+<body class="has-factsheet">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -101,17 +101,37 @@
     <div class="container">
       <p class="kicker">Security &amp; BYOC</p>
       <h1>IP Governance, Confidentiality &amp; BYOC Architecture</h1>
-      <p class="lead">How design data is handled, where it executes, how each result can be traced, and how to reach us about a security issue.</p>
+      <p class="lead">What your InfoSec and procurement teams need: where design data runs, who can reach it, how long it is kept, and what happens if something goes wrong.</p>
       <ul class="jump" aria-label="On this page">
         <li><a href="#guarantees">IP guarantees</a></li>
+        <li><a href="#data-flow">BYOC data flow</a></li>
+        <li><a href="#operations">Security SOP</a></li>
         <li><a href="#topology">Execution topology</a></li>
         <li><a href="#provenance">Provenance</a></li>
         <li><a href="#disclosure">NDA &amp; disclosure</a></li>
       </ul>
+      <div class="btn-row mt">
+        <button class="btn btn--primary" type="button" data-print>Print / Save Vendor Security Fact Sheet (PDF)</button>
+        <a class="btn" href="mailto:security@lemmasilicon.dev?subject=Vendor%20security%20review">Send us your security questionnaire</a>
+      </div>
     </div>
   </section>
 
-  <section class="section section--tight" id="guarantees" aria-labelledby="guarantees-title">
+  <!-- Shown only on paper: the head of the two-page vendor fact sheet. -->
+  <section class="sheet-head">
+    <div class="container">
+      <p class="sheet-title">Vendor Security Fact Sheet</p>
+      <p>Lemma Silicon · lemmasilicon.dev/security.html · Version 23 December 2026</p>
+      <dl>
+        <div><dt>Service</dt><dd>RTL verification, formal and physical sign-off engineering</dd></div>
+        <div><dt>Contracting party</dt><dd>S. B. Mahafuj Bondhon, Founder &amp; Principal Verification Engineer, Dhaka, Bangladesh. Corporate registration is scheduled for Q1 2027.</dd></div>
+        <div><dt>Security contact</dt><dd>security@lemmasilicon.dev</dd></div>
+        <div><dt>Contract basis</dt><dd>Bilateral NDA and written Statement of Work, both signed before any design data moves</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--tight sheet" id="guarantees" aria-labelledby="guarantees-title">
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="kicker">01 · Commitments</p>
@@ -138,10 +158,129 @@
     </div>
   </section>
 
+  <section class="section sheet" id="data-flow" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">02 · Data flow</p>
+        <h2 id="flow-title">Zero-trust BYOC data flow</h2>
+        <p>Your design data stays in your account. Our access is a role that you create, limit and revoke.</p>
+      </div>
+      <figure class="schematic" data-reveal>
+        <svg class="schematic-wide" viewBox="0 0 1200 420" role="img" aria-labelledby="zw-t zw-d">
+          <title id="zw-t">Zero-trust BYOC data flow</title>
+          <desc id="zw-d">Inside the customer cloud account, the repository feeds pinned runners, which write to customer storage. A role that the customer owns controls access, and the customer audit log records it. Outside, within the Lemma Silicon control boundary, an engineer opens a scoped session through that role. Only approved findings and hashes leave customer storage for the report. RTL, tools and artifacts stay in the customer account.</desc>
+          <rect class="sc-bound sc-bound--in" x="16" y="34" width="748" height="370" rx="16"/>
+          <text class="sc-bound-text" x="40" y="66">CUSTOMER VPC / CLOUD ACCOUNT</text>
+          <rect class="sc-bound sc-bound--out" x="876" y="34" width="308" height="370" rx="16"/>
+          <text class="sc-bound-text" x="1030" y="66" text-anchor="middle">LEMMA SILICON CONTROL BOUNDARY</text>
+          <rect class="sc-node" x="40" y="88" width="212" height="104" rx="10"/>
+          <text class="sc-tag" x="146" y="114" text-anchor="middle">SOURCE</text>
+          <text class="sc-title" x="146" y="139" text-anchor="middle">Your repository</text>
+          <text class="sc-sub" x="146" y="164" text-anchor="middle">RTL · constraints · tests</text>
+          <rect class="sc-node" x="284" y="88" width="212" height="104" rx="10"/>
+          <text class="sc-tag" x="390" y="114" text-anchor="middle">COMPUTE</text>
+          <text class="sc-title" x="390" y="139" text-anchor="middle">Pinned runners</text>
+          <text class="sc-sub" x="390" y="164" text-anchor="middle">tools pinned by digest</text>
+          <rect class="sc-node" x="528" y="88" width="212" height="104" rx="10"/>
+          <text class="sc-tag" x="634" y="114" text-anchor="middle">STORAGE</text>
+          <text class="sc-title" x="634" y="139" text-anchor="middle">Your storage</text>
+          <text class="sc-sub" x="634" y="164" text-anchor="middle">artifacts · logs · hashes</text>
+          <rect class="sc-node" x="284" y="258" width="212" height="96" rx="10"/>
+          <text class="sc-tag" x="390" y="284" text-anchor="middle">RECORD</text>
+          <text class="sc-title" x="390" y="309" text-anchor="middle">Your audit log</text>
+          <text class="sc-sub" x="390" y="334" text-anchor="middle">every role session</text>
+          <rect class="sc-node sc-node--key" x="528" y="258" width="212" height="96" rx="10"/>
+          <text class="sc-tag" x="634" y="284" text-anchor="middle">ACCESS</text>
+          <text class="sc-title" x="634" y="309" text-anchor="middle">Role you own</text>
+          <text class="sc-sub" x="634" y="334" text-anchor="middle">scope · expire · revoke</text>
+          <rect class="sc-node" x="900" y="88" width="260" height="104" rx="10"/>
+          <text class="sc-tag" x="1030" y="114" text-anchor="middle">OUTPUT</text>
+          <text class="sc-title" x="1030" y="139" text-anchor="middle">Findings report</text>
+          <text class="sc-sub" x="1030" y="164" text-anchor="middle">findings and hashes you approve</text>
+          <rect class="sc-node" x="900" y="258" width="260" height="96" rx="10"/>
+          <text class="sc-tag" x="1030" y="284" text-anchor="middle">OPERATOR</text>
+          <text class="sc-title" x="1030" y="309" text-anchor="middle">Named engineer</text>
+          <text class="sc-sub" x="1030" y="334" text-anchor="middle">short-lived session, no local copy</text>
+          <path class="sc-wire" d="M252 140H278"/><path class="sc-head" d="M284 140l-9 -5v10z"/>
+          <path class="sc-wire" d="M496 140H522"/><path class="sc-head" d="M528 140l-9 -5v10z"/>
+          <path class="sc-wire" d="M740 140H894"/><path class="sc-head" d="M900 140l-9 -5v10z"/>
+          <text class="sc-sub" x="820" y="127" text-anchor="middle">approved only</text>
+          <path class="sc-wire" d="M900 306H746"/><path class="sc-head" d="M740 306l9 -5v10z"/>
+          <text class="sc-sub" x="820" y="293" text-anchor="middle">read-only</text>
+          <path class="sc-wire" d="M634 258V225H390V198"/><path class="sc-head" d="M390 192l-5 9h10z"/>
+          <path class="sc-wire" d="M528 306H502"/><path class="sc-head" d="M496 306l9 -5v10z"/>
+          <text class="sc-return-text" x="390" y="385" text-anchor="middle">RTL, tools and artifacts never leave this account</text>
+          <text class="sc-return-text" x="1030" y="385" text-anchor="middle">zero client IP stored here</text>
+        </svg>
+        <svg class="schematic-tall" viewBox="0 0 360 826" role="img" aria-labelledby="zt-t zt-d">
+          <title id="zt-t">Zero-trust BYOC data flow</title>
+          <desc id="zt-d">The customer cloud account holds the repository, pinned runners, storage and the access role. Outside it, a Lemma Silicon engineer opens a scoped read-only session through that role, and only approved findings and hashes reach the report.</desc>
+          <rect class="sc-bound sc-bound--in" x="12" y="12" width="336" height="500" rx="16"/>
+          <text class="sc-bound-text" x="180" y="38" text-anchor="middle">CUSTOMER VPC / CLOUD ACCOUNT</text>
+          <rect class="sc-node" x="52" y="56" width="256" height="78" rx="10"/>
+          <text class="sc-title" x="180" y="91" text-anchor="middle">Your repository</text>
+          <text class="sc-sub" x="180" y="114" text-anchor="middle">RTL · constraints · tests</text>
+          <rect class="sc-node" x="52" y="162" width="256" height="78" rx="10"/>
+          <text class="sc-title" x="180" y="197" text-anchor="middle">Pinned runners</text>
+          <text class="sc-sub" x="180" y="220" text-anchor="middle">tools pinned by digest</text>
+          <rect class="sc-node" x="52" y="268" width="256" height="78" rx="10"/>
+          <text class="sc-title" x="180" y="303" text-anchor="middle">Your storage</text>
+          <text class="sc-sub" x="180" y="326" text-anchor="middle">artifacts · logs · hashes</text>
+          <rect class="sc-node sc-node--key" x="52" y="388" width="256" height="78" rx="10"/>
+          <text class="sc-title" x="180" y="423" text-anchor="middle">Role you own</text>
+          <text class="sc-sub" x="180" y="446" text-anchor="middle">scope · expire · revoke</text>
+          <text class="sc-return-text" x="180" y="371" text-anchor="middle">RTL, tools and artifacts never leave</text>
+          <rect class="sc-bound sc-bound--out" x="12" y="570" width="336" height="244" rx="16"/>
+          <rect class="sc-node" x="52" y="588" width="256" height="78" rx="10"/>
+          <text class="sc-title" x="180" y="623" text-anchor="middle">Named engineer</text>
+          <text class="sc-sub" x="180" y="646" text-anchor="middle">short-lived session, no local copy</text>
+          <rect class="sc-node" x="52" y="688" width="256" height="78" rx="10"/>
+          <text class="sc-title" x="180" y="723" text-anchor="middle">Findings report</text>
+          <text class="sc-sub" x="180" y="746" text-anchor="middle">findings and hashes you approve</text>
+          <text class="sc-bound-text" x="180" y="794" text-anchor="middle">LEMMA SILICON CONTROL BOUNDARY</text>
+          <path class="sc-wire" d="M180 134V156"/><path class="sc-head" d="M180 162l-5 -9h10z"/>
+          <path class="sc-wire" d="M180 240V262"/><path class="sc-head" d="M180 268l-5 -9h10z"/>
+          <path class="sc-wire" d="M52 427H32V201H46"/><path class="sc-head" d="M52 201l-9 -5v10z"/>
+          <path class="sc-wire" d="M120 588V472"/><path class="sc-head" d="M120 466l-5 9h10z"/>
+          <text class="sc-sub" x="130" y="545">read-only</text>
+          <path class="sc-wire" d="M308 307H328V727H314"/><path class="sc-head" d="M308 727l9 -5v10z"/>
+          <text class="sc-sub" x="318" y="545" text-anchor="end">approved only</text>
+        </svg>
+        <figcaption>Customer-managed BYOC. The engineer can read source inside the session; no copy is kept on our side. If you opt in to an AI-assisted step, its model provider is added to this flow only with your written approval.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section sheet sheet--page" id="operations" aria-labelledby="operations-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">03 · Operations</p>
+        <h2 id="operations-title">Operational security procedures</h2>
+        <p>These commitments are written into the statement of work. Business days are counted at our base in UTC+6, with scheduled overlap windows for EU, UK and US teams.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack table-prose sop">
+          <caption class="visually-hidden">Operational security procedures and commitments</caption>
+          <thead><tr><th scope="col">Control</th><th scope="col">Procedure</th><th scope="col">Commitment</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Access provisioning</th><td data-label="Procedure">You create a role for one named engineer, with read-only access to source and the right to run the agreed jobs. Any wider right, such as deployment in Track 04, is listed in the statement of work.</td><td data-label="Commitment">No access before NDA and SOW are signed</td></tr>
+            <tr><th scope="row">Data retention</th><td data-label="Procedure">Under BYOC we keep no copy of client RTL, netlists or run outputs. An ephemeral container is destroyed with its storage after the run. Contract documents and correspondence are kept as business records.</td><td data-label="Commitment">0 days post-handoff for design data</td></tr>
+            <tr><th scope="row">Access revocation</th><td data-label="Procedure">You can revoke the role at any time, without notice. At handoff, or when you ask, we end open sessions, delete the credentials we hold and confirm in writing.</td><td data-label="Commitment">Within 1 business day</td></tr>
+            <tr><th scope="row">Subprocessors</th><td data-label="Procedure">None under BYOC, unless you opt in to an AI-assisted step. If you choose an option that needs a provider, such as that step’s model provider or a hosted ephemeral container, it is named in the statement of work and needs your written approval first. Email is hosted by Zoho Mail.</td><td data-label="Commitment">None for client RTL unless you approve one in writing</td></tr>
+            <tr><th scope="row">Incident response</th><td data-label="Procedure">Write to <a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a>. We acknowledge, close the affected access, tell you which data was involved and follow with a written account.</td><td data-label="Commitment">Acknowledged within 1 business day</td></tr>
+            <tr><th scope="row">AI-assisted processing</th><td data-label="Procedure">Off by default. Client design data is never used to train, tune or evaluate models.</td><td data-label="Commitment">Opt-in, in writing</td></tr>
+            <tr><th scope="row">Assurance status</th><td data-label="Procedure">Lemma Silicon holds no SOC 2 report or ISO 27001 certificate. These controls are contractual and have not been audited by a third party. Under Zero-Trust BYOC, <strong>customer RTL never leaves the customer VPC</strong>. The only exception is a model provider that you approve in writing.</td><td data-label="Commitment">Contractual, not certified</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sheet-foot">Findings, manifests and pinned tool digests are described at lemmasilicon.dev/security.html#provenance. The signed NDA and Statement of Work take precedence over this sheet.</p>
+    </div>
+  </section>
+
   <section class="section" id="topology" aria-labelledby="topology-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">02 · Execution</p>
+        <p class="kicker">04 · Execution</p>
         <h2 id="topology-title">Execution topology comparison</h2>
         <p>Two topologies for confidential work. The choice, and the exact data flow, is written into the statement of work.</p>
       </div>
@@ -194,7 +333,7 @@
   <section class="section" id="provenance" aria-labelledby="provenance-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">03 · Audit trail</p>
+        <p class="kicker">05 · Audit trail</p>
         <h2 id="provenance-title">Cryptographic provenance &amp; audit trails</h2>
         <p>A result should be traceable to the exact inputs, tools and commands that produced it.</p>
       </div>
@@ -225,7 +364,7 @@
   <section class="section" id="disclosure" aria-labelledby="disclosure-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">04 · Boundary and reporting</p>
+        <p class="kicker">06 · Boundary and reporting</p>
         <h2 id="disclosure-title">NDA-first engagement boundary &amp; responsible security disclosure</h2>
       </div>
       <div class="grid grid-2">
@@ -255,7 +394,7 @@
   <section class="section" id="order-data" aria-labelledby="order-data-title">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">05 · Your brief</p>
+        <p class="kicker">07 · Your brief</p>
         <h2 id="order-data-title">How your scoping brief reaches us</h2>
         <p><strong>Zero form data touches third-party servers.</strong> There is no form service between you and us.</p>
       </div>

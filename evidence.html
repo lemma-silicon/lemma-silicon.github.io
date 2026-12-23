@@ -103,20 +103,130 @@
       <h1>Verification &amp; Reproducibility Ledger</h1>
       <p class="lead">Start with what is verified. Then read the records behind it, including what did not pass and where each claim stops.</p>
       <ul class="jump" aria-label="On this page">
+        <li><a href="#lemma-gate">lemma-gate v0.2.0</a></li>
+        <li><a href="#opentitan">OpenTitan benchmark</a></li>
         <li><a href="#milestones">Verified milestones</a></li>
         <li><a href="#field-04">SKY130 benchmark</a></li>
         <li><a href="#oracle">Functional oracle</a></li>
-        <li><a href="#axi-lite">AXI-Lite</a></li>
         <li><a href="#doctrine-6">Doctrine 6</a></li>
         <li><a href="#case-studies">Case studies</a></li>
+        <li><a href="#axi-lite">Archive</a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section section--tight" id="milestones" aria-labelledby="milestones-title">
+  <section class="section section--tight" id="lemma-gate" aria-labelledby="gate-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">1 · Proof</p>
+        <p class="kicker">1 · Live open-source verification infrastructure</p>
+        <h2 id="gate-title">lemma-gate v0.2.0</h2>
+        <p>Our formal gate as a GitHub Action and command-line tool, MIT-licensed. It checks that assertions hold, that they can trigger, and that they notice injected faults. Version 0.2.0 reads SystemVerilog packages and structs, can reject assertions that use an internal signal, and adds <code>lemma-agent</code>, a spec-first loop with one sealed grade. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">github.com/lemma-silicon/lemma-gate</a></p>
+      </div>
+
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack table-prose">
+          <caption>Recorded results on the AXI-Lite reference block: four 32-bit registers, our own design, with a port-only checker</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th><th scope="col">How to read it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Test suite</th><td data-label="Recorded">157 passed</td><td data-label="Reading">The tool’s own tests in CI, at the commit of the v0.2.0 tag. 1 more test needs sv2v, which the image does not contain, and is skipped there.</td></tr>
+            <tr><th scope="row">Unbounded formal proofs</th><td data-label="Recorded">17 of 17 assertions</td><td data-label="Reading">ABC PDR. Reset is assumed active in the first cycle; the checker adds no assumption.</td></tr>
+            <tr><th scope="row">Reachability covers</th><td data-label="Recorded">22/22 reached</td><td data-label="Reading">Five written covers and one trigger check for each assertion, so no proof is vacuous.</td></tr>
+            <tr><th scope="row">Tuning mutants</th><td data-label="Recorded">31/36 killed</td><td data-label="Reading">Four survivors are proven equivalent to the design with <code>lemma-gate equiv</code>. The fifth changes <code>RDATA</code> and <code>RRESP</code> only while <code>RVALID</code> is low, when they have no meaning. That was shown by a separate proof.</td></tr>
+            <tr><th scope="row">Held-out mutants</th><td data-label="Recorded">23/23 killed</td><td data-label="Reading">Split by a public seed, so that anyone can replay it. Seven more generated mutants did not elaborate and are not counted.</td></tr>
+            <tr><th scope="row">Attestation replay</th><td data-label="Recorded">Byte-identical</td><td data-label="Reading">Two runs on one machine give the same file. Between platforms, a cross-host digest leaves out the compiler that Yosys names, the container record, and which of several broken assertions the solver shows for a killed mutant.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gate-grid mt">
+        <div data-reveal>
+          <div class="snippet">
+            <div class="snippet-head"><span>.github/workflows/formal.yml</span><button class="btn btn--sm" type="button" data-copy-from="gate-yaml"><span data-copy-label>Copy YAML</span></button></div>
+            <pre id="gate-yaml" tabindex="0" aria-label="GitHub Actions workflow that runs lemma-gate">on: pull_request
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lemma-silicon/lemma-gate@v0.2.0</pre>
+          </div>
+          <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
+            <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/actions/runs/51365211111" rel="noopener">Open the CI run</a>
+          </div>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Run identity</h3>
+          <ul class="hash-list">
+            <li><span>Commit</span><code>dd5b487565e371bf0c9958e4f92cd7e6a317885d</code></li>
+            <li><span>Attestation SHA-256, Linux CI</span><code>3d7a338b0e831d477e77a2e0aac49a0b09f63900ab30b2909b0864cbd349d921</code></li>
+            <li><span>Held-out bank SHA-256</span><code>f8ec9ed2ea74288397363e47b5263192ed1a9994842e2adbbaf46286134f535a</code></li>
+            <li><span>RTL SHA-256 · axil_regs.sv</span><code>3a8ff8ebd22cf187dac39c6932a20c487683d1aa9d4c44d65fb51ad891e7a118</code></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note mt" data-reveal><strong>What the grade means.</strong> Held-out grading catches assertions that were fitted to the visible mutants. It does not catch assertions that copy the RTL, because those kill mutants in both sets. The guard against that is a spec-first checker that sees only the ports, so it has no internal signal to restate. SVA portability is checked statically against IEEE 1800; it has not been executed on commercial simulator or formal licenses.</p>
+    </div>
+  </section>
+
+  <section class="section" id="opentitan" aria-labelledby="opentitan-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Flagship benchmark</p>
+        <h2 id="opentitan-title">OpenTitan <code>tlul_adapter_sram</code></h2>
+        <p>The same gate on peripheral RTL that we did not write. OpenTitan is a third-party open-source project, and no endorsement is implied.</p>
+      </div>
+      <!-- OPENTITAN_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="card mt">
+        <span class="status status--fail">FAIL</span>
+        <h3><code>tlul_adapter_sram</code></h3>
+        <p>Graded by lemma-gate v0.2.0 on 30 OpenTitan source files, unmodified.</p>
+        <p><strong>The gate verdict is FAIL.</strong> Stages that did not pass: mutation. The thresholds were set before the run, and we publish the result as it is.</p>
+        <p>The assertions were written by a language model. The author had seen some internal signal values in an earlier, discarded run, so this is <strong>not a clean blind result</strong>. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.2.0/benchmarks/opentitan_tlul_adapter_sram" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md" rel="noopener">Read the report</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Recorded results for tlul_adapter_sram. The verdict counts every survivor, also those that were later proven equivalent.</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">47/47 proven</td></tr>
+            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">61/61 reached</td></tr>
+            <tr><th scope="row">Tuning mutants killed</th><td data-label="Recorded">74/109 (67.89%, threshold 80%)</td></tr>
+            <tr><th scope="row">Held-out mutants killed</th><td data-label="Recorded">41/72 (56.94%, threshold 80%)</td></tr>
+            <tr><th scope="row">Held-out split</th><td data-label="Recorded">secret salt</td></tr>
+            <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">7 did not elaborate, 72 gave the unchanged netlist</td></tr>
+            <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
+            <tr><th scope="row">Bound for BMC and mutant grading</th><td data-label="Recorded">12 cycles</td></tr>
+            <tr><th scope="row">Tuning survivors proven equivalent, after the seal</th><td data-label="Recorded">28 of 35</td></tr>
+            <tr><th scope="row">Held-out survivors proven equivalent, after the seal</th><td data-label="Recorded">28 of 31</td></tr>
+            <tr><th scope="row">Tuning kills without proven equivalents, after the seal</th><td data-label="Recorded">74/81 (91.36%)</td></tr>
+            <tr><th scope="row">Held-out kills without proven equivalents, after the seal</th><td data-label="Recorded">41/44 (93.18%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <h3>Run identity</h3>
+        <ul class="hash-list">
+          <li><span>Sealed attestation SHA-256, macOS</span><code>302bc9ef47dfe28edac07b1487cfd50e2ae9a0828b6384b21de992a78a627a89</code></li>
+          <li><span>Attestation SHA-256, x64 Linux CI</span><code>1ecd4a47ff5dcf169829c62f8e6f88c0e36c069afa9cbd255f6e5f249bfb6f23</code></li>
+          <li><span>Cross-host SHA-256, the same for both</span><code>a7485b6d10af1312671cb8e15f91f6dfb0ab3f87de260d7098e475b2fb7d357e</code></li>
+          <li><span>Held-out bank SHA-256, fixed before grading</span><code>eb43e863af048269d206096ae0561d3b00b6fd3b9a5b8ca5d8a4c47b67e315a9</code></li>
+          <li><span>Container base image</span><code>ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09</code></li>
+          <li><span>OpenTitan commit</span><code>12cbb7711d0d955060abe0626bfe144428450a4c</code></li>
+        </ul>
+        <p class="small text-2 mt">The hash of each source file is in <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/manifest.json" rel="noopener">manifest.json</a>. The two attestations agree on every verdict, count and mutant outcome. They differ in the compiler named by Yosys, the container record and, for some mutants, in which of several broken assertions the solver shows.</p>
+        <ul class="meta-row mt"><li>bitwuzla 0.9.1</li><li>lemma-gate 0.2.0</li><li>sby SBY v0.71-7-gb21f778</li><li>verilator Verilator 5.055 devel rev v5.054-582-g3b026d650 (mod)</li><li>yosys Yosys 0.71+220 (git sha1 0717fcbab)</li><li>z3 Z3 version 4.15.5 - 64 bit</li></ul>
+      </div>
+      <!-- /OPENTITAN_SLOT -->
+    </div>
+  </section>
+
+  <section class="section" id="milestones" aria-labelledby="milestones-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">2 · Proof</p>
         <h2 id="milestones-title">Verified Engineering Milestones</h2>
       </div>
       <div class="grid grid-3 milestones">
@@ -140,9 +250,9 @@
         </article>
         <article class="card milestone" data-reveal>
           <span class="status status--pass">Verified</span>
-          <h3>30 of 31 AXI-Lite mutations caught</h3>
-          <p>The one survivor, M25, is written up as an actionable gap with its next step.</p>
-          <p><a href="#axi-lite">Read the record</a></p>
+          <h3>lemma-gate: 23 of 23 held-out mutants killed</h3>
+          <p>17 assertions proven for unbounded time on the AXI-Lite reference block, with a replayable attestation.</p>
+          <p><a href="#lemma-gate">Read the record</a></p>
         </article>
         <article class="card milestone" data-reveal>
           <span class="status status--pass">Merged</span>
@@ -165,7 +275,7 @@
   <section class="section" id="field-04" aria-labelledby="field04-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Record 1A · FIELD-04 · 22 December 2026</p>
+        <p class="kicker">Record 2A · FIELD-04 · 22 December 2026</p>
         <h2 id="field04-title">SKY130 cloud OpenROAD &amp; Gate G3 physical benchmark</h2>
         <p>A matched evaluation of six runs: three open-source designs, each with the default production recipe and with one candidate recipe proposed by our model-based design-space search. Outcome rules were fixed before the runs.</p>
       </div>
@@ -265,7 +375,7 @@
   <section class="section" id="oracle" aria-labelledby="oracle-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Record 1B · Functional oracle</p>
+        <p class="kicker">Record 2B · Functional oracle</p>
         <h2 id="oracle-title">Dual-engine functional oracle</h2>
         <p>Eighteen cases, each with a reference file and a defective file in which an operator was altered. A candidate fix passes only when the Verilator testbench and Yosys EQY equivalence both pass.</p>
       </div>
@@ -288,52 +398,6 @@
         <div class="card" data-reveal>
           <h3>Boundaries</h3>
           <p>These figures test the oracle, not a model: the reference is compared with itself. All 18 cases share one source lineage, so they support no general claim about other repositories.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="axi-lite" aria-labelledby="axi-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Record 1C · Public methodology sample</p>
-        <h2 id="axi-title">AXI-Lite verification effectiveness</h2>
-        <p>The AXI-Lite shared interconnect from <a href="https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53" rel="noopener">alexforencich/verilog-axi</a> at commit <code>516bd5d</code>. Third-party open-source RTL; no endorsement, sponsorship or review by the author is implied. The upstream repository is now deprecated in favour of its successor, and the sample stays tied to this commit for reproducibility.</p>
-      </div>
-
-      <div class="table-wrap table-wrap--stack" data-reveal>
-        <table class="table-stack">
-          <caption>Recorded results</caption>
-          <thead><tr><th scope="col">Activity</th><th scope="col">Recorded result</th><th scope="col">How to read it</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Simulation regression</th><td data-label="Result">30/30 executions passed</td><td data-label="Reading">A run count across configurations and seeds, not 30 distinct test cases.</td></tr>
-            <tr><th scope="row">Mutation analysis</th><td data-label="Result">30/31 mutations detected</td><td data-label="Reading">Icarus Verilog, three configurations, one seed, hand-defined mutation list. M25 survived.</td></tr>
-            <tr><th scope="row">ABC PDR</th><td data-label="Result">40/40 assertions proven</td><td data-label="Reading">Under the harness assumptions, for one small parameter set.</td></tr>
-            <tr><th scope="row">Bounded model checking</th><td data-label="Result">Passed</td><td data-label="Reading">A bounded result.</td></tr>
-            <tr><th scope="row">k-induction</th><td data-label="Result"><span class="status status--gate">UNKNOWN</span></td><td data-label="Reading">No pass is claimed for this task.</td></tr>
-            <tr><th scope="row">Cover</th><td data-label="Result">One expected-unreachable target not reached</td><td data-label="Reading">A cover result, reported apart from the proofs.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="grid grid-2 mt">
-        <div class="card" data-reveal>
-          <h3>Case study: surviving mutation M25</h3>
-          <p>M25 removes the clearing of <code>m_axil_bready</code> after a write response, so READY stays asserted for one extra cycle after the B-channel handshake. The compliant subordinate models show no difference in behaviour, so the regression passes, and the current properties do not detect it.</p>
-          <p><strong>Classification: survived, unresolved.</strong> It has not been proven equivalent, and it has not been shown to be an observable protocol defect. No bug in the upstream RTL is claimed.</p>
-          <p><strong>Next step:</strong> decide whether the extra READY cycle violates a documented interface requirement or an intended invariant, and add a test only where the specification requires the behaviour.</p>
-        </div>
-        <div class="card" data-reveal>
-          <h3>Declared proof boundaries</h3>
-          <ul>
-            <li>Formal parameters: two subordinate ports, two manager ports, 8-bit data and 8-bit address width.</li>
-            <li>Assumptions include at most one outstanding write and one outstanding read per manager.</li>
-            <li>Reproduced from a fresh checkout on the original host. Reproduction on an independent host is planned.</li>
-            <li>Not covered: other parameter sets, UVM environments, vendor primitives, encrypted RTL, gate-level behaviour, timing, CDC/RDC, physical implementation and silicon.</li>
-          </ul>
-          <h3 class="mt">Recorded toolchain</h3>
-          <ul class="meta-row"><li>cocotb 2.1.0</li><li>Verilator 5.050</li><li>Icarus 13.0</li><li>Yosys 0.68</li><li>SymbiYosys</li></ul>
-          <p class="mt"><a href="https://github.com/lemma-silicon/rtl-verification-sample-axi" rel="noopener">Get the full sample report (PDF)</a></p>
         </div>
       </div>
     </div>
@@ -370,7 +434,7 @@
   <section class="section" id="doctrine-6" aria-labelledby="doctrine-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">2 · Doctrine 6</p>
+        <p class="kicker">3 · Doctrine 6</p>
         <h2 id="doctrine-title">Why Our Gates Rejected 3 AI Models (Doctrine 6)</h2>
         <p>We never ship uncalibrated heuristics. Here is why our gates locked Model 2 and kept Model 3 advisory, and why Model 1 no longer ranks anything. For you, this means a model cannot talk its way past a failing check.</p>
       </div>
@@ -413,13 +477,59 @@
   <section class="section" id="case-studies" aria-labelledby="cases-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">3 · Clients</p>
+        <p class="kicker">4 · Clients</p>
         <h2 id="cases-title">Commercial Case Studies</h2>
       </div>
       <div class="card case-status" data-reveal>
         <span class="status status--pending">None published yet</span>
         <p>Public evidence covers open-source RTL only. Commercial client engagements operate under strict NDA; anonymized case studies will be published as Founding Design Partner deliveries close.</p>
         <p><a class="btn" href="/engagements.html#design-partner">See the Founding Design Partner program</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="axi-lite" aria-labelledby="axi-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Historical Methodology Archive</p>
+        <h2 id="axi-title">Archived: 8-bit AXI-Lite interconnect sample</h2>
+        <p>Our first public sample, kept for its method and superseded by the lemma-gate record above. It covers the AXI-Lite shared interconnect from <a href="https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53" rel="noopener">alexforencich/verilog-axi</a> at commit <code>516bd5d</code>, with an 8-bit formal configuration. Third-party open-source RTL; no endorsement, sponsorship or review by the author is implied. The upstream repository is now deprecated in favour of its successor. The sample stays tied to this commit so that it can be reproduced.</p>
+      </div>
+
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack">
+          <caption>Recorded results</caption>
+          <thead><tr><th scope="col">Activity</th><th scope="col">Recorded result</th><th scope="col">How to read it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Simulation regression</th><td data-label="Result">30/30 executions passed</td><td data-label="Reading">A run count across configurations and seeds, not 30 distinct test cases.</td></tr>
+            <tr><th scope="row">Mutation analysis</th><td data-label="Result">30/31 mutations detected</td><td data-label="Reading">Icarus Verilog, three configurations, one seed, hand-defined mutation list. M25 survived.</td></tr>
+            <tr><th scope="row">ABC PDR</th><td data-label="Result">40/40 assertions proven</td><td data-label="Reading">Under the harness assumptions, for one small parameter set.</td></tr>
+            <tr><th scope="row">Bounded model checking</th><td data-label="Result">Passed</td><td data-label="Reading">A bounded result.</td></tr>
+            <tr><th scope="row">k-induction</th><td data-label="Result"><span class="status status--gate">UNKNOWN</span></td><td data-label="Reading">No pass is claimed for this task.</td></tr>
+            <tr><th scope="row">Cover</th><td data-label="Result">One expected-unreachable target not reached</td><td data-label="Reading">A cover result, reported apart from the proofs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2 mt">
+        <div class="card" data-reveal>
+          <h3>Case study: surviving mutation M25</h3>
+          <p>M25 removes the clearing of <code>m_axil_bready</code> after a write response, so READY stays asserted for one extra cycle after the B-channel handshake. The compliant subordinate models show no difference in behaviour, so the regression passes, and the current properties do not detect it.</p>
+          <p><strong>Classification: survived, unresolved.</strong> It has not been proven equivalent, and it has not been shown to be an observable protocol defect. No bug in the upstream RTL is claimed.</p>
+          <p><strong>Next step:</strong> decide whether the extra READY cycle violates a documented interface requirement or an intended invariant, and add a test only where the specification requires the behaviour.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Declared proof boundaries</h3>
+          <ul>
+            <li>Formal parameters: two subordinate ports, two manager ports, 8-bit data and 8-bit address width.</li>
+            <li>Assumptions include at most one outstanding write and one outstanding read per manager.</li>
+            <li>Reproduced from a fresh checkout on the original host. Reproduction on an independent host is planned.</li>
+            <li>Not covered: other parameter sets, UVM environments, vendor primitives, encrypted RTL, gate-level behaviour, timing, CDC/RDC, physical implementation and silicon.</li>
+          </ul>
+          <h3 class="mt">Recorded toolchain</h3>
+          <ul class="meta-row"><li>cocotb 2.1.0</li><li>Verilator 5.050</li><li>Icarus 13.0</li><li>Yosys 0.68</li><li>SymbiYosys</li></ul>
+          <p class="mt"><a href="https://github.com/lemma-silicon/rtl-verification-sample-axi" rel="noopener">Get the full sample report (PDF)</a></p>
+        </div>
       </div>
     </div>
   </section>

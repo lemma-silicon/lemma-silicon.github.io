@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Services &amp; Technical Delivery · Lemma Silicon</title>
-  <meta name="description" content="Four services with indicative pricing, sample statements of work and response times: mutation diagnostic, formal and CI, physical sign-off and BYOC.">
+  <meta name="description" content="Five services with indicative pricing, sample statements of work and response times: mutation diagnostic, formal and CI, physical sign-off, BYOC and SVA synthesis.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/engagements.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
   <meta property="og:title" content="Services &amp; Technical Delivery · Lemma Silicon">
-  <meta property="og:description" content="Four services with indicative pricing, sample statements of work and response times: mutation diagnostic, formal and CI, physical sign-off and BYOC.">
+  <meta property="og:description" content="Five services with indicative pricing, sample statements of work and response times: mutation diagnostic, formal and CI, physical sign-off, BYOC and SVA synthesis.">
   <meta property="og:url" content="https://lemmasilicon.dev/engagements.html">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Services &amp; Technical Delivery · Lemma Silicon">
-  <meta name="twitter:description" content="Four services with indicative pricing, sample statements of work and response times: mutation diagnostic, formal and CI, physical sign-off and BYOC.">
+  <meta name="twitter:description" content="Five services with indicative pricing, sample statements of work and response times: mutation diagnostic, formal and CI, physical sign-off, BYOC and SVA synthesis.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -101,13 +101,16 @@
     <div class="container">
       <p class="kicker">Engagements</p>
       <h1>Engagements &amp; Technical Delivery</h1>
-      <p class="lead">Four tracks cover fixed-scope diagnostics, sprint delivery, physical sign-off and BYOC infrastructure. Each one starts with a non-confidential compatibility screen and runs under a written statement of work.</p>
+      <p class="lead">Five tracks cover fixed-scope diagnostics, sprint delivery, physical sign-off, BYOC infrastructure and assertion synthesis beside commercial tools. Each one starts with a non-confidential compatibility screen and runs under a written statement of work.</p>
       <ul class="jump" aria-label="On this page">
         <li><a href="#diagnostic">01 Diagnostic</a></li>
         <li><a href="#formal-ci">02 Formal &amp; CI</a></li>
         <li><a href="#physical-signoff">03 Physical sign-off</a></li>
         <li><a href="#byoc">04 BYOC</a></li>
+        <li><a href="#agentic-sva">05 Agentic SVA</a></li>
+        <li><a href="#lemma-gate">lemma-gate</a></li>
         <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#dv-partners">DV partners</a></li>
         <li><a href="#design-partner">Design partners</a></li>
         <li><a href="#sample-sows">Sample SOWs</a></li>
         <li><a href="#service-levels">Response times</a></li>
@@ -286,6 +289,90 @@
         </div>
         <div class="track-foot"><a class="btn btn--primary" href="/order.html?track=04">Order this track <span aria-hidden="true">→</span></a> <a class="btn" href="#scoping-builder" data-preselect="04">Pre-Select This Track in Scoping Builder</a></div>
       </article>
+
+      <article class="card track" id="agentic-sva" aria-labelledby="t5-title" data-reveal>
+        <header class="track-head">
+          <p class="card-num">Track 05</p>
+          <h2 id="t5-title">Agentic Formal SVA Synthesis &amp; Commercial-Portable Collateral</h2>
+          <ul class="meta-row"><li class="price">$1,800 – $3,800 USD</li><li>1–2 weeks</li><li>Fixed-scope hybrid</li><li>Zero license seats</li></ul>
+        </header>
+        <div class="track-body">
+          <div>
+            <h3>Overview</h3>
+            <p>We run spec-first agentic SVA synthesis and secret-salted, held-out mutation grading in parallel with your existing VCS, Xcelium or Questa regression. You receive portable IEEE 1800 <code>bind</code> SVA, JasperGold and Questa starter scripts, and a joint gap report, with zero license seats consumed.</p>
+            <h3 class="mt">Ideal engineering team</h3>
+            <p>DV teams with a commercial regression and a written interface or block specification, who want graded assertions without queueing for formal seats.</p>
+          </div>
+          <div>
+            <h3>Exact technical scope</h3>
+            <ul>
+              <li>A property plan drawn from your specification and agreed before synthesis</li>
+              <li>Checkers that see only the block’s ports, attached with <code>bind</code></li>
+              <li>Unbounded proof and reachability with <a href="#lemma-gate">lemma-gate</a>; anything inconclusive is reported as such</li>
+              <li>Held-out grading under a secret salt, revealed after the grade so that you can replay it</li>
+              <li>One clock per block and boolean properties with <code>|-&gt;</code> or <code>|=&gt;</code>; sequences and liveness are scoped separately</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Concrete deliverable artifacts</h3>
+            <ul>
+              <li><strong>Portable IEEE 1800 <code>bind</code> SVA</strong></li>
+              <li><strong>JasperGold and Questa starter scripts</strong></li>
+              <li><strong>Joint gap report</strong>: surviving mutants beside the holes in your own regression</li>
+              <li><strong>SHA-256 attestation</strong> with replay commands</li>
+              <li>Register of assumptions and unproven properties</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Turnaround &amp; structure</h3>
+            <p><strong>Typically 1–2 weeks, fixed scope.</strong></p>
+            <p><strong>AI consent:</strong> this track uses a language model, so it is opt-in. The model provider, and what it may see, are named in the statement of work and need your written approval.</p>
+            <p><strong>Portability limit:</strong> the SVA is checked statically against IEEE 1800. We have not executed it, or the starter scripts, on commercial licenses. Their first run is on yours.</p>
+          </div>
+        </div>
+        <div class="track-foot"><a class="btn btn--primary" href="/order.html?track=05">Order this track <span aria-hidden="true">→</span></a> <a class="btn" href="#scoping-builder" data-preselect="05">Pre-Select This Track in Scoping Builder</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="lemma-gate" aria-labelledby="gate-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Live open-source infrastructure</p>
+        <h2 id="gate-title">Try the gate before you talk to us.</h2>
+        <p><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.2.0</a> is the released gate behind Track 05. It is free, MIT-licensed and runs on your own GitHub runners.</p>
+      </div>
+      <div class="gate-grid">
+        <div data-reveal>
+          <div class="snippet">
+            <div class="snippet-head"><span>.github/workflows/formal.yml</span><button class="btn btn--sm" type="button" data-copy-from="gate-yaml"><span data-copy-label>Copy YAML</span></button></div>
+            <pre id="gate-yaml" tabindex="0" aria-label="GitHub Actions workflow that runs lemma-gate">on: pull_request
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lemma-silicon/lemma-gate@v0.2.0</pre>
+          </div>
+          <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.2.0 record</a>
+          </div>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Verified on the AXI-Lite reference block</h3>
+          <ul>
+            <li><strong>157</strong> of the tool’s own tests passing in CI, 1 skipped</li>
+            <li><strong>17</strong> assertions proven for unbounded time</li>
+            <li><strong>22/22</strong> covers and triggers reached</li>
+            <li><strong>31/36</strong> tuning mutants killed; the other 5 are proven to change no valid output</li>
+            <li><strong>23/23</strong> held-out mutants killed</li>
+            <li><strong>Byte-identical</strong> attestation on replay with the same inputs and tools</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note mt" data-reveal><strong>What the grade means.</strong> Held-out grading catches assertions that were fitted to the visible mutants. It does not catch assertions that copy the RTL, because those kill mutants in both sets. The guard against that is a spec-first checker that sees only the ports, so it has no internal signal to restate. SVA portability is checked statically against IEEE 1800; it has not been executed on commercial simulator or formal licenses.</p>
     </div>
   </section>
 
@@ -297,7 +384,7 @@
       </div>
       <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack compare">
-          <caption class="visually-hidden">Comparison of the four engagement tracks</caption>
+          <caption class="visually-hidden">Comparison of the five engagement tracks</caption>
           <thead>
             <tr><th scope="col">Track</th><th scope="col">Primary objective</th><th scope="col">Typical duration</th><th scope="col">Compute environment</th><th scope="col">Primary deliverable</th><th scope="col">Best fit</th></tr>
           </thead>
@@ -334,6 +421,14 @@
               <td data-label="Deliverable">Deployed stack and runbook</td>
               <td data-label="Best fit">Confidential design programs</td>
             </tr>
+            <tr>
+              <th scope="row"><a href="#agentic-sva">05 · Agentic SVA Synthesis</a></th>
+              <td data-label="Objective">Add graded assertions to a commercial flow</td>
+              <td data-label="Duration">1–2 weeks</td>
+              <td data-label="Compute">Your cloud or an ephemeral container, beside your regression</td>
+              <td data-label="Deliverable">Portable SVA, starter scripts and joint gap report</td>
+              <td data-label="Best fit">VCS, Xcelium or Questa teams</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -352,11 +447,12 @@
           <caption class="visually-hidden">Indicative fee for each engagement</caption>
           <thead><tr><th scope="col">Engagement</th><th scope="col">Duration</th><th scope="col">Indicative fee (USD)</th><th scope="col">Basis</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Compatibility Screen</th><td data-label="Duration">48 business hours</td><td class="fee" data-label="Fee">$0</td><td data-label="Basis">Complimentary non-confidential scope and toolchain fit check</td></tr>
+            <tr><th scope="row">Compatibility Screen</th><td data-label="Duration">2 business days</td><td class="fee" data-label="Fee">$0</td><td data-label="Basis">Complimentary non-confidential scope and toolchain fit check</td></tr>
             <tr><th scope="row"><a href="#diagnostic">01 · RTL Verification &amp; Mutation Diagnostic</a></th><td data-label="Duration">1–2 weeks</td><td class="fee" data-label="Fee">$1,200 – $2,500</td><td data-label="Basis">Fixed scope, small-to-medium RTL blocks</td></tr>
             <tr><th scope="row"><a href="#formal-ci">02 · Formal Equivalence &amp; CI/CD Hardening Sprint</a></th><td data-label="Duration">2–4 weeks</td><td class="fee" data-label="Fee">$2,500 – $5,000</td><td data-label="Basis">Milestone-based</td></tr>
             <tr><th scope="row"><a href="#physical-signoff">03 · Open-PDK Physical Sign-Off &amp; Shuttle Prep</a></th><td data-label="Duration">1–3 weeks</td><td class="fee" data-label="Fee">$1,500 – $3,500</td><td data-label="Basis">Fixed scope, SKY130 and open PDKs</td></tr>
             <tr><th scope="row"><a href="#byoc">04 · Zero-Trust BYOC Infrastructure</a></th><td data-label="Duration">2–3 weeks</td><td class="fee" data-label="Fee">$3,000 – $6,000</td><td data-label="Basis">Fixed scope, AWS, GCP or Modal</td></tr>
+            <tr><th scope="row"><a href="#agentic-sva">05 · Agentic SVA Synthesis &amp; Commercial-Portable Collateral</a></th><td data-label="Duration">1–2 weeks</td><td class="fee" data-label="Fee">$1,800 – $3,800</td><td data-label="Basis">Fixed-scope hybrid, beside your commercial regression</td></tr>
           </tbody>
         </table>
       </div>
@@ -370,13 +466,32 @@
         <div>
           <p class="kicker">Founding Design Partner Program</p>
           <h2 id="partner-title">Q1 2027 Founding Design Partner Slots (2 Open)</h2>
-          <p>For early RISC-V, FPGA and open-PDK shuttle teams who want principal-level work at a reduced fee and are willing to help us build the public record.</p>
+          <p>For early RISC-V, FPGA and open-PDK shuttle teams who want principal-level work at a reduced fee and are willing to help us build the public record. It covers every track, including <a href="#agentic-sva">Track 05, agentic formal SVA synthesis</a>.</p>
         </div>
         <div>
-          <p class="partner-figure">40%<span>fee reduction on Tracks 01–04</span></p>
+          <p class="partner-figure">40%<span>fee reduction on Tracks 01–05</span></p>
           <p>In return, after successful delivery, you provide an anonymized case study and serve as a private reference under NDA.</p>
           <a class="btn btn--primary" href="/order.html?partner=1">Apply for a partner slot <span aria-hidden="true">→</span></a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="dv-partners" aria-labelledby="dv-title">
+    <div class="container">
+      <div class="partner" data-reveal>
+        <div>
+          <p class="kicker">DV Consultancy &amp; Partner Track</p>
+          <h2 id="dv-title">Formal and DV service firms: plug us in.</h2>
+          <p>Add a mutation and formal assurance layer to the programs you already run. Lemma Silicon works white-label or as a named subcontractor, alongside the commercial-tool work under your own MSA.</p>
+          <a class="btn btn--primary" href="mailto:founder@lemmasilicon.dev?subject=DV%20partner%20track">Email founder@lemmasilicon.dev</a>
+        </div>
+        <ul>
+          <li><strong>Your client, your MSA.</strong> We contract with you.</li>
+          <li><strong>No overlap with your seats.</strong> You run the commercial tools. We run the open toolchain.</li>
+          <li><strong>Evidence your client can replay.</strong> Each result comes with its manifest and commands.</li>
+          <li><strong>Honest capacity.</strong> Partner work counts toward our limit of two concurrent engagements.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -439,7 +554,7 @@
         <li>
           <p class="card-num">Stage 01</p>
           <h3>Non-Confidential Compatibility &amp; Scope Screen</h3>
-          <p>Block profile, RTL constructs and toolchain check, at no cost, written up within 48 business hours. No confidential files are exchanged.</p>
+          <p>Block profile, RTL constructs and toolchain check, at no cost, written up within 2 business days. No confidential files are exchanged.</p>
           <p class="output">Output: written scope and compatibility decision</p>
         </li>
         <li>
@@ -471,11 +586,12 @@
         <h2 id="levels-title">Response times and capacity</h2>
       </div>
       <div class="grid grid-4">
-        <div class="stat" data-reveal><p class="stat-label">First reply to your inquiry</p><p class="stat-value">≤ 24 h</p><p>Business hours.</p></div>
-        <div class="stat" data-reveal><p class="stat-label">Written Compatibility Screen</p><p class="stat-value">≤ 48 h</p><p>Business hours, at no cost.</p></div>
+        <div class="stat" data-reveal><p class="stat-label">First reply to your inquiry</p><p class="stat-value">1 business day</p><p>From our base in UTC+6.</p></div>
+        <div class="stat" data-reveal><p class="stat-label">Written Compatibility Screen</p><p class="stat-value">2 business days</p><p>At no cost.</p></div>
         <div class="stat" data-reveal><p class="stat-label">Mid-point checkpoint</p><p class="stat-value">Weekly</p><p>A written async update every week, and a 20-minute review call if you want one.</p></div>
         <div class="stat" data-reveal><p class="stat-label">Active capacity</p><p class="stat-value">2 max</p><p>Concurrent engagements. <strong>Q1 2027: 2 slots open.</strong></p></div>
       </div>
+      <p class="small text-2 mt">Business days are counted at our base in UTC+6, with scheduled overlap windows for EU, UK and US teams.</p>
     </div>
   </section>
 
@@ -541,6 +657,7 @@
               <option value="02">02 · Formal Equivalence &amp; CI/CD Hardening Sprint</option>
               <option value="03">03 · Open-PDK Physical Sign-Off &amp; Shuttle Prep</option>
               <option value="04">04 · Zero-Trust BYOC Infrastructure</option>
+              <option value="05">05 · Agentic SVA Synthesis &amp; Commercial-Portable Collateral</option>
             </select>
           </div>
 
