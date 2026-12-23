@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification &amp; Reproducibility Ledger · Lemma Silicon</title>
+  <meta name="description" content="Dated records with their limits: SKY130 OpenROAD benchmark, dual-engine functional oracle, AXI-Lite mutation and formal sample, and negative model results.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0C1017">
+  <link rel="canonical" href="https://lemmasilicon.dev/evidence.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lemma Silicon">
+  <meta property="og:title" content="Verification &amp; Reproducibility Ledger · Lemma Silicon">
+  <meta property="og:description" content="Dated records with their limits: SKY130 OpenROAD benchmark, dual-engine functional oracle, AXI-Lite mutation and formal sample, and negative model results.">
+  <meta property="og:url" content="https://lemmasilicon.dev/evidence.html">
+  <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verification &amp; Reproducibility Ledger · Lemma Silicon">
+  <meta name="twitter:description" content="Dated records with their limits: SKY130 OpenROAD benchmark, dual-engine functional oracle, AXI-Lite mutation and formal sample, and negative model results.">
+  <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
+  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
+  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
+  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+</svg>
+      <span>Lemma Silicon</span></a>
+      <nav class="nav-primary" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/engagements.html">Engagements</a></li>
+          <li><a href="/evidence.html" aria-current="page">Evidence</a></li>
+          <li><a href="/security.html">Security &amp; BYOC</a></li>
+          <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+        <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" aria-hidden="true"></div>
+  <div class="drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="drawer-head">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
+  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
+  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
+  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+</svg>
+      <span>Lemma Silicon</span></a>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="/">Overview</a>
+      <a href="/engagements.html">Engagements</a>
+      <a href="/evidence.html" aria-current="page">Evidence</a>
+      <a href="/security.html">Security &amp; BYOC</a>
+      <a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn--primary" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+  </div>
+
+  <main id="main">
+  <section class="page-head">
+    <div class="container">
+      <p class="kicker">Evidence</p>
+      <h1>Verification &amp; Reproducibility Ledger</h1>
+      <p class="lead">What was run, on which pinned inputs, what passed, what did not, and where each claim stops. Records are dated, and every figure applies to the run it came from.</p>
+      <ul class="jump" aria-label="On this page">
+        <li><a href="#standard">Standard</a></li>
+        <li><a href="#field-04">SKY130 benchmark</a></li>
+        <li><a href="#oracle">Functional oracle</a></li>
+        <li><a href="#axi-lite">AXI-Lite</a></li>
+        <li><a href="#doctrine-6">Doctrine 6</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="standard" aria-labelledby="standard-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">01 · Standard</p>
+        <h2 id="standard-title">The evidence-first engineering standard</h2>
+      </div>
+      <blockquote data-reveal>Gates are commands that can fail. A gate that cannot fail is not a gate.<cite>Doctrine 3, internal engineering rules</cite></blockquote>
+      <div class="grid grid-4">
+        <article class="card" data-reveal>
+          <h3>Pinned container digests</h3>
+          <p>Tool images are referenced by digest, so a later run uses the same binaries. A moving tag is not evidence.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>SHA-256 manifests</h3>
+          <p>Inputs and outputs are hashed. Files fetched back from cloud storage are checked against the recorded value.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>Deterministic replay</h3>
+          <p>Commands and settings are recorded so a result can be run again, and differences are reported.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>Equal weight to limits</h3>
+          <p>Verified results and scope boundaries appear side by side. A missing value is shown as not measured, never as zero.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="field-04" aria-labelledby="field04-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">02 · FIELD-04 · 22 December 2026</p>
+        <h2 id="field04-title">SKY130 cloud OpenROAD &amp; Gate G3 physical benchmark</h2>
+        <p>A matched evaluation of six runs: three open-source designs, each with the default production recipe and with one candidate recipe proposed by our model-based design-space search. Outcome rules were fixed before the runs.</p>
+      </div>
+
+      <div class="grid grid-4" data-reveal>
+        <div class="stat"><p class="stat-label">Flow completed</p><p class="stat-value">5 of 6</p><p>Default 3 of 3, candidate 2 of 3.</p></div>
+        <div class="stat"><p class="stat-label">Clean on L1–L5</p><p class="stat-value">2 of 6</p><p>Both arms of <code>aes_sbox_dom</code>.</p></div>
+        <div class="stat"><p class="stat-label">Full PASS_G3</p><p class="stat-value">0 of 6</p><p>Not reachable for these cloud runs, as recorded before dispatch.</p></div>
+        <div class="stat"><p class="stat-label">Billed compute</p><p class="stat-value">USD 0.21</p><p>USD 0.18 for the six runs, the rest for two smoke runs.</p></div>
+      </div>
+
+      <p class="note mt" data-reveal>A full PASS_G3 also requires ledger registration, a factory-key signature and the farm image identity, which a cloud run does not have. The physical result is therefore reported separately, as L1–L5.</p>
+
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>Physical layer results. L1 DRC, L2 LVS, L3 three-corner timing, L4 IR drop, L5 antenna and density.</caption>
+          <thead>
+            <tr><th scope="col">Design and recipe</th><th scope="col">L1 DRC</th><th scope="col">L2 LVS</th><th scope="col">L3 timing</th><th scope="col">L4 IR</th><th scope="col">L5 antenna</th><th scope="col">L1–L5</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-start"><th scope="row" class="design">tt_um_LH_<wbr>TapeoutMultiplier<br>default</th><td data-label="L1 DRC"><span class="status status--fail">FAIL</span></td><td data-label="L2 LVS"><span class="status status--fail">FAIL</span></td><td data-label="L3 timing"><span class="status status--gate">DEFECT</span></td><td data-label="L4 IR"><span class="status status--pass">PASS</span></td><td data-label="L5 antenna"><span class="status status--pass">PASS</span></td><td data-label="L1–L5"><span class="status status--fail">Not clean</span></td></tr>
+            <tr><th scope="row" class="design">tt_um_LH_<wbr>TapeoutMultiplier<br>candidate</th><td data-label="L1 DRC"><span class="status status--pass">PASS</span></td><td data-label="L2 LVS"><span class="status status--fail">FAIL</span></td><td data-label="L3 timing"><span class="status status--gate">DEFECT</span></td><td data-label="L4 IR"><span class="status status--pass">PASS</span></td><td data-label="L5 antenna"><span class="status status--pass">PASS</span></td><td data-label="L1–L5"><span class="status status--fail">Not clean</span></td></tr>
+            <tr class="group-start"><th scope="row" class="design">aes_mix_columns<br>default</th><td data-label="L1 DRC"><span class="status status--pass">PASS</span></td><td data-label="L2 LVS"><span class="status status--pass">PASS</span></td><td data-label="L3 timing"><span class="status status--gate">DEFECT</span></td><td data-label="L4 IR"><span class="status status--pass">PASS</span></td><td data-label="L5 antenna"><span class="status status--pass">PASS</span></td><td data-label="L1–L5"><span class="status status--fail">Not clean</span></td></tr>
+            <tr><th scope="row" class="design">aes_mix_columns<br>candidate</th><td data-label="L1 DRC"><span class="status status--na">not run</span></td><td data-label="L2 LVS"><span class="status status--na">not run</span></td><td data-label="L3 timing"><span class="status status--na">not run</span></td><td data-label="L4 IR"><span class="status status--na">not run</span></td><td data-label="L5 antenna"><span class="status status--na">not run</span></td><td data-label="L1–L5"><span class="status status--fail">Flow failed</span></td></tr>
+            <tr class="group-start"><th scope="row" class="design">aes_sbox_dom<br>default</th><td data-label="L1 DRC"><span class="status status--pass">PASS</span></td><td data-label="L2 LVS"><span class="status status--pass">PASS</span></td><td data-label="L3 timing"><span class="status status--pass">PASS</span></td><td data-label="L4 IR"><span class="status status--pass">PASS</span></td><td data-label="L5 antenna"><span class="status status--pass">PASS</span></td><td data-label="L1–L5"><span class="status status--pass">Clean</span></td></tr>
+            <tr><th scope="row" class="design">aes_sbox_dom<br>candidate</th><td data-label="L1 DRC"><span class="status status--pass">PASS</span></td><td data-label="L2 LVS"><span class="status status--pass">PASS</span></td><td data-label="L3 timing"><span class="status status--pass">PASS</span></td><td data-label="L4 IR"><span class="status status--pass">PASS</span></td><td data-label="L5 antenna"><span class="status status--pass">PASS</span></td><td data-label="L1–L5"><span class="status status--pass">Clean</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>Area, power and timing. Changes are candidate against default. Area, power and worst slack are from the typical (tt) corner; power uses default switching activity.</caption>
+          <thead>
+            <tr><th scope="col">Design and recipe</th><th scope="col" class="num">Cell area <span class="unit">(µm²)</span></th><th scope="col" class="num">Die area <span class="unit">(µm²)</span></th><th scope="col" class="num">Power <span class="unit">(mW)</span></th><th scope="col" class="num">Worst slack, tt <span class="unit">(ns)</span></th><th scope="col" class="num">Setup slack, ss <span class="unit">(ns)</span></th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-start"><th scope="row" class="design">tt_um_LH_<wbr>TapeoutMultiplier<br>default</th><td class="num" data-label="Cell area µm²">2681.32</td><td class="num" data-label="Die area µm²">7225.0</td><td class="num" data-label="Power mW">0.594147</td><td class="num" data-label="Slack tt, ns">0.326549</td><td class="num" data-label="Setup ss, ns">−5.729</td></tr>
+            <tr><th scope="row" class="design">tt_um_LH_<wbr>TapeoutMultiplier<br>candidate</th><td class="num" data-label="Cell area µm²">2610.00<span class="delta">−2.7%</span></td><td class="num" data-label="Die area µm²">5710.8<span class="delta">−21%</span></td><td class="num" data-label="Power mW">0.558862<span class="delta">−5.9%</span></td><td class="num" data-label="Slack tt, ns">0.540894<span class="delta">+0.214</span></td><td class="num" data-label="Setup ss, ns">−5.566</td></tr>
+            <tr class="group-start"><th scope="row" class="design">aes_mix_columns<br>default</th><td class="num" data-label="Cell area µm²">10287.4</td><td class="num" data-label="Die area µm²">42025.0</td><td class="num" data-label="Power mW">1.55254</td><td class="num" data-label="Slack tt, ns">2.731579</td><td class="num" data-label="Setup ss, ns">−0.025</td></tr>
+            <tr><th scope="row" class="design">aes_mix_columns<br>candidate</th><td class="num" data-label="Cell area µm²">not measured</td><td class="num" data-label="Die area µm²">not measured</td><td class="num" data-label="Power mW">not measured</td><td class="num" data-label="Slack tt, ns">not measured</td><td class="num" data-label="Setup ss, ns">not measured</td></tr>
+            <tr class="group-start"><th scope="row" class="design">aes_sbox_dom<br>default</th><td class="num" data-label="Cell area µm²">13908.3</td><td class="num" data-label="Die area µm²">36100.0</td><td class="num" data-label="Power mW">7.22700</td><td class="num" data-label="Slack tt, ns">3.742155</td><td class="num" data-label="Setup ss, ns">1.902</td></tr>
+            <tr><th scope="row" class="design">aes_sbox_dom<br>candidate</th><td class="num" data-label="Cell area µm²">13636.8<span class="delta">−2.0%</span></td><td class="num" data-label="Die area µm²">21905.2<span class="delta">−39%</span></td><td class="num" data-label="Power mW">7.61444<span class="delta">+5.4%</span></td><td class="num" data-label="Slack tt, ns">4.102319<span class="delta">+0.360</span></td><td class="num" data-label="Setup ss, ns">2.081</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2 mt">
+        <div class="card" data-reveal>
+          <h3>Why runs did not close</h3>
+          <ul>
+            <li><strong>Multiplier, both recipes:</strong> LVS property errors on <code>conb_1</code> and slow-corner setup slack of −5.73 ns and −5.57 ns. The default also has two <code>licon.8a</code> DRC errors.</li>
+            <li><strong>aes_mix_columns, candidate:</strong> placement stopped with <code>FLW-0024</code>, density above 1.0.</li>
+            <li><strong>Register-free designs:</strong> infinite hold slack is marked DEFECT by gate design. The <code>aes_mix_columns</code> default also misses slow-corner setup by 0.025 ns.</li>
+            <li>The candidate recipe closed no design that the default did not.</li>
+          </ul>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Reproduction parity</h3>
+          <ul>
+            <li><strong>Farm to cloud:</strong> all three default runs match the farm run on synthesis netlist SHA-256 and on worst slack to every printed digit.</li>
+            <li><strong>Mac re-grade:</strong> both <code>aes_sbox_dom</code> bundles, re-graded on a Mac with the committed gate, gave identical layers and defects.</li>
+            <li><strong>Transfer integrity:</strong> files pulled from cloud storage match the SHA-256 in each run record.</li>
+          </ul>
+          <h3 class="mt">Boundaries</h3>
+          <ul>
+            <li>Three designs, one run each. This is not a calibration curve.</li>
+            <li>The designs are third-party open source. Results describe these recipes on these inputs; they are not a defect report on the upstream work, and no endorsement is implied.</li>
+            <li>These are physical-design runs. No silicon was fabricated.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt" data-reveal>
+        <h3>Run identity</h3>
+        <dl class="spec-list">
+          <div><dt>Run</dt><dd><code>field04-orfs-paired-20261222T130812Z</code></dd></div>
+          <div><dt>Plan SHA-256</dt><dd><code>7a7995abcfccadfaecf35ddd67b3b0ab53b2ba54744d256defe3af4dbe499521</code></dd></div>
+          <div><dt>Flow image</dt><dd><code>openroad/orfs@sha256:d693b481aef1e9773724f0bb9c88fff39b72304a7511c01627e838f00b5e8c3a</code></dd></div>
+          <div><dt>Gate</dt><dd>Gate G3, specification 1.2.0, unchanged for this run</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="oracle" aria-labelledby="oracle-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">03 · Functional oracle</p>
+        <h2 id="oracle-title">Dual-engine functional oracle</h2>
+        <p>Eighteen cases, each with a reference file and a defective file in which an operator was altered. A candidate fix passes only when the Verilator testbench and Yosys EQY equivalence both pass.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack">
+          <caption>Calibration and control results</caption>
+          <thead><tr><th scope="col">Control</th><th scope="col">What it checks</th><th scope="col" class="num">Expected</th><th scope="col" class="num">Measured</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reference fix</th><td data-label="Checks">A correct answer is accepted</td><td class="num" data-label="Expected">18/18 pass</td><td class="num" data-label="Measured">18/18 pass</td></tr>
+            <tr><th scope="row">Unmodified defective file</th><td data-label="Checks">The defect is detected</td><td class="num" data-label="Expected">0/18 pass</td><td class="num" data-label="Measured">0/18 pass</td></tr>
+            <tr><th scope="row">Patch that changes nothing</th><td data-label="Checks">A well-formed no-op earns no credit</td><td class="num" data-label="Expected">0/18 pass</td><td class="num" data-label="Measured">0/18 pass</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-2 mt">
+        <div class="card" data-reveal>
+          <h3>Why two engines</h3>
+          <p>A testbench can pass a change that it never exercises. Equivalence checking compares the logic itself. Requiring both, with an undecided result never counted as a pass, keeps the oracle fail-closed.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Boundaries</h3>
+          <p>These figures test the oracle, not a model: the reference is compared with itself. All 18 cases share one source lineage, so they support no general claim about other repositories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="axi-lite" aria-labelledby="axi-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">04 · Public methodology sample</p>
+        <h2 id="axi-title">AXI-Lite verification effectiveness</h2>
+        <p>The AXI-Lite shared interconnect from <a href="https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53" rel="noopener">alexforencich/verilog-axi</a> at commit <code>516bd5d</code>. Third-party open-source RTL; no endorsement, sponsorship or review by the author is implied. The upstream repository is now deprecated in favour of its successor, and the sample stays tied to this commit for reproducibility.</p>
+      </div>
+
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack">
+          <caption>Recorded results</caption>
+          <thead><tr><th scope="col">Activity</th><th scope="col">Recorded result</th><th scope="col">How to read it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Simulation regression</th><td data-label="Result">30/30 executions passed</td><td data-label="Reading">A run count across configurations and seeds, not 30 distinct test cases.</td></tr>
+            <tr><th scope="row">Mutation analysis</th><td data-label="Result">30/31 mutations detected</td><td data-label="Reading">Icarus Verilog, three configurations, one seed, hand-defined mutation list. M25 survived.</td></tr>
+            <tr><th scope="row">ABC PDR</th><td data-label="Result">40/40 assertions proven</td><td data-label="Reading">Under the harness assumptions, for one small parameter set.</td></tr>
+            <tr><th scope="row">Bounded model checking</th><td data-label="Result">Passed</td><td data-label="Reading">A bounded result.</td></tr>
+            <tr><th scope="row">k-induction</th><td data-label="Result"><span class="status status--gate">UNKNOWN</span></td><td data-label="Reading">No pass is claimed for this task.</td></tr>
+            <tr><th scope="row">Cover</th><td data-label="Result">One expected-unreachable target not reached</td><td data-label="Reading">A cover result, reported apart from the proofs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2 mt">
+        <div class="card" data-reveal>
+          <h3>Case study: surviving mutation M25</h3>
+          <p>M25 removes the clearing of <code>m_axil_bready</code> after a write response, so READY stays asserted for one extra cycle after the B-channel handshake. The compliant subordinate models show no difference in behaviour, so the regression passes, and the current properties do not detect it.</p>
+          <p><strong>Classification: survived, unresolved.</strong> It has not been proven equivalent, and it has not been shown to be an observable protocol defect. No bug in the upstream RTL is claimed.</p>
+          <p><strong>Next step:</strong> decide whether the extra READY cycle violates a documented interface requirement or an intended invariant, and add a test only where the specification requires the behaviour.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Declared proof boundaries</h3>
+          <ul>
+            <li>Formal parameters: two subordinate ports, two manager ports, 8-bit data and 8-bit address width.</li>
+            <li>Assumptions include at most one outstanding write and one outstanding read per manager.</li>
+            <li>Reproduced from a fresh checkout on the original host. Reproduction on an independent host is planned.</li>
+            <li>Not covered: other parameter sets, UVM environments, vendor primitives, encrypted RTL, gate-level behaviour, timing, CDC/RDC, physical implementation and silicon.</li>
+          </ul>
+          <h3 class="mt">Recorded toolchain</h3>
+          <ul class="meta-row"><li>cocotb 2.1.0</li><li>Verilator 5.050</li><li>Icarus 13.0</li><li>Yosys 0.68</li><li>SymbiYosys</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="doctrine-6" aria-labelledby="doctrine-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">05 · Doctrine 6</p>
+        <h2 id="doctrine-title">Empirical AI/EDA gating</h2>
+        <p>We test our own models against the same deterministic gates as any other change. Two language-model adapters are locked as verified negative results, and the design-space search policy stays strictly advisory behind real OpenROAD runs.</p>
+      </div>
+      <blockquote data-reveal>Negative results are first-class evidence and are reported, not dropped.<cite>Doctrine 6, internal engineering rules</cite></blockquote>
+
+      <div class="grid grid-2">
+        <div class="card" data-reveal>
+          <p class="card-num">FIELD-02B · whole-file repair</p>
+          <h3>Copy shortcut caught</h3>
+          <p>A StarCoder2-3B adapter trained to output the corrected file returned the defective file unchanged in 17 of 18 cases. Tuned 1/18, base 1/18. Validation loss alone looked healthy. <strong>Locked, not shipped.</strong></p>
+        </div>
+        <div class="card" data-reveal>
+          <p class="card-num">FIELD-03 · patch format</p>
+          <h3>Format learned, repair not learned</h3>
+          <p>With minimal patches as the target, 17 of 18 patches applied and none touched the defective line. Tuned 0/18, base 0/18; every base answer failed on the patch format, so this does not measure whether base can find the defect. <strong>Locked, not shipped.</strong></p>
+        </div>
+      </div>
+
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>FIELD-04: surrogate predictions, frozen before the runs, against SKY130 OpenROAD measurements</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Predicted</th><th scope="col">Measured</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Slack</th><td data-label="Predicted">Model value per run</td><td data-label="Measured">0.88 to 1.66 ns worse than predicted in all five completed runs</td></tr>
+            <tr><th scope="row">Area gain of candidate recipes</th><td data-label="Predicted">23% and 33%</td><td data-label="Measured">2.7% and 2.0%</td></tr>
+            <tr><th scope="row">Power, aes_sbox_dom</th><td data-label="Predicted">5% lower with the candidate</td><td data-label="Measured">5.4% higher, and about four times the predicted value in both arms</td></tr>
+            <tr><th scope="row">Closure probability</th><td data-label="Predicted">Used to rank designs</td><td data-label="Measured">The one design that closed had the lowest value. Brier score 0.377 over five labelled runs; always answering 0.5 scores 0.25</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note note--amber mt" data-reveal><strong>Decision.</strong> Predictions are advisory and every recipe requires a real OpenROAD run. Predicted closure is shown but no longer used to rank. Scope of the negative results: one base model, one seed and 18 cases of one lineage. They do not show that other models or data would fail.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="ev-cta">
+    <div class="container">
+      <div class="banner" data-reveal>
+        <h2 id="ev-cta">Ask for the same discipline on your block.</h2>
+        <p>No proprietary RTL is required to scope.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+          <a class="btn" href="/security.html">Security &amp; BYOC</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
+  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
+  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
+  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+</svg>
+          <span>Lemma Silicon</span></a>
+          <p>Deterministic verification and physical sign-off infrastructure for modern silicon.</p>
+          <p>Dhaka &amp; Global Remote</p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/engagements.html">Engagements</a></li>
+            <li><a href="/evidence.html">Evidence</a></li>
+            <li><a href="/security.html">Security &amp; BYOC</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub Org</a></li>
+            <li><a href="https://www.linkedin.com/company/lemma-silicon" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><span class="email-role">Scoping and partnerships</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
+            <li><span class="email-role">IP security and responsible disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Lemma Silicon</span>
+        <span>No analytics or tracking scripts. Your theme choice stays in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

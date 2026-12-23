@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemma Silicon · Deterministic Verification &amp; Physical Sign-Off</title>
+  <meta name="description" content="Reproducible formal verification, mutation sensitivity analysis and cloud OpenROAD sign-off, engineered to run inside your own cloud perimeter.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0C1017">
+  <link rel="canonical" href="https://lemmasilicon.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lemma Silicon">
+  <meta property="og:title" content="Lemma Silicon · Deterministic Verification &amp; Physical Sign-Off">
+  <meta property="og:description" content="Reproducible formal verification, mutation sensitivity analysis and cloud OpenROAD sign-off, engineered to run inside your own cloud perimeter.">
+  <meta property="og:url" content="https://lemmasilicon.dev/">
+  <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lemma Silicon · Deterministic Verification &amp; Physical Sign-Off">
+  <meta name="twitter:description" content="Reproducible formal verification, mutation sensitivity analysis and cloud OpenROAD sign-off, engineered to run inside your own cloud perimeter.">
+  <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
+  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
+  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
+  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+</svg>
+      <span>Lemma Silicon</span></a>
+      <nav class="nav-primary" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/engagements.html">Engagements</a></li>
+          <li><a href="/evidence.html">Evidence</a></li>
+          <li><a href="/security.html">Security &amp; BYOC</a></li>
+          <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+        <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" aria-hidden="true"></div>
+  <div class="drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="drawer-head">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
+  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
+  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
+  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+</svg>
+      <span>Lemma Silicon</span></a>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="/" aria-current="page">Overview</a>
+      <a href="/engagements.html">Engagements</a>
+      <a href="/evidence.html">Evidence</a>
+      <a href="/security.html">Security &amp; BYOC</a>
+      <a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn--primary" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+  </div>
+
+  <main id="main">
+  <section class="hero">
+    <div class="container">
+      <p class="pill">AUDITABLE PRE-SILICON INFRASTRUCTURE · RTL TO PHYSICAL SIGN-OFF</p>
+      <h1>Deterministic Verification &amp; Physical Sign-Off for Modern Silicon.</h1>
+      <p class="hero-sub">Lemma Silicon delivers reproducible formal verification, mutation sensitivity analysis, and bit-exact cloud OpenROAD sign-off—engineered to run cleanly inside your own cloud perimeter.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/engagements.html">Explore All Engagements</a>
+        <a class="btn" href="/evidence.html">Inspect Verified Evidence</a>
+      </div>
+
+      <div class="telemetry grid grid-4">
+        <div class="stat">
+          <p class="stat-label">Bit-Exact Reproducibility</p>
+          <p class="stat-value">3 of 3</p>
+          <p>Farm and cloud CPU runs matched on synthesis netlist SHA-256 and worst slack (FIELD-04, default recipe).</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Dual-Engine Oracle</p>
+          <p class="stat-value">18/18 · 0/18</p>
+          <p>18/18 reference PASS and 0/18 defective PASS, judged by Verilator and Yosys EQY together.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">L1–L5 Physical Gating</p>
+          <p class="stat-value">5 layers</p>
+          <p>DRC, LVS, multi-corner timing, IR drop and antenna checks, each reported on its own.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Zero-Trust BYOC</p>
+          <p class="stat-value">Your cloud</p>
+          <p>Built to run inside your AWS, GCP or Modal account, with no client IP retained.</p>
+        </div>
+      </div>
+      <p class="telemetry-note">Each measured figure has its record and its limits on the <a href="/evidence.html">Evidence</a> page.</p>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="architecture-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Architecture</p>
+        <h2 id="architecture-title">From RTL to an attested result, on one deterministic path.</h2>
+        <p>Every layer is a command that can fail. A failing layer stops promotion and returns a finding to the design.</p>
+      </div>
+
+      <figure class="schematic" data-reveal>
+        <svg class="schematic-wide" viewBox="0 0 1200 310" role="img" aria-labelledby="scw-t scw-d">
+          <title id="scw-t">Verification-to-Silicon Pipeline Schematic</title>
+          <desc id="scw-d">RTL and specification flow into layer 1, verification with Verilator, SymbiYosys and mutation analysis; then layer 2, a pinned OpenROAD cloud build; then layer 3, Gate G3 sign-off covering L1 to L5; and finally a SHA-256 attestation manifest. A failing layer returns a finding to the design.</desc>
+          <rect class="sc-bound" x="247" y="46" width="706" height="194" rx="16"/>
+          <text class="sc-bound-text" x="600" y="72" text-anchor="middle">CUSTOMER CLOUD PERIMETER (BYOC)</text>
+          <rect class="sc-node" x="20" y="92" width="196" height="128" rx="10"/>
+          <text class="sc-tag" x="118" y="122" text-anchor="middle">INPUT</text>
+          <text class="sc-title" x="118" y="147" text-anchor="middle">RTL + Spec</text>
+          <text class="sc-sub" x="118" y="172" text-anchor="middle">Verilog / SystemVerilog</text>
+          <text class="sc-sub" x="118" y="189" text-anchor="middle">constraints · intent</text>
+          <rect class="sc-node" x="261" y="92" width="196" height="128" rx="10"/>
+          <text class="sc-tag" x="359" y="122" text-anchor="middle">LAYER 1</text>
+          <text class="sc-title" x="359" y="147" text-anchor="middle">Function &amp; Proof</text>
+          <text class="sc-sub" x="359" y="172" text-anchor="middle">Verilator · SymbiYosys</text>
+          <text class="sc-sub" x="359" y="189" text-anchor="middle">Mutation analysis</text>
+          <rect class="sc-node" x="502" y="92" width="196" height="128" rx="10"/>
+          <text class="sc-tag" x="600" y="122" text-anchor="middle">LAYER 2</text>
+          <text class="sc-title" x="600" y="147" text-anchor="middle">Physical Build</text>
+          <text class="sc-sub" x="600" y="172" text-anchor="middle">Pinned OpenROAD Cloud</text>
+          <text class="sc-sub" x="600" y="189" text-anchor="middle">image pinned by digest</text>
+          <rect class="sc-node" x="743" y="92" width="196" height="128" rx="10"/>
+          <text class="sc-tag" x="841" y="122" text-anchor="middle">LAYER 3</text>
+          <text class="sc-title" x="841" y="147" text-anchor="middle">Gate G3 Sign-Off</text>
+          <text class="sc-sub" x="841" y="172" text-anchor="middle">L1 DRC · L2 LVS · L3 STA</text>
+          <text class="sc-sub" x="841" y="189" text-anchor="middle">L4 IR · L5 antenna</text>
+          <rect class="sc-node sc-node--key" x="984" y="92" width="196" height="128" rx="10"/>
+          <text class="sc-tag" x="1082" y="122" text-anchor="middle">OUTPUT</text>
+          <text class="sc-title" x="1082" y="147" text-anchor="middle">Attestation Manifest</text>
+          <text class="sc-sub" x="1082" y="172" text-anchor="middle">SHA-256 of inputs,</text>
+          <text class="sc-sub" x="1082" y="189" text-anchor="middle">tools and outputs</text>
+          <path class="sc-wire" d="M216 156H255"/>
+          <path class="sc-head" d="M261 156l-9 -5v10z"/>
+          <path class="sc-wire" d="M457 156H496"/>
+          <path class="sc-head" d="M502 156l-9 -5v10z"/>
+          <path class="sc-wire" d="M698 156H737"/>
+          <path class="sc-head" d="M743 156l-9 -5v10z"/>
+          <path class="sc-wire" d="M939 156H978"/>
+          <path class="sc-head" d="M984 156l-9 -5v10z"/>
+          <path class="sc-return" d="M841 220V276H118V228"/>
+          <path class="sc-return" d="M359 220V276M600 220V276"/>
+          <path class="sc-return-head" d="M118 222l-5 9h10z"/>
+          <text class="sc-return-text" x="480" y="297" text-anchor="middle">fail-closed: a failing layer returns a finding to the design</text>
+        </svg>
+        <svg class="schematic-tall" viewBox="0 0 360 716" role="img" aria-labelledby="sct-t sct-d">
+          <title id="sct-t">Verification-to-Silicon Pipeline Schematic</title>
+          <desc id="sct-d">RTL and specification flow into layer 1, verification with Verilator, SymbiYosys and mutation analysis; then layer 2, a pinned OpenROAD cloud build; then layer 3, Gate G3 sign-off covering L1 to L5; and finally a SHA-256 attestation manifest. A failing layer returns a finding to the design.</desc>
+          <rect class="sc-bound" x="22" y="132" width="316" height="420" rx="16"/>
+          <text class="sc-bound-text" x="34" y="148">BYOC PERIMETER</text>
+          <rect class="sc-node" x="40" y="16" width="280" height="100" rx="10"/>
+          <text class="sc-tag" x="180" y="38" text-anchor="middle">INPUT</text>
+          <text class="sc-title" x="180" y="63" text-anchor="middle">RTL + Spec</text>
+          <text class="sc-sub" x="180" y="88" text-anchor="middle">Verilog / SystemVerilog</text>
+          <text class="sc-sub" x="180" y="105" text-anchor="middle">constraints · intent</text>
+          <rect class="sc-node" x="40" y="156" width="280" height="100" rx="10"/>
+          <text class="sc-tag" x="180" y="178" text-anchor="middle">LAYER 1</text>
+          <text class="sc-title" x="180" y="203" text-anchor="middle">Function &amp; Proof</text>
+          <text class="sc-sub" x="180" y="228" text-anchor="middle">Verilator · SymbiYosys</text>
+          <text class="sc-sub" x="180" y="245" text-anchor="middle">Mutation analysis</text>
+          <rect class="sc-node" x="40" y="296" width="280" height="100" rx="10"/>
+          <text class="sc-tag" x="180" y="318" text-anchor="middle">LAYER 2</text>
+          <text class="sc-title" x="180" y="343" text-anchor="middle">Physical Build</text>
+          <text class="sc-sub" x="180" y="368" text-anchor="middle">Pinned OpenROAD Cloud</text>
+          <text class="sc-sub" x="180" y="385" text-anchor="middle">image pinned by digest</text>
+          <rect class="sc-node" x="40" y="436" width="280" height="100" rx="10"/>
+          <text class="sc-tag" x="180" y="458" text-anchor="middle">LAYER 3</text>
+          <text class="sc-title" x="180" y="483" text-anchor="middle">Gate G3 Sign-Off</text>
+          <text class="sc-sub" x="180" y="508" text-anchor="middle">L1 DRC · L2 LVS · L3 STA</text>
+          <text class="sc-sub" x="180" y="525" text-anchor="middle">L4 IR · L5 antenna</text>
+          <rect class="sc-node sc-node--key" x="40" y="576" width="280" height="100" rx="10"/>
+          <text class="sc-tag" x="180" y="598" text-anchor="middle">OUTPUT</text>
+          <text class="sc-title" x="180" y="623" text-anchor="middle">Attestation Manifest</text>
+          <text class="sc-sub" x="180" y="648" text-anchor="middle">SHA-256 of inputs,</text>
+          <text class="sc-sub" x="180" y="665" text-anchor="middle">tools and outputs</text>
+          <path class="sc-wire" d="M180 116V150"/>
+          <path class="sc-head" d="M180 156l-5 -9h10z"/>
+          <path class="sc-wire" d="M180 256V290"/>
+          <path class="sc-head" d="M180 296l-5 -9h10z"/>
+          <path class="sc-wire" d="M180 396V430"/>
+          <path class="sc-head" d="M180 436l-5 -9h10z"/>
+          <path class="sc-wire" d="M180 536V570"/>
+          <path class="sc-head" d="M180 576l-5 -9h10z"/>
+          <path class="sc-return" d="M320 486H350V66H328"/>
+          <path class="sc-return" d="M320 206H350M320 346H350"/>
+          <path class="sc-return-head" d="M322 66l9 -5v10z"/>
+          <text class="sc-return-text" x="180" y="702" text-anchor="middle">dashed: a failing layer returns a finding</text>
+        </svg>
+        <figcaption>Verification-to-Silicon pipeline. Layers 1 to 3 can run inside your own cloud account.</figcaption>
+      </figure>
+
+      <div class="grid grid-3">
+        <article class="card" data-reveal>
+          <p class="card-num">Pillar 01</p>
+          <h3>Functional &amp; Formal Proof</h3>
+          <p>Directed and constrained-random regression, mutation analysis and SymbiYosys properties. Surviving mutations and assumptions are reported beside the passes.</p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="card-num">Pillar 02</p>
+          <h3>Physical Closure Verification</h3>
+          <p>OpenROAD/ORFS runs on SKY130 from a digest-pinned image, followed by DRC, LVS, three-corner timing, IR drop and antenna checks.</p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="card-num">Pillar 03</p>
+          <h3>Cryptographic Provenance</h3>
+          <p>SHA-256 manifests for inputs and outputs, pinned container digests, exact commands and exit codes, so a reviewer can replay the result.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engagements" aria-labelledby="engagements-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Engagements</p>
+        <h2 id="engagements-title">Four engagement tracks, each scoped in writing.</h2>
+        <p>Choose a fixed-scope diagnostic, a hardening sprint, a physical sign-off run or a deployment in your own cloud.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card track-card" data-reveal>
+          <ul class="meta-row"><li>Track 01</li><li>1–2 weeks</li><li>Fixed scope</li></ul>
+          <h3>RTL Verification Effectiveness &amp; Mutation Diagnostic</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>RTL and DV leads with a passing regression who need to know what it would miss.</dd>
+            <dt>Core deliverable</dt>
+            <dd>Prioritized findings report with a surviving-mutation matrix.</dd>
+          </dl>
+          <a class="card-link" href="/engagements.html#diagnostic">View Full Scope <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card track-card" data-reveal>
+          <ul class="meta-row"><li>Track 02</li><li>2–4 weeks</li><li>Sprint</li></ul>
+          <h3>Formal Equivalence &amp; CI/CD Hardening Sprint</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>Teams that change RTL often and want proof and regression gates in CI.</dd>
+            <dt>Core deliverable</dt>
+            <dd>Reproducible formal and equivalence harness wired into your CI.</dd>
+          </dl>
+          <a class="card-link" href="/engagements.html#formal-ci">View Full Scope <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card track-card" data-reveal>
+          <ul class="meta-row"><li>Track 03</li><li>1–3 weeks</li><li>SKY130 / Gate G3</li></ul>
+          <h3>Open-PDK Cloud Physical Sign-Off &amp; Shuttle Prep</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>Open-PDK and shuttle teams preparing a block for submission.</dd>
+            <dt>Core deliverable</dt>
+            <dd>Layer-by-layer L1–L5 report with a SHA-256 evidence manifest.</dd>
+          </dl>
+          <a class="card-link" href="/engagements.html#physical-signoff">View Full Scope <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card track-card" data-reveal>
+          <ul class="meta-row"><li>Track 04</li><li>2–3 weeks</li><li>Enterprise deployment</li></ul>
+          <h3>Zero-Trust BYOC Verification Infrastructure</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>Security-conscious teams whose RTL cannot leave their own cloud.</dd>
+            <dt>Core deliverable</dt>
+            <dd>Pinned verification stack deployed in your account, with a runbook.</dd>
+          </dl>
+          <a class="card-link" href="/engagements.html#byoc">View Full Scope <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inspector" aria-labelledby="inspector-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Verification evidence inspector</p>
+        <h2 id="inspector-title">What was run, what passed, and what did not.</h2>
+        <p>Four records from our own engineering work. Passing and failing results are shown with equal weight.</p>
+      </div>
+
+      <div class="console" data-tabs data-reveal>
+        <div class="tablist" role="tablist" aria-label="Evidence records">
+          <button class="tab" type="button" role="tab" id="tab-orfs" aria-controls="panel-orfs" aria-selected="true">Cloud ORFS Reproducibility</button>
+          <button class="tab" type="button" role="tab" id="tab-oracle" aria-controls="panel-oracle" aria-selected="false">Dual-Engine Oracle</button>
+          <button class="tab" type="button" role="tab" id="tab-mutation" aria-controls="panel-mutation" aria-selected="false">Mutation &amp; Formal Audit</button>
+          <button class="tab" type="button" role="tab" id="tab-gating" aria-controls="panel-gating" aria-selected="false">Model Gating · Doctrine 6</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-orfs" aria-labelledby="tab-orfs" tabindex="0">
+          <h3>Cloud ORFS Reproducibility · SKY130</h3>
+          <p>FIELD-04, 22 December 2026. Three designs, default recipe, compared with an earlier farm run of the same inputs.</p>
+          <div class="table-wrap table-wrap--stack">
+            <table class="table-stack">
+              <caption>Default-recipe cloud runs. “Matched” means the farm and cloud values are identical.</caption>
+              <thead>
+                <tr><th scope="col">Design</th><th scope="col">Netlist SHA-256 (matched)</th><th scope="col" class="num">Worst slack, tt <span class="unit">(ns)</span></th><th scope="col">L1–L5</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" class="design">tt_um_LH_TapeoutMultiplier</th><td class="num" data-label="Netlist">95b7e559…e017</td><td class="num" data-label="Slack tt, ns">0.326549</td><td data-label="L1–L5"><span class="status status--fail">DRC, LVS, timing</span></td></tr>
+                <tr><th scope="row" class="design">aes_mix_columns</th><td class="num" data-label="Netlist">547ed71f…a28b</td><td class="num" data-label="Slack tt, ns">2.731579</td><td data-label="L1–L5"><span class="status status--gate">Timing defect</span></td></tr>
+                <tr><th scope="row" class="design">aes_sbox_dom</th><td class="num" data-label="Netlist">d7f313ce…9610</td><td class="num" data-label="Slack tt, ns">3.742155</td><td data-label="L1–L5"><span class="status status--pass">Clean</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>Farm-to-cloud netlist hash and worst slack were identical in all three default runs.</li>
+            <li>Mac re-grade parity: both <code>aes_sbox_dom</code> sign-off bundles, from the default and candidate recipes, produced identical layers and defects.</li>
+            <li>Compute: USD 0.18 billed for the six paired runs, USD 0.21 including two smoke runs.</li>
+          </ul>
+          <a class="card-link" href="/evidence.html#field-04">Full six-run benchmark <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-oracle" aria-labelledby="tab-oracle" tabindex="0">
+          <h3>Dual-Engine Functional Oracle</h3>
+          <p>An 18-case suite. A case passes only when the Verilator testbench and Yosys EQY both pass.</p>
+          <div class="mini-stats">
+            <div><b>18/18</b><span>Gold control: reference fixes pass</span></div>
+            <div><b>0/18</b><span>Broken control: unmodified defective files pass</span></div>
+            <div><b>0/18</b><span>Well-formed patches that change nothing pass</span></div>
+          </div>
+          <ul>
+            <li>Deterministic replay: scoring the same answers twice gave the same verdicts.</li>
+            <li>Boundary: these figures calibrate the oracle itself. All 18 cases share one source lineage.</li>
+          </ul>
+          <a class="card-link" href="/evidence.html#oracle">Method and controls <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-mutation" aria-labelledby="tab-mutation" tabindex="0">
+          <h3>Mutation &amp; Formal Audit · AXI-Lite interconnect</h3>
+          <p>A public methodology sample on third-party open-source RTL (<code>alexforencich/verilog-axi</code>) at a pinned commit.</p>
+          <div class="mini-stats">
+            <div><b>30/31</b><span>Injected mutations detected</span></div>
+            <div><b>40/40</b><span>ABC PDR assertions proven</span></div>
+            <div><b>M25</b><span>Surviving mutation, open verification question</span></div>
+          </div>
+          <p>M25 leaves <code>m_axil_bready</code> asserted for one cycle after the write-response handshake. Neither the regression nor the properties detect it. It is isolated as an actionable verification gap, and no defect in the upstream RTL is claimed.</p>
+          <a class="card-link" href="/evidence.html#axi-lite">Scope and proof boundaries <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-gating" aria-labelledby="tab-gating" tabindex="0">
+          <h3>Empirical Model Gating · Doctrine 6</h3>
+          <blockquote>Negative results are first-class evidence and are reported, not dropped.<cite>Doctrine 6, internal engineering rules</cite></blockquote>
+          <div class="table-wrap table-wrap--stack">
+            <table class="table-stack">
+              <caption>Deterministic gates applied to our own models before anything shipped.</caption>
+              <thead><tr><th scope="col">Record</th><th scope="col">What the gate found</th><th scope="col">Decision</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FIELD-02B</th><td data-label="Finding">LLM copy shortcut: the tuned model returned the defective file unchanged in 17 of 18 cases. Tuned 1/18, base 1/18.</td><td data-label="Decision">Adapter not shipped</td></tr>
+                <tr><th scope="row">FIELD-03</th><td data-label="Finding">Patches applied cleanly in 17 of 18 cases and none touched the defect. Tuned 0/18, base 0/18.</td><td data-label="Decision">Adapter not shipped</td></tr>
+                <tr><th scope="row">FIELD-04</th><td data-label="Finding">Surrogate miscalibration against real SKY130 OpenROAD runs: slack 0.88 to 1.66 ns worse than predicted in all five completed runs.</td><td data-label="Decision">Policy stays advisory</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="card-link" href="/evidence.html#doctrine-6">Predicted against measured <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="track-record" aria-labelledby="record-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Open-source &amp; ecosystem track record</p>
+        <h2 id="record-title">Work you can check in public.</h2>
+        <p>Independent technical contributions. No endorsement by any project, foundation or maintainer is implied.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card record-card" data-reveal>
+          <span class="status status--pending">Open, in review</span>
+          <h3>OpenHW Ecosystem</h3>
+          <p>CV32E20 pull request with bind-based SymbiYosys checks for the decoder and CSRs. Its formal and mutation method is in review with a project maintainer.</p>
+          <a class="card-link" href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">cv32e20-dv #80 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card record-card" data-reveal>
+          <span class="status status--pass">Merged upstream</span>
+          <h3>Machdyne Open Hardware</h3>
+          <p>RTL and testbench fix in a random-number core: a sample that fails a health test is now withheld in the same cycle. Merged 21 December 2026.</p>
+          <a class="card-link" href="https://github.com/machdyne/angst/pull/1" rel="noopener">machdyne/angst #1 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card record-card" data-reveal>
+          <span class="status status--pass">Public sample</span>
+          <h3>Public AXI-Lite Audit</h3>
+          <p>Reproducible regression, mutation and SymbiYosys formal benchmark on a pinned open-source interconnect, with its limits stated.</p>
+          <a class="card-link" href="/evidence.html#axi-lite">Read the results <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card record-card" data-reveal>
+          <span class="status status--na">Planned</span>
+          <h3>Upcoming Open-Source Wedge</h3>
+          <p><code>lemma-gate</code>, a GitHub Action aimed at a 2-minute CI verification pass on public Verilog and SystemVerilog repositories. Not yet released.</p>
+          <a class="card-link" href="https://github.com/lemma-silicon" rel="noopener">Follow the organization <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="banner" data-reveal>
+        <h2 id="cta-title">Begin with a non-confidential technical compatibility screen. No proprietary RTL is required to scope.</h2>
+        <p>Describe the block, the tool flow and the milestone. A written scope and compatibility decision follows.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/engagements.html#scoping-builder">Configure Scoping Brief</a>
+          <a class="btn" href="mailto:founder@lemmasilicon.dev">Email founder@lemmasilicon.dev</a>
+          <button class="btn" type="button" data-copy="founder@lemmasilicon.dev"><span data-copy-label>Copy Email</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
+  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
+  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
+  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+</svg>
+          <span>Lemma Silicon</span></a>
+          <p>Deterministic verification and physical sign-off infrastructure for modern silicon.</p>
+          <p>Dhaka &amp; Global Remote</p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/engagements.html">Engagements</a></li>
+            <li><a href="/evidence.html">Evidence</a></li>
+            <li><a href="/security.html">Security &amp; BYOC</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub Org</a></li>
+            <li><a href="https://www.linkedin.com/company/lemma-silicon" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><span class="email-role">Scoping and partnerships</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
+            <li><span class="email-role">IP security and responsible disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Lemma Silicon</span>
+        <span>No analytics or tracking scripts. Your theme choice stays in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>
