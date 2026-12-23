@@ -4,18 +4,20 @@
 
 **Deterministic verification and physical sign-off infrastructure for modern silicon.**
 
-[**Start your order**](https://lemmasilicon.dev/order.html) · [Services](https://lemmasilicon.dev/engagements.html) · [Evidence](https://lemmasilicon.dev/evidence.html) · [Security & BYOC](https://lemmasilicon.dev/security.html) · [About the founder](https://lemmasilicon.dev/about.html)
+[**Start your order**](https://lemmasilicon.dev/order.html) · [Services](https://lemmasilicon.dev/engagements.html) · [Evidence](https://lemmasilicon.dev/evidence.html) · [Security & BYOC](https://lemmasilicon.dev/security.html) · [About the founder](https://lemmasilicon.dev/about.html) · [Privacy and terms](https://lemmasilicon.dev/legal.html)
 
 Lemma Silicon finds what a passing testbench misses, with formal proof, mutation analysis and reproducible cloud OpenROAD runs, built to run inside your own cloud perimeter. The work complements commercial EDA flows with open-toolchain infrastructure.
 
 ## Services
 
-| Track | Scope | Typical duration |
-| --- | --- | --- |
-| [01 · Verification effectiveness and mutation diagnostic](https://lemmasilicon.dev/engagements.html#diagnostic) | What a passing regression would miss | 1–2 weeks |
-| [02 · Formal equivalence and CI/CD hardening](https://lemmasilicon.dev/engagements.html#formal-ci) | Proofs and fail-closed gates in CI | 2–4 weeks |
-| [03 · Open-PDK physical sign-off and shuttle prep](https://lemmasilicon.dev/engagements.html#physical-signoff) | SKY130, layer-by-layer L1–L5 report | 1–3 weeks |
-| [04 · Zero-Trust BYOC infrastructure](https://lemmasilicon.dev/engagements.html#byoc) | The verification stack in your AWS, GCP or Modal account | 2–3 weeks |
+| Track | Scope | Typical duration | Indicative fee (USD) |
+| --- | --- | --- | --- |
+| [01 · Verification effectiveness and mutation diagnostic](https://lemmasilicon.dev/engagements.html#diagnostic) | What a passing regression would miss | 1–2 weeks | $1,200 – $2,500 |
+| [02 · Formal equivalence and CI/CD hardening](https://lemmasilicon.dev/engagements.html#formal-ci) | Proofs and fail-closed gates in CI | 2–4 weeks | $2,500 – $5,000 |
+| [03 · Open-PDK physical sign-off and shuttle prep](https://lemmasilicon.dev/engagements.html#physical-signoff) | SKY130, layer-by-layer L1–L5 report | 1–3 weeks | $1,500 – $3,500 |
+| [04 · Zero-Trust BYOC infrastructure](https://lemmasilicon.dev/engagements.html#byoc) | The verification stack in your AWS, GCP or Modal account | 2–3 weeks | $3,000 – $6,000 |
+
+The compatibility screen is $0, with a written answer within 48 business hours. A $600 single-module pilot is credited toward a full sprint. [Q1 2027 Founding Design Partner slots](https://lemmasilicon.dev/engagements.html#design-partner) carry a 40% reduction.
 
 ## Public work
 

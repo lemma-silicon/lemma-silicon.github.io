@@ -50,6 +50,7 @@
           <li><a href="/engagements.html">Services</a></li>
           <li><a href="/evidence.html" aria-current="page">Evidence</a></li>
           <li><a href="/security.html">Security &amp; BYOC</a></li>
+          <li><a href="/about.html">About</a></li>
           <li><a href="/#faq">FAQ</a></li>
           <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a></li>
         </ul>
@@ -87,7 +88,9 @@
       <a href="/engagements.html">Services</a>
       <a href="/evidence.html" aria-current="page">Evidence</a>
       <a href="/security.html">Security &amp; BYOC</a>
+      <a href="/about.html">About</a>
       <a href="/#faq">FAQ</a>
+      <a href="/legal.html">Legal</a>
       <a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a>
     </nav>
     <a class="btn btn--primary" href="/order.html">Start your order</a>
@@ -98,49 +101,71 @@
     <div class="container">
       <p class="kicker">Evidence</p>
       <h1>Verification &amp; Reproducibility Ledger</h1>
-      <p class="lead">What was run, on which pinned inputs, what passed, what did not, and where each claim stops. Records are dated, and every figure applies to the run it came from.</p>
+      <p class="lead">Start with what is verified. Then read the records behind it, including what did not pass and where each claim stops.</p>
       <ul class="jump" aria-label="On this page">
-        <li><a href="#standard">Standard</a></li>
+        <li><a href="#milestones">Verified milestones</a></li>
         <li><a href="#field-04">SKY130 benchmark</a></li>
         <li><a href="#oracle">Functional oracle</a></li>
         <li><a href="#axi-lite">AXI-Lite</a></li>
         <li><a href="#doctrine-6">Doctrine 6</a></li>
+        <li><a href="#case-studies">Case studies</a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section section--tight" id="standard" aria-labelledby="standard-title">
+  <section class="section section--tight" id="milestones" aria-labelledby="milestones-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">01 · Standard</p>
-        <h2 id="standard-title">The evidence-first engineering standard</h2>
+        <p class="kicker">1 · Proof</p>
+        <h2 id="milestones-title">Verified Engineering Milestones</h2>
       </div>
-      <blockquote data-reveal>Gates are commands that can fail. A gate that cannot fail is not a gate.<cite>Doctrine 3, internal engineering rules</cite></blockquote>
-      <div class="grid grid-4">
-        <article class="card" data-reveal>
-          <h3>Pinned container digests</h3>
-          <p>Tool images are referenced by digest, so a later run uses the same binaries. A moving tag is not evidence.</p>
+      <div class="grid grid-3 milestones">
+        <article class="card milestone" data-reveal>
+          <span class="status status--pass">Verified</span>
+          <h3>Bit-exact cloud-to-farm parity on SKY130</h3>
+          <p>All three default runs match the farm run on synthesis netlist SHA-256, and on worst slack to every printed digit.</p>
+          <p><a href="#field-04">Read the record</a></p>
         </article>
-        <article class="card" data-reveal>
-          <h3>SHA-256 manifests</h3>
-          <p>Inputs and outputs are hashed. Files fetched back from cloud storage are checked against the recorded value.</p>
+        <article class="card milestone" data-reveal>
+          <span class="status status--pass">Verified</span>
+          <h3>Clean L1–L5 layout: <code>aes_sbox_dom</code></h3>
+          <p>DRC, LVS, three-corner timing, IR drop and antenna checks pass on both recipes. A second grading on a Mac gave identical layers.</p>
+          <p><a href="#field-04">Read the record</a></p>
         </article>
-        <article class="card" data-reveal>
-          <h3>Deterministic replay</h3>
-          <p>Commands and settings are recorded so a result can be run again, and differences are reported.</p>
+        <article class="card milestone" data-reveal>
+          <span class="status status--pass">Verified</span>
+          <h3>Functional oracle: 18/18 and 0/18</h3>
+          <p>Verilator with Yosys EQY accepts all 18 reference fixes and rejects all 18 unrepaired defective files.</p>
+          <p><a href="#oracle">Read the record</a></p>
         </article>
-        <article class="card" data-reveal>
-          <h3>Equal weight to limits</h3>
-          <p>Verified results and scope boundaries appear side by side. A missing value is shown as not measured, never as zero.</p>
+        <article class="card milestone" data-reveal>
+          <span class="status status--pass">Verified</span>
+          <h3>30 of 31 AXI-Lite mutations caught</h3>
+          <p>The one survivor, M25, is written up as an actionable gap with its next step.</p>
+          <p><a href="#axi-lite">Read the record</a></p>
+        </article>
+        <article class="card milestone" data-reveal>
+          <span class="status status--pass">Merged</span>
+          <h3>Machdyne upstream RTL fix</h3>
+          <p>A fix contributed to an open hardware project and merged by its maintainer.</p>
+          <p><a href="https://github.com/machdyne/angst/pull/1" rel="noopener">machdyne/angst pull request 1</a></p>
+        </article>
+        <article class="card milestone" data-reveal>
+          <span class="status status--pending">Under review</span>
+          <h3>OpenHW CV32E20 pull request</h3>
+          <p>Formal and mutation methodology work, open for review in the OpenHW repository. It is not merged.</p>
+          <p><a href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">cv32e20-dv pull request 80</a></p>
         </article>
       </div>
+      <p class="note mt" data-reveal><strong>Read with the limits.</strong> Two of six SKY130 runs are clean on L1–L5, and none reads <code>PASS_G3</code>. The <a href="#field-04">benchmark record</a> gives both reasons.</p>
+      <p class="small">Third-party projects are named to identify the work. No endorsement is implied.</p>
     </div>
   </section>
 
   <section class="section" id="field-04" aria-labelledby="field04-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">02 · FIELD-04 · 22 December 2026</p>
+        <p class="kicker">Record 1A · FIELD-04 · 22 December 2026</p>
         <h2 id="field04-title">SKY130 cloud OpenROAD &amp; Gate G3 physical benchmark</h2>
         <p>A matched evaluation of six runs: three open-source designs, each with the default production recipe and with one candidate recipe proposed by our model-based design-space search. Outcome rules were fixed before the runs.</p>
       </div>
@@ -148,11 +173,22 @@
       <div class="grid grid-4" data-reveal>
         <div class="stat"><p class="stat-label">Flow completed</p><p class="stat-value">5 of 6</p><p>Default 3 of 3, candidate 2 of 3.</p></div>
         <div class="stat"><p class="stat-label">Clean on L1–L5</p><p class="stat-value">2 of 6</p><p>Both arms of <code>aes_sbox_dom</code>.</p></div>
-        <div class="stat"><p class="stat-label">Full PASS_G3</p><p class="stat-value">0 of 6</p><p>Not reachable for these cloud runs, as recorded before dispatch.</p></div>
+        <div class="stat"><p class="stat-label">Full PASS_G3</p><p class="stat-value">0 of 6</p><p>Not reachable for unregistered cloud runs, as recorded before dispatch.</p></div>
         <div class="stat"><p class="stat-label">Billed compute</p><p class="stat-value">USD 0.21</p><p>USD 0.18 for the six runs, the rest for two smoke runs.</p></div>
       </div>
 
-      <p class="note mt" data-reveal>A full PASS_G3 also requires ledger registration, a factory-key signature and the farm image identity, which a cloud run does not have. The physical result is therefore reported separately, as L1–L5.</p>
+      <div class="grid grid-2 mt">
+        <div class="card explain" data-reveal>
+          <p class="card-num">Infrastructure gating · all six runs</p>
+          <h3>Why <code>PASS_G3</code> reads 0 of 6</h3>
+          <p><code>PASS_G3</code> also requires the layout files to be registered in the sign-off ledger, a manifest signed with the factory key, and the identity of the farm-built container image. An unregistered cloud run has none of the three, so it cannot read <code>PASS_G3</code> whatever the layout quality. This was recorded before the runs, and the gate was not relaxed.</p>
+        </div>
+        <div class="card explain" data-reveal>
+          <p class="card-num">Physical result · reported separately</p>
+          <h3>L1–L5 shows the layout itself</h3>
+          <p>Two runs are clean on all five physical layers. The other four have real findings in DRC, LVS, timing or placement, listed below. Registration would not change those four.</p>
+        </div>
+      </div>
 
       <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack">
@@ -229,7 +265,7 @@
   <section class="section" id="oracle" aria-labelledby="oracle-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">03 · Functional oracle</p>
+        <p class="kicker">Record 1B · Functional oracle</p>
         <h2 id="oracle-title">Dual-engine functional oracle</h2>
         <p>Eighteen cases, each with a reference file and a defective file in which an operator was altered. A candidate fix passes only when the Verilator testbench and Yosys EQY equivalence both pass.</p>
       </div>
@@ -260,7 +296,7 @@
   <section class="section" id="axi-lite" aria-labelledby="axi-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">04 · Public methodology sample</p>
+        <p class="kicker">Record 1C · Public methodology sample</p>
         <h2 id="axi-title">AXI-Lite verification effectiveness</h2>
         <p>The AXI-Lite shared interconnect from <a href="https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53" rel="noopener">alexforencich/verilog-axi</a> at commit <code>516bd5d</code>. Third-party open-source RTL; no endorsement, sponsorship or review by the author is implied. The upstream repository is now deprecated in favour of its successor, and the sample stays tied to this commit for reproducibility.</p>
       </div>
@@ -297,7 +333,36 @@
           </ul>
           <h3 class="mt">Recorded toolchain</h3>
           <ul class="meta-row"><li>cocotb 2.1.0</li><li>Verilator 5.050</li><li>Icarus 13.0</li><li>Yosys 0.68</li><li>SymbiYosys</li></ul>
+          <p class="mt"><a href="https://github.com/lemma-silicon/rtl-verification-sample-axi" rel="noopener">Get the full sample report (PDF)</a></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="standard" aria-labelledby="standard-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">How the records are kept</p>
+        <h2 id="standard-title">The evidence-first engineering standard</h2>
+      </div>
+      <blockquote data-reveal>Gates are commands that can fail. A gate that cannot fail is not a gate.<cite>Doctrine 3, internal engineering rules</cite></blockquote>
+      <div class="grid grid-4">
+        <article class="card" data-reveal>
+          <h3>Pinned container digests</h3>
+          <p>Tool images are referenced by digest, so a later run uses the same binaries. A moving tag is not evidence.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>SHA-256 manifests</h3>
+          <p>Inputs and outputs are hashed. Files fetched back from cloud storage are checked against the recorded value.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>Deterministic replay</h3>
+          <p>Commands and settings are recorded so a result can be run again, and differences are reported.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>Equal weight to limits</h3>
+          <p>Verified results and scope boundaries appear side by side. A missing value is shown as not measured, never as zero.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -305,22 +370,26 @@
   <section class="section" id="doctrine-6" aria-labelledby="doctrine-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">05 · Doctrine 6</p>
-        <h2 id="doctrine-title">Empirical AI/EDA gating</h2>
-        <p>We test our own models against the same deterministic gates as any other change. Two language-model adapters are locked as verified negative results, and the design-space search policy stays strictly advisory behind real OpenROAD runs.</p>
+        <p class="kicker">2 · Doctrine 6</p>
+        <h2 id="doctrine-title">Why Our Gates Rejected 3 AI Models (Doctrine 6)</h2>
+        <p>We never ship uncalibrated heuristics. Here is why our gates locked Model 2 and kept Model 3 advisory, and why Model 1 no longer ranks anything. For you, this means a model cannot talk its way past a failing check.</p>
       </div>
-      <blockquote data-reveal>Negative results are first-class evidence and are reported, not dropped.<cite>Doctrine 6, internal engineering rules</cite></blockquote>
 
-      <div class="grid grid-2">
+      <div class="grid grid-3">
         <div class="card" data-reveal>
-          <p class="card-num">FIELD-02B · whole-file repair</p>
-          <h3>Copy shortcut caught</h3>
-          <p>A StarCoder2-3B adapter trained to output the corrected file returned the defective file unchanged in 17 of 18 cases. Tuned 1/18, base 1/18. Validation loss alone looked healthy. <strong>Locked, not shipped.</strong></p>
+          <p class="card-num">Model 1 · physical predictor</p>
+          <h3>Removed from ranking</h3>
+          <p>Predicted slack was 0.88 to 1.66 ns better than measured in all five completed runs, and the one design that closed had the lowest predicted closure.</p>
         </div>
         <div class="card" data-reveal>
-          <p class="card-num">FIELD-03 · patch format</p>
-          <h3>Format learned, repair not learned</h3>
-          <p>With minimal patches as the target, 17 of 18 patches applied and none touched the defective line. Tuned 0/18, base 0/18; every base answer failed on the patch format, so this does not measure whether base can find the defect. <strong>Locked, not shipped.</strong></p>
+          <p class="card-num">Model 2 · RTL repair</p>
+          <h3>Locked, not shipped</h3>
+          <p>One adapter returned the defective file unchanged in 17 of 18 cases while its validation loss looked healthy. The next learned the patch format and repaired 0 of 18.</p>
+        </div>
+        <div class="card" data-reveal>
+          <p class="card-num">Model 3 · design-space search</p>
+          <h3>Advisory only</h3>
+          <p>Its candidate recipes closed no design that the default recipe did not. Every recipe it proposes still needs a real OpenROAD run.</p>
         </div>
       </div>
 
@@ -337,19 +406,20 @@
         </table>
       </div>
 
-      <p class="note note--amber mt" data-reveal><strong>Decision.</strong> Predictions are advisory and every recipe requires a real OpenROAD run. Predicted closure is shown but no longer used to rank. Scope of the negative results: one base model, one seed and 18 cases of one lineage. They do not show that other models or data would fail.</p>
+      <p class="note note--amber mt" data-reveal><strong>Decision.</strong> Predictions are advisory and every recipe requires a real OpenROAD run. Predicted closure is shown but no longer used to rank. Scope of the Model 2 results: one base model, one seed and 18 cases of one lineage. They do not show that other models or data would fail.</p>
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="ev-cta">
+  <section class="section" id="case-studies" aria-labelledby="cases-title">
     <div class="container">
-      <div class="banner" data-reveal>
-        <h2 id="ev-cta">Ask for the same discipline on your block.</h2>
-        <p>No proprietary RTL is required to scope.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/engagements.html#scoping-builder">Scope an Engagement</a>
-          <a class="btn" href="/security.html">Security &amp; BYOC</a>
-        </div>
+      <div class="section-head" data-reveal>
+        <p class="kicker">3 · Clients</p>
+        <h2 id="cases-title">Commercial Case Studies</h2>
+      </div>
+      <div class="card case-status" data-reveal>
+        <span class="status status--pending">None published yet</span>
+        <p>Public evidence covers open-source RTL only. Commercial client engagements operate under strict NDA; anonymized case studies will be published as Founding Design Partner deliveries close.</p>
+        <p><a class="btn" href="/engagements.html#design-partner">See the Founding Design Partner program</a></p>
       </div>
     </div>
   </section>
@@ -412,7 +482,7 @@
       </div>
       <div class="footer-base">
         <span>© 2026 Lemma Silicon</span>
-        <span>No analytics or tracking scripts. Your theme choice stays in your browser. Order requests reach us through FormSubmit.</span>
+        <span>No cookies, analytics or tracking scripts. Scoping briefs are built on your device and sent from your own email.</span>
       </div>
     </div>
   </footer>

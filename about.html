@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About the founder · Lemma Silicon</title>
-  <meta name="description" content="A founder-led specialist engineering practice in Dhaka, contracting directly under bilateral NDA and a written Statement of Work. Public work you can check.">
+  <meta name="description" content="Founder-led specialist practice in Dhaka. A named principal engineer does the work, with at most two concurrent engagements. Public work you can check.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
   <meta property="og:title" content="About the founder · Lemma Silicon">
-  <meta property="og:description" content="A founder-led specialist engineering practice in Dhaka, contracting directly under bilateral NDA and a written Statement of Work. Public work you can check.">
+  <meta property="og:description" content="Founder-led specialist practice in Dhaka. A named principal engineer does the work, with at most two concurrent engagements. Public work you can check.">
   <meta property="og:url" content="https://lemmasilicon.dev/about.html">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About the founder · Lemma Silicon">
-  <meta name="twitter:description" content="A founder-led specialist engineering practice in Dhaka, contracting directly under bilateral NDA and a written Statement of Work. Public work you can check.">
+  <meta name="twitter:description" content="Founder-led specialist practice in Dhaka. A named principal engineer does the work, with at most two concurrent engagements. Public work you can check.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -50,6 +50,7 @@
           <li><a href="/engagements.html">Services</a></li>
           <li><a href="/evidence.html">Evidence</a></li>
           <li><a href="/security.html">Security &amp; BYOC</a></li>
+          <li><a href="/about.html" aria-current="page">About</a></li>
           <li><a href="/#faq">FAQ</a></li>
           <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a></li>
         </ul>
@@ -87,7 +88,9 @@
       <a href="/engagements.html">Services</a>
       <a href="/evidence.html">Evidence</a>
       <a href="/security.html">Security &amp; BYOC</a>
+      <a href="/about.html" aria-current="page">About</a>
       <a href="/#faq">FAQ</a>
+      <a href="/legal.html">Legal</a>
       <a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a>
     </nav>
     <a class="btn btn--primary" href="/order.html">Start your order</a>
@@ -96,56 +99,87 @@
   <main id="main">
   <section class="page-head">
     <div class="container">
-      <p class="kicker">About</p>
+      <p class="kicker">About &amp; principal</p>
       <h1>A named engineer stands behind every result.</h1>
-      <p class="lead">Lemma Silicon is a founder-led specialist engineering practice operated by S. B. Mahafuj Bondhon (Dhaka, Bangladesh), contracting directly under bilateral NDA and written Statement of Work (formal corporate registration in progress for Q1 2027).</p>
+      <p class="lead">Lemma Silicon is a founder-led specialist practice. The person who scopes your engagement is the person who runs the tools, reads the failures and writes the report.</p>
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="work-title">
+  <section class="section section--tight" aria-labelledby="practice-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Public work</p>
-        <h2 id="work-title">Check the work before you talk to us.</h2>
-        <p>Independent contributions on open-source designs, each with its limits. No endorsement by any project or maintainer is implied.</p>
+        <p class="kicker">Founder-Led Specialist Practice</p>
+        <h2 id="practice-title">Two engagements at a time, on purpose.</h2>
+        <p>Delivery is capped at two concurrent engagements, so that each one gets direct attention from the first screen to the handoff.</p>
       </div>
       <div class="grid grid-3">
-        <article class="card" data-reveal>
-          <h3>OpenHW CV32E20 formal checks</h3>
-          <p>Checkers attached with <code>bind</code>, with no design file modified. Decoder and CSR unit proven by k-induction; full core bounded check to depth 20 passed with 22 of 22 cover points; 18 of 18 injected mutants detected.</p>
-          <p>Pull request open and in review, not merged.</p>
-          <a class="card-link" href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">View the pull request <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-reveal>
-          <h3>AXI-Lite verification audit</h3>
-          <p>30 of 31 injected mutations detected and 40 of 40 formal assertions proven under stated assumptions. The survivor, M25, is reported as an open verification question.</p>
-          <p>Report and CV32E20 case study are public.</p>
-          <a class="card-link" href="https://github.com/lemma-silicon/rtl-verification-sample-axi" rel="noopener">Open the reports <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-reveal>
-          <h3>Machdyne open hardware</h3>
-          <p>A health-test fix in a random-number core, contributed upstream.</p>
-          <p>Merged by the maintainer.</p>
-          <a class="card-link" href="https://github.com/machdyne/angst/pull/1" rel="noopener">View the pull request <span aria-hidden="true">→</span></a>
-        </article>
+        <article class="card commit" data-reveal><h3>Principal-level execution</h3><p>The founder does the work. You discuss findings with the engineer who produced them.</p></article>
+        <article class="card commit" data-reveal><h3>Zero junior handoffs</h3><p>There is no account layer and no team that inherits your block after the sale.</p></article>
+        <article class="card commit" data-reveal><h3>Deterministic reproducibility</h3><p>There is room to pin tools, hash inputs and record commands, so that your team can rerun what we report.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section section--band" aria-labelledby="direct-title">
+  <section class="section section--band" id="principal" aria-labelledby="principal-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Working directly</p>
-        <h2 id="direct-title">What a sole-principal practice means for you.</h2>
+        <p class="kicker">Named principal</p>
+        <h2 id="principal-title">Who does your work</h2>
       </div>
-      <div class="grid grid-3">
-        <article class="card commit" data-reveal><h3>You contract directly</h3><p>The NDA and Statement of Work are made with the founder, with no account layer in between.</p></article>
-        <article class="card commit" data-reveal><h3>Scope before work</h3><p>Milestones, fee and acceptance criteria are written down and approved by you first.</p></article>
-        <article class="card commit" data-reveal><h3>Evidence you can rerun</h3><p>Commands, tool versions and file hashes come with the findings, so your team can check them.</p></article>
+      <div class="card profile" data-reveal>
+        <div class="profile-id">
+          <p class="profile-initials" aria-hidden="true">MB</p>
+          <h3>S. B. Mahafuj Bondhon</h3>
+          <p class="profile-role">Founder &amp; Principal Verification Engineer</p>
+          <ul class="profile-links">
+            <li><a href="https://github.com/RealmeBTI" rel="noopener me">GitHub: RealmeBTI</a></li>
+            <li><a href="https://www.linkedin.com/in/s-b-mahafuj-bondhon-699691219/" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://orcid.org/0009-0009-6695-365X" rel="noopener me">ORCID 0009-0009-6695-365X</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Verifiable technical track record</h3>
+          <ul class="record-list">
+            <li><strong>Open-toolchain RTL verification:</strong> Verilator, cocotb, SymbiYosys and mutation testing. <a href="https://github.com/lemma-silicon/rtl-verification-sample-axi" rel="noopener">Sample report and case study</a></li>
+            <li><strong>OpenROAD and SKY130 physical sign-off automation:</strong> layer-by-layer grading of cloud runs. <a href="/evidence.html#field-04">Benchmark record</a></li>
+            <li><strong>Machdyne open hardware:</strong> an upstream RTL fix, merged by the maintainer. <a href="https://github.com/machdyne/angst/pull/1" rel="noopener">Pull request</a></li>
+            <li><strong>OpenHW CV32E20:</strong> formal and mutation methodology work; the pull request is open for review and is not merged. <a href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">Pull request</a></li>
+            <li><strong>Computational engineering and scientific machine learning (BUET):</strong> author of the BubbleML Physics-Aware Benchmark, a software release with a DOI. <a href="https://doi.org/10.5281/zenodo.21967986" rel="noopener">10.5281/zenodo.21967986</a></li>
+          </ul>
+          <p class="small">Contributions are independent. No endorsement by any project, maintainer or institution is implied.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="operating-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Accountability</p>
+        <h2 id="operating-title">Operating transparency and jurisdiction</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card" data-reveal>
+          <h3>Where and how we work</h3>
+          <dl class="spec-list">
+            <div><dt>Base</dt><dd>Dhaka, Bangladesh (UTC+6)</dd></div>
+            <div><dt>Delivery</dt><dd>Async-first and global, with scheduled overlap windows for EU, UK and US teams</dd></div>
+            <div><dt>Contracting entity</dt><dd>Operated by S. B. Mahafuj Bondhon under bilateral NDA and written Statement of Work</dd></div>
+            <div><dt>Registration</dt><dd>Formal corporate entity registration scheduled for Q1 2027</dd></div>
+          </dl>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Contact channels</h3>
+          <dl class="spec-list">
+            <div><dt>Scoping</dt><dd><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></dd></div>
+            <div><dt>Executive and partnerships</dt><dd><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></dd></div>
+            <div><dt>IP security</dt><dd><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="btn-row" data-reveal>
-        <a class="btn btn--primary" href="/order.html">Start your order</a>
-        <a class="btn" href="/legal.html">Legal status and terms</a>
+        <a class="btn btn--primary" href="/order.html">Start your order <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/legal.html">Privacy and terms</a>
       </div>
     </div>
   </section>
@@ -195,7 +229,7 @@
       </div>
       <div class="footer-base">
         <span>© 2026 Lemma Silicon</span>
-        <span>No analytics or tracking scripts. Your theme choice stays in your browser. Order requests reach us through FormSubmit.</span>
+        <span>No cookies, analytics or tracking scripts. Scoping briefs are built on your device and sent from your own email.</span>
       </div>
     </div>
   </footer>

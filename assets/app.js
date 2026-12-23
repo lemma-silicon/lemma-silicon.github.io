@@ -1,7 +1,7 @@
 /* Lemma Silicon - site behaviour.
    Loaded synchronously in <head> so the theme is applied before first paint.
-   No dependencies. Scripts make no network requests; the order form is a
-   plain HTML post that the visitor sends. */
+   No dependencies. Scripts make no network requests. The scoping builders
+   write a brief in the browser; the visitor sends it by their own email. */
 (function () {
   "use strict";
 
@@ -341,11 +341,10 @@
     if (!form) return;
 
     var reference = newReference();
+    var preview = $("#o-preview");
     var mailLink = $("#o-mail");
     var copyButton = $("#o-copy");
-    var submitButton = $('button[type="submit"]', form);
-    var fields = ["Service", "Block or interface", "RTL language", "Size", "Execution preference",
-      "Timeline", "Notes", "name", "email", "Company", "Role"];
+    var partner = $("#o-partner");
 
     function value(name) {
       var field = form.elements[name];
@@ -353,13 +352,39 @@
     }
 
     function orderText() {
-      var lines = ["ORDER REQUEST " + reference, "Lemma Silicon | " + ORDERS_EMAIL, ""];
-      fields.forEach(function (name) {
-        var label = name === "name" ? "Name" : name === "email" ? "Email" : name;
-        lines.push(label + ": " + (value(name) || "(not given)"));
-      });
-      lines.push("", "No RTL or confidential material is included.");
+      var lines = [
+        "NON-CONFIDENTIAL SCOPING BRIEF " + reference,
+        "To: Lemma Silicon <" + ORDERS_EMAIL + ">",
+        "",
+        "Service            : " + (value("service") || "Not sure yet: please recommend a track"),
+        "Block or interface : " + (value("block") || "(not specified)"),
+        "RTL language       : " + value("language"),
+        "Approximate size   : " + value("size"),
+        "Execution          : " + value("execution"),
+        "Timeline           : " + value("timeline")
+      ];
+      if (partner && partner.checked) lines.push("Design partner     : Yes, I am applying for a Founding Design Partner slot");
+      lines.push(
+        "",
+        "Goal and notes:",
+        value("notes") || "(none)",
+        "",
+        "Name    : " + (value("contact") || "(not given)"),
+        "Company : " + (value("company") || "(not given)"),
+        "Role    : " + (value("role") || "(not given)"),
+        "",
+        "No RTL, netlists, credentials or confidential specifications are included."
+      );
       return lines.join("\n");
+    }
+
+    function subject() {
+      var chosen = $('input[name="service"]:checked', form);
+      var track = chosen && chosen.getAttribute("data-track");
+      var who = value("company") || value("contact");
+      return "Scoping brief " + reference + " | " +
+        (track && track !== "custom" ? "Track " + track : "Track to be advised") +
+        (who ? " | " + who.slice(0, 60) : "");
     }
 
     function show(id, text) {
@@ -368,14 +393,17 @@
     }
 
     function update() {
-      $("#o-reference").value = reference;
+      var brief = orderText();
+      var chosen = $('input[name="service"]:checked', form);
+      preview.textContent = brief;
       show("#s-reference", reference);
-      show("#s-service", value("Service") || "Not chosen yet");
-      show("#s-design", value("RTL language") + " · " + value("Size").toLowerCase());
-      show("#s-timeline", value("Timeline"));
+      show("#s-service", value("service") || "Not chosen yet");
+      show("#s-fee", (chosen && chosen.getAttribute("data-band")) || "Quoted after the screen");
+      show("#s-design", value("language") + " · " + value("size").toLowerCase());
+      show("#s-timeline", value("timeline"));
       mailLink.href = "mailto:" + ORDERS_EMAIL +
-        "?subject=" + encodeURIComponent("Order request " + reference) +
-        "&body=" + encodeURIComponent(orderText().replace(/\n/g, "\r\n"));
+        "?subject=" + encodeURIComponent(subject()) +
+        "&body=" + encodeURIComponent(brief.replace(/\n/g, "\r\n"));
       $$(".pick-item", form).forEach(function (item) {
         item.classList.toggle("is-checked", $("input", item).checked);
       });
@@ -386,42 +414,20 @@
       var radio = $('input[data-track="' + requested[1] + '"]', form);
       if (radio) radio.checked = true;
     }
+    if (partner && /[?&]partner=1(?:&|$)/.test(window.location.search)) partner.checked = true;
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
-
-    form.addEventListener("submit", function () {
-      update();
-      var chosen = $('input[name="Service"]:checked', form);
-      var track = chosen && chosen.getAttribute("data-track");
-      form.elements._subject.value = "Order request " + reference + " | " +
-        (track && track !== "custom" ? "Track " + track : "Track to be advised") + " | " +
-        (value("Company") || value("name"));
-      if (/^https?:$/.test(window.location.protocol)) {
-        form.elements._next.value = window.location.origin + "/order-received.html?ref=" + reference;
-      }
-      submitButton.disabled = true;
-    });
+    /* The brief is never posted anywhere; Enter must not reload the page. */
+    form.addEventListener("submit", function (event) { event.preventDefault(); });
 
     copyButton.addEventListener("click", function () {
       copyText(orderText()).then(function (ok) { flashCopied(copyButton, ok); });
     });
 
-    /* Returning with the Back button must leave a usable form. */
-    window.addEventListener("pageshow", function () {
-      submitButton.disabled = false;
-      update();
-    });
+    /* Browsers may restore form state after DOMContentLoaded. */
+    window.addEventListener("pageshow", update);
     update();
-  }
-
-  function initReceived() {
-    var box = $("#received-ref");
-    if (!box) return;
-    var match = /[?&]ref=(LS-\d{8}-[A-Z2-9]{4})(?:&|$)/.exec(window.location.search);
-    if (!match) return;
-    $("b", box).textContent = match[1];
-    box.hidden = false;
   }
 
   /* ---- Boot ----------------------------------------------------------- */
@@ -434,7 +440,6 @@
     initCopyButtons();
     initScoping();
     initOrder();
-    initReceived();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
