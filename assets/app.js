@@ -6,7 +6,7 @@
   "use strict";
 
   var THEME_KEY = "lemma-theme";
-  var FOUNDER_EMAIL = "founder@lemmasilicon.dev";
+  var ORDERS_EMAIL = "engagements@lemmasilicon.dev";
   var root = document.documentElement;
 
   /* ---- Theme, before first paint ------------------------------------- */
@@ -255,7 +255,7 @@
       var notes = value("notes");
       return [
         "NON-CONFIDENTIAL SCOPING BRIEF",
-        "Lemma Silicon | " + FOUNDER_EMAIL,
+        "Lemma Silicon | " + ORDERS_EMAIL,
         rule,
         "Engagement track : " + trackText(),
         "Block/interface  : " + (value("block") || "(not specified)"),
@@ -280,7 +280,7 @@
     function update() {
       var brief = buildBrief();
       preview.textContent = brief;
-      mailLink.href = "mailto:" + FOUNDER_EMAIL +
+      mailLink.href = "mailto:" + ORDERS_EMAIL +
         "?subject=" + encodeURIComponent(subject()) +
         "&body=" + encodeURIComponent(brief.replace(/\n/g, "\r\n"));
       $$(".choice", form).forEach(function (choice) {
@@ -353,7 +353,7 @@
     }
 
     function orderText() {
-      var lines = ["ORDER REQUEST " + reference, "Lemma Silicon | " + FOUNDER_EMAIL, ""];
+      var lines = ["ORDER REQUEST " + reference, "Lemma Silicon | " + ORDERS_EMAIL, ""];
       fields.forEach(function (name) {
         var label = name === "name" ? "Name" : name === "email" ? "Email" : name;
         lines.push(label + ": " + (value(name) || "(not given)"));
@@ -373,7 +373,7 @@
       show("#s-service", value("Service") || "Not chosen yet");
       show("#s-design", value("RTL language") + " · " + value("Size").toLowerCase());
       show("#s-timeline", value("Timeline"));
-      mailLink.href = "mailto:" + FOUNDER_EMAIL +
+      mailLink.href = "mailto:" + ORDERS_EMAIL +
         "?subject=" + encodeURIComponent("Order request " + reference) +
         "&body=" + encodeURIComponent(orderText().replace(/\n/g, "\r\n"));
       $$(".pick-item", form).forEach(function (item) {

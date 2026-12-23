@@ -12,7 +12,7 @@ Then open <http://127.0.0.1:8765/>.
 
 ## Orders
 
-`order.html` posts to [FormSubmit](https://formsubmit.co/), which emails the request to founder@lemmasilicon.dev and sends the customer an acknowledgement. The address must be activated once: FormSubmit emails a confirmation link on the first submission, and requests are not delivered until it is followed.
+`order.html` posts to [FormSubmit](https://formsubmit.co/), which emails the request to engagements@lemmasilicon.dev (a Zoho group that delivers to founder@) and sends the customer an acknowledgement. The address must be activated once: FormSubmit emails a confirmation link on the first submission, and requests are not delivered until it is followed.
 
 ## Layout of the repository
 
