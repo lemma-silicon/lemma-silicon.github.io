@@ -82,27 +82,39 @@ def background():
     return image
 
 
-def monogram(draw, x, y, size):
-    """The die-and-turnstile mark, on the same 32-unit grid as the SVG."""
-    u = size / 32.0
+def monogram(image, x, y, size):
+    """The two interlocking L shapes and proven core, as in assets/favicon.svg."""
+    u = size / 48.0
 
-    def pt(px, py):
-        return (s(x + px * u), s(y + py * u))
+    def pts(*points):
+        return [(s(x + (px - 8) * u), s(y + (py - 8) * u)) for px, py in points]
 
-    def stroke(a, b, colour, width):
-        draw.line([pt(*a), pt(*b)], fill=colour, width=s(width * u))
-        radius = width * u / 2
-        for px, py in (a, b):
-            cx, cy = x + px * u, y + py * u
-            draw.ellipse(box(cx - radius, cy - radius, cx + radius, cy + radius), fill=colour)
+    grad = Image.new("RGB", (2, 2))
+    grad.putdata([(124, 240, 223), (46, 196, 182), (46, 196, 182), (28, 143, 168)])
+    fill = grad.resize(image.size, Image.BILINEAR)
+    mask = Image.new("L", image.size, 0)
+    teal = ImageDraw.Draw(mask)
+    teal.polygon(pts((8, 8), (18, 8), (18, 46), (40, 46), (40, 56), (8, 56)), fill=255)
+    teal.polygon(pts((32, 23.5), (40.5, 32), (32, 40.5), (23.5, 32)), fill=255)
+    # Grade across the mark itself, not across the whole card.
+    box_px = (s(x), s(y), s(x + size), s(y + size))
+    local = grad.resize((box_px[2] - box_px[0], box_px[3] - box_px[1]), Image.BILINEAR)
+    fill.paste(local, box_px[:2])
+    image.paste(fill, (0, 0), mask)
+    ImageDraw.Draw(image).polygon(pts((56, 56), (46, 56), (46, 18), (24, 18), (24, 8), (56, 8)), fill=(244, 248, 252))
 
-    for a, b in (((12, 2.5), (12, 5)), ((20, 2.5), (20, 5)), ((12, 27), (12, 29.5)), ((20, 27), (20, 29.5)),
-                 ((2.5, 12), (5, 12)), ((2.5, 20), (5, 20)), ((27, 12), (29.5, 12)), ((27, 20), (29.5, 20))):
-        stroke(a, b, MUTED, 1.6)
-    draw.rounded_rectangle([pt(5, 5), pt(27, 27)], radius=s(5.5 * u), outline=TEXT, width=s(2 * u))
-    stroke((12.25, 11), (12.25, 21), TEAL, 2.4)
-    stroke((12.25, 16), (20, 16), TEAL, 2.4)
-    draw.rounded_rectangle([pt(18.5, 13.75), pt(23, 18.25)], radius=s(1.2 * u), fill=TEAL)
+
+def die_panel(image):
+    """The layout render on the right, framed."""
+    die = Image.open(OUT.parent / "img" / "neorv32-layout.webp").convert("RGB")
+    size = s(392)
+    die = die.resize((size, size), Image.LANCZOS)
+    x, y = s(752), s(64)
+    frame = ImageDraw.Draw(image)
+    frame.rounded_rectangle(box(744, 56, 1152, 464), radius=s(22), fill=(24, 46, 62), outline=(78, 150, 160), width=s(1.5))
+    mask = Image.new("L", die.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=s(15), fill=255)
+    image.paste(die, (x, y), mask)
 
 
 def tracked(draw, xy, text, font, fill, tracking):
@@ -112,43 +124,26 @@ def tracked(draw, xy, text, font, fill, tracking):
         x += draw.textlength(char, font=font) + s(tracking)
 
 
-def schematic(draw, fonts):
-    nodes = ["RTL + SPEC", "PROOF", "CLOUD P&R", "GATE L1–L5", "SHA-256"]
-    left, top, width, height, gap = 72, 470, 176, 62, 44
-    label = fonts.mono(15, 600)
-    for index, name in enumerate(nodes):
-        x = left + index * (width + gap)
-        last = index == len(nodes) - 1
-        fill = (17, 45, 51) if last else SURFACE_2
-        outline = TEAL if last else (58, 70, 92)
-        draw.rounded_rectangle(box(x, top, x + width, top + height), radius=s(11),
-                               fill=fill, outline=outline, width=s(1.5))
-        draw.text((s(x + width / 2), s(top + height / 2)), name, font=label,
-                  fill=TEAL if last else TEXT, anchor="mm")
-        if not last:
-            y = top + height / 2
-            draw.line([(s(x + width + 4), s(y)), (s(x + width + gap - 10), s(y))], fill=TEAL, width=s(2))
-            tip = x + width + gap - 3
-            draw.polygon([(s(tip), s(y)), (s(tip - 10), s(y - 6)), (s(tip - 10), s(y + 6))], fill=TEAL)
-
-
 def render(font_dir):
     fonts = Fonts(font_dir)
     image = background()
     draw = ImageDraw.Draw(image)
 
-    monogram(draw, 66, 52, 76)
-    draw.text((s(158), s(90)), "Lemma Silicon", font=fonts.head(34, 700), fill=TEXT, anchor="lm")
-    tracked(draw, (72, 186), "AUDITABLE PRE-SILICON INFRASTRUCTURE", fonts.mono(17, 500), TEAL, 2.4)
+    die_panel(image)
+    monogram(image, 72, 62, 56)
+    tracked(draw, (148, 102), "LEMMA", fonts.head(27, 800), TEXT, 4.6)
+    tracked(draw, (282, 102), "SILICON", fonts.head(27, 400), TEXT, 4.6)
+    tracked(draw, (72, 186), "PRE-SILICON VERIFICATION & SIGN-OFF", fonts.mono(16, 500), TEAL, 2.0)
 
-    title = fonts.head(62, 800)
-    draw.text((s(70), s(264)), "Deterministic Verification", font=title, fill=TEXT, anchor="ls")
-    draw.text((s(70), s(338)), "& Physical Sign-Off", font=title, fill=TEXT, anchor="ls")
-    draw.text((s(72), s(398)), "Formal proof  ·  Mutation analysis  ·  Pinned OpenROAD  ·  BYOC",
-              font=fonts.body(24, 400), fill=TEXT_2, anchor="ls")
+    title = fonts.head(50, 800)
+    for line, top in (("Deterministic", 260), ("Verification &", 320), ("Physical Sign-Off", 380)):
+        draw.text((s(70), s(top)), line, font=title, fill=TEXT, anchor="ls")
+    draw.text((s(72), s(440)), "Find what a passing testbench misses.", font=fonts.body(24, 400), fill=TEXT_2, anchor="ls")
 
-    schematic(draw, fonts)
+    draw.rounded_rectangle(box(72, 476, 322, 532), radius=s(11), fill=TEAL)
+    draw.text((s(197), s(504)), "Start your order  →", font=fonts.body(21, 600), fill=(5, 24, 26), anchor="mm")
 
+    draw.text((s(1148), s(494)), "NEORV32 layout from our flow · a design file", font=fonts.mono(12, 400), fill=LABEL, anchor="rm")
     draw.line([(s(72), s(566)), (s(1128), s(566))], fill=(44, 54, 72), width=s(1))
     draw.text((s(72), s(596)), "RTL to physical sign-off", font=fonts.mono(16, 400), fill=LABEL, anchor="lm")
     draw.text((s(1128), s(596)), "lemmasilicon.dev", font=fonts.mono(18, 600), fill=TEAL, anchor="rm")

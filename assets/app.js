@@ -1,6 +1,7 @@
 /* Lemma Silicon - site behaviour.
    Loaded synchronously in <head> so the theme is applied before first paint.
-   No dependencies and no network requests. */
+   No dependencies. Scripts make no network requests; the order form is a
+   plain HTML post that the visitor sends. */
 (function () {
   "use strict";
 
@@ -162,7 +163,7 @@
       }
     });
     if (window.matchMedia) {
-      var wide = window.matchMedia("(min-width: 921px)");
+      var wide = window.matchMedia("(min-width: 960px)");
       if (wide.addEventListener) {
         wide.addEventListener("change", function () { if (wide.matches && isOpen()) setOpen(false); });
       }
@@ -323,6 +324,106 @@
     window.addEventListener("pageshow", update);
   }
 
+  /* ---- Order request -------------------------------------------------- */
+
+  function newReference() {
+    var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var bytes = new Uint8Array(4);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < 4; i++) bytes[i] = Math.floor(Math.random() * 256);
+    var now = new Date();
+    var day = now.getFullYear() + ("0" + (now.getMonth() + 1)).slice(-2) + ("0" + now.getDate()).slice(-2);
+    return "LS-" + day + "-" + Array.prototype.map.call(bytes, function (b) { return alphabet[b % alphabet.length]; }).join("");
+  }
+
+  function initOrder() {
+    var form = $("#order-form");
+    if (!form) return;
+
+    var reference = newReference();
+    var mailLink = $("#o-mail");
+    var copyButton = $("#o-copy");
+    var submitButton = $('button[type="submit"]', form);
+    var fields = ["Service", "Block or interface", "RTL language", "Size", "Execution preference",
+      "Timeline", "Notes", "name", "email", "Company", "Role"];
+
+    function value(name) {
+      var field = form.elements[name];
+      return field && field.value ? String(field.value).trim() : "";
+    }
+
+    function orderText() {
+      var lines = ["ORDER REQUEST " + reference, "Lemma Silicon | " + FOUNDER_EMAIL, ""];
+      fields.forEach(function (name) {
+        var label = name === "name" ? "Name" : name === "email" ? "Email" : name;
+        lines.push(label + ": " + (value(name) || "(not given)"));
+      });
+      lines.push("", "No RTL or confidential material is included.");
+      return lines.join("\n");
+    }
+
+    function show(id, text) {
+      var el = $(id);
+      if (el) el.textContent = text;
+    }
+
+    function update() {
+      $("#o-reference").value = reference;
+      show("#s-reference", reference);
+      show("#s-service", value("Service") || "Not chosen yet");
+      show("#s-design", value("RTL language") + " · " + value("Size").toLowerCase());
+      show("#s-timeline", value("Timeline"));
+      mailLink.href = "mailto:" + FOUNDER_EMAIL +
+        "?subject=" + encodeURIComponent("Order request " + reference) +
+        "&body=" + encodeURIComponent(orderText().replace(/\n/g, "\r\n"));
+      $$(".pick-item", form).forEach(function (item) {
+        item.classList.toggle("is-checked", $("input", item).checked);
+      });
+    }
+
+    var requested = /[?&]track=(0[1-4]|custom)(?:&|$)/.exec(window.location.search);
+    if (requested) {
+      var radio = $('input[data-track="' + requested[1] + '"]', form);
+      if (radio) radio.checked = true;
+    }
+
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+
+    form.addEventListener("submit", function () {
+      update();
+      var chosen = $('input[name="Service"]:checked', form);
+      var track = chosen && chosen.getAttribute("data-track");
+      form.elements._subject.value = "Order request " + reference + " | " +
+        (track && track !== "custom" ? "Track " + track : "Track to be advised") + " | " +
+        (value("Company") || value("name"));
+      if (/^https?:$/.test(window.location.protocol)) {
+        form.elements._next.value = window.location.origin + "/order-received.html?ref=" + reference;
+      }
+      submitButton.disabled = true;
+    });
+
+    copyButton.addEventListener("click", function () {
+      copyText(orderText()).then(function (ok) { flashCopied(copyButton, ok); });
+    });
+
+    /* Returning with the Back button must leave a usable form. */
+    window.addEventListener("pageshow", function () {
+      submitButton.disabled = false;
+      update();
+    });
+    update();
+  }
+
+  function initReceived() {
+    var box = $("#received-ref");
+    if (!box) return;
+    var match = /[?&]ref=(LS-\d{8}-[A-Z2-9]{4})(?:&|$)/.exec(window.location.search);
+    if (!match) return;
+    $("b", box).textContent = match[1];
+    box.hidden = false;
+  }
+
   /* ---- Boot ----------------------------------------------------------- */
 
   function boot() {
@@ -332,6 +433,8 @@
     initReveal();
     initCopyButtons();
     initScoping();
+    initOrder();
+    initReceived();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

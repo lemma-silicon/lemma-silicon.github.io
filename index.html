@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lemma Silicon · Deterministic Verification &amp; Physical Sign-Off</title>
-  <meta name="description" content="Reproducible formal verification, mutation sensitivity analysis and cloud OpenROAD sign-off, engineered to run inside your own cloud perimeter.">
+  <meta name="description" content="Find what a passing testbench misses. Formal proof, mutation analysis and reproducible cloud OpenROAD runs, scoped in writing. No RTL needed to start.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
   <meta property="og:title" content="Lemma Silicon · Deterministic Verification &amp; Physical Sign-Off">
-  <meta property="og:description" content="Reproducible formal verification, mutation sensitivity analysis and cloud OpenROAD sign-off, engineered to run inside your own cloud perimeter.">
+  <meta property="og:description" content="Find what a passing testbench misses. Formal proof, mutation analysis and reproducible cloud OpenROAD runs, scoped in writing. No RTL needed to start.">
   <meta property="og:url" content="https://lemmasilicon.dev/">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
@@ -21,13 +21,14 @@
   <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lemma Silicon · Deterministic Verification &amp; Physical Sign-Off">
-  <meta name="twitter:description" content="Reproducible formal verification, mutation sensitivity analysis and cloud OpenROAD sign-off, engineered to run inside your own cloud perimeter.">
+  <meta name="twitter:description" content="Find what a passing testbench misses. Formal proof, mutation analysis and reproducible cloud OpenROAD runs, scoped in writing. No RTL needed to start.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/app.js"></script>
 </head>
@@ -37,18 +38,19 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="/">
-<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
-  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
-  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
-  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-head)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-head)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
 </svg>
-      <span>Lemma Silicon</span></a>
+      <span class="wordmark"><b>Lemma</b> Silicon</span></a>
       <nav class="nav-primary" aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="/engagements.html">Engagements</a></li>
+          <li><a href="/engagements.html">Services</a></li>
           <li><a href="/evidence.html">Evidence</a></li>
           <li><a href="/security.html">Security &amp; BYOC</a></li>
+          <li><a href="/#faq">FAQ</a></li>
           <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a></li>
         </ul>
       </nav>
@@ -57,7 +59,7 @@
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+        <a class="btn btn--primary btn--sm nav-cta" href="/order.html">Start your order</a>
         <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -69,36 +71,60 @@
   <div class="drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
     <div class="drawer-head">
       <a class="brand" href="/">
-<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
-  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
-  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
-  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-drawer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-drawer)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-drawer)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
 </svg>
-      <span>Lemma Silicon</span></a>
+      <span class="wordmark"><b>Lemma</b> Silicon</span></a>
       <button class="icon-btn" type="button" data-drawer-close aria-label="Close navigation menu">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <nav aria-label="Mobile">
       <a href="/" aria-current="page">Overview</a>
-      <a href="/engagements.html">Engagements</a>
+      <a href="/engagements.html">Services</a>
       <a href="/evidence.html">Evidence</a>
       <a href="/security.html">Security &amp; BYOC</a>
+      <a href="/#faq">FAQ</a>
       <a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn btn--primary" href="/engagements.html#scoping-builder">Scope an Engagement</a>
+    <a class="btn btn--primary" href="/order.html">Start your order</a>
   </div>
 
   <main id="main">
-  <section class="hero">
+  <section class="hero hero--split">
     <div class="container">
-      <p class="pill">AUDITABLE PRE-SILICON INFRASTRUCTURE · RTL TO PHYSICAL SIGN-OFF</p>
-      <h1>Deterministic Verification &amp; Physical Sign-Off for Modern Silicon.</h1>
-      <p class="hero-sub">Lemma Silicon delivers reproducible formal verification, mutation sensitivity analysis, and bit-exact cloud OpenROAD sign-off—engineered to run cleanly inside your own cloud perimeter.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/engagements.html">Explore All Engagements</a>
-        <a class="btn" href="/evidence.html">Inspect Verified Evidence</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="pill">AUDITABLE PRE-SILICON INFRASTRUCTURE · RTL TO PHYSICAL SIGN-OFF</p>
+          <h1>Deterministic Verification &amp; Physical Sign-Off for <span class="grad-text">Modern Silicon.</span></h1>
+          <p class="hero-sub">Find what a passing testbench misses, before tape-out does. Formal proof, mutation analysis and reproducible cloud OpenROAD runs with L1–L5 checks, built to run inside your own cloud perimeter.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="/order.html">Start your order <span aria-hidden="true">→</span></a>
+            <a class="btn btn--lg" href="/evidence.html">See the evidence</a>
+          </div>
+          <ul class="assure">
+            <li>No RTL needed to start</li>
+            <li>Written scope before any work</li>
+            <li>Your IP stays entirely yours</li>
+          </ul>
+        </div>
+
+        <figure class="die">
+          <div class="die-frame">
+            <img src="/assets/img/neorv32-layout.webp" srcset="/assets/img/neorv32-layout-800.webp 800w, /assets/img/neorv32-layout.webp 1600w" sizes="(max-width: 1080px) 90vw, 520px" width="1600" height="1600" alt="Physical layout of a NEORV32 RISC-V system-on-chip on the SKY130 process, showing thousands of standard cells and routing in several clusters">
+            <span class="die-scan" aria-hidden="true"></span>
+            <ul class="die-tags">
+              <li class="die-tag die-tag--1"><b>NEORV32</b> RISC-V system-on-chip</li>
+              <li class="die-tag die-tag--2"><b>16,536</b> cells · SKY130</li>
+              <li class="die-tag die-tag--3"><b>Timing met</b> at a 10 ns clock</li>
+              <li class="die-tag die-tag--4"><b>0</b> router rule violations</li>
+            </ul>
+          </div>
+          <figcaption>A layout from our OpenROAD flow, drawn from its GDSII file. It is a design file and not fabricated silicon, and this run was not a full sign-off. NEORV32 is by Stephan Nolting and contributors, BSD-3-Clause.</figcaption>
+        </figure>
       </div>
 
       <div class="telemetry grid grid-4">
@@ -124,6 +150,153 @@
         </div>
       </div>
       <p class="telemetry-note">Each measured figure has its record and its limits on the <a href="/evidence.html">Evidence</a> page.</p>
+    </div>
+  </section>
+
+  <section class="section section--band" id="why" aria-labelledby="why-title">
+    <div class="container">
+      <div class="split">
+        <div data-reveal>
+          <p class="kicker">Why verification matters</p>
+          <h2 id="why-title">A passing testbench is not proof.</h2>
+          <p>In our public AXI-Lite sample, all 30 regression executions passed. We then injected 31 faults into the design on purpose. The regression caught 30. <strong>One survived</strong>, and the formal properties did not catch it either.</p>
+          <p>A green result tells you that nothing you tested failed. It cannot tell you what you never tested. We measure that gap in your block and show it to you, with the command to reproduce it.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/order.html?track=01">Order a mutation diagnostic <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/evidence.html#axi-lite">Read the sample</a>
+          </div>
+        </div>
+        <figure class="matrix-card" data-reveal>
+          <svg class="matrix" viewBox="0 0 374 190" role="img" aria-labelledby="mm-t">
+          <title id="mm-t">31 injected faults: 30 detected, 1 survived, labelled M25</title>
+          <g class="mm-caught"><rect x="6" y="6" width="38" height="38" rx="8"/><path d="M18 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="52" y="6" width="38" height="38" rx="8"/><path d="M64 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="98" y="6" width="38" height="38" rx="8"/><path d="M110 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="144" y="6" width="38" height="38" rx="8"/><path d="M156 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="190" y="6" width="38" height="38" rx="8"/><path d="M202 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="236" y="6" width="38" height="38" rx="8"/><path d="M248 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="282" y="6" width="38" height="38" rx="8"/><path d="M294 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="328" y="6" width="38" height="38" rx="8"/><path d="M340 26l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="6" y="52" width="38" height="38" rx="8"/><path d="M18 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="52" y="52" width="38" height="38" rx="8"/><path d="M64 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="98" y="52" width="38" height="38" rx="8"/><path d="M110 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="144" y="52" width="38" height="38" rx="8"/><path d="M156 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="190" y="52" width="38" height="38" rx="8"/><path d="M202 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="236" y="52" width="38" height="38" rx="8"/><path d="M248 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="282" y="52" width="38" height="38" rx="8"/><path d="M294 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="328" y="52" width="38" height="38" rx="8"/><path d="M340 72l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="6" y="98" width="38" height="38" rx="8"/><path d="M18 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="52" y="98" width="38" height="38" rx="8"/><path d="M64 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="98" y="98" width="38" height="38" rx="8"/><path d="M110 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="144" y="98" width="38" height="38" rx="8"/><path d="M156 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="190" y="98" width="38" height="38" rx="8"/><path d="M202 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="236" y="98" width="38" height="38" rx="8"/><path d="M248 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="282" y="98" width="38" height="38" rx="8"/><path d="M294 118l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="328" y="98" width="38" height="38" rx="8"/><path d="M340 118l5 5 9-11"/></g>
+          <rect class="mm-survived" x="6" y="144" width="38" height="38" rx="8"/><text class="mm-label" x="25" y="168" text-anchor="middle">M25</text>
+          <g class="mm-caught"><rect x="52" y="144" width="38" height="38" rx="8"/><path d="M64 164l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="98" y="144" width="38" height="38" rx="8"/><path d="M110 164l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="144" y="144" width="38" height="38" rx="8"/><path d="M156 164l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="190" y="144" width="38" height="38" rx="8"/><path d="M202 164l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="236" y="144" width="38" height="38" rx="8"/><path d="M248 164l5 5 9-11"/></g>
+          <g class="mm-caught"><rect x="282" y="144" width="38" height="38" rx="8"/><path d="M294 164l5 5 9-11"/></g>
+        </svg>
+          <figcaption>
+            <ul class="legend"><li class="legend-caught">30 detected</li><li class="legend-survived">1 survived (M25)</li></ul>
+            M25 is an open verification question. It is not a proven defect in the upstream design.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engagements" aria-labelledby="engagements-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Services</p>
+        <h2 id="engagements-title">Choose what you need. We scope it in writing.</h2>
+        <p>A focused diagnostic, a hardening sprint, a physical sign-off run or a deployment in your own cloud.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card svc" data-reveal>
+          <div class="svc-head"><svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 30h5V18h7v12h5"/><circle class="accent" cx="31" cy="21" r="10"/><path class="accent" d="M38.5 28.5L44 34"/><path d="M27 21h3v-4h4v4h2"/></svg><span class="svc-badge">Good first step</span></div>
+          <ul class="meta-row"><li>Track 01</li><li>1–2 weeks</li><li>Fixed scope</li></ul>
+          <h3>RTL Verification Effectiveness &amp; Mutation Diagnostic</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>RTL and DV leads with a passing regression who need to know what it would miss.</dd>
+            <dt>You receive</dt>
+            <dd>A prioritized findings report with a surviving-mutation matrix.</dd>
+          </dl>
+          <div class="svc-foot">
+            <a class="btn btn--primary btn--sm" href="/order.html?track=01">Order this <span aria-hidden="true">→</span></a>
+            <a class="card-link" href="/engagements.html#diagnostic">Full scope<span class="visually-hidden"> of track 01</span></a>
+          </div>
+        </article>
+        <article class="card svc" data-reveal>
+          <div class="svc-head"><svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M40 19a17 17 0 0 0-31-3M8 29a17 17 0 0 0 31 3"/><path d="M9 7v9h9M39 41v-9h-9"/><path class="accent" d="M19 17v14M19 24h11"/></svg></div>
+          <ul class="meta-row"><li>Track 02</li><li>2–4 weeks</li><li>Sprint</li></ul>
+          <h3>Formal Equivalence &amp; CI/CD Hardening Sprint</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>Teams that change RTL often and want proof and regression gates in CI.</dd>
+            <dt>You receive</dt>
+            <dd>A reproducible formal and equivalence harness wired into your CI.</dd>
+          </dl>
+          <div class="svc-foot">
+            <a class="btn btn--primary btn--sm" href="/order.html?track=02">Order this <span aria-hidden="true">→</span></a>
+            <a class="card-link" href="/engagements.html#formal-ci">Full scope<span class="visually-hidden"> of track 02</span></a>
+          </div>
+        </article>
+        <article class="card svc" data-reveal>
+          <div class="svc-head"><svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="11" y="11" width="26" height="26" rx="4"/><path d="M18 5v6M30 5v6M18 37v6M30 37v6M5 18h6M5 30h6M37 18h6M37 30h6"/><path class="accent" d="M17.5 24.5l4.5 4.5 9-10"/></svg></div>
+          <ul class="meta-row"><li>Track 03</li><li>1–3 weeks</li><li>SKY130 / Gate G3</li></ul>
+          <h3>Open-PDK Cloud Physical Sign-Off &amp; Shuttle Prep</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>Open-PDK and shuttle teams preparing a block for submission.</dd>
+            <dt>You receive</dt>
+            <dd>A layer-by-layer L1–L5 report with a SHA-256 evidence manifest.</dd>
+          </dl>
+          <div class="svc-foot">
+            <a class="btn btn--primary btn--sm" href="/order.html?track=03">Order this <span aria-hidden="true">→</span></a>
+            <a class="card-link" href="/engagements.html#physical-signoff">Full scope<span class="visually-hidden"> of track 03</span></a>
+          </div>
+        </article>
+        <article class="card svc" data-reveal>
+          <div class="svc-head"><svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 36a9 9 0 0 1-1-18 12 12 0 0 1 23-2 10 10 0 0 1-1 20"/><rect class="accent" x="18" y="29" width="13" height="11" rx="2"/><path class="accent" d="M21 29v-3a3.5 3.5 0 0 1 7 0v3"/></svg></div>
+          <ul class="meta-row"><li>Track 04</li><li>2–3 weeks</li><li>Enterprise deployment</li></ul>
+          <h3>Zero-Trust BYOC Verification Infrastructure</h3>
+          <dl class="facts">
+            <dt>For</dt>
+            <dd>Security-conscious teams whose RTL cannot leave their own cloud.</dd>
+            <dt>You receive</dt>
+            <dd>A pinned verification stack deployed in your account, with a runbook.</dd>
+          </dl>
+          <div class="svc-foot">
+            <a class="btn btn--primary btn--sm" href="/order.html?track=04">Order this <span aria-hidden="true">→</span></a>
+            <a class="card-link" href="/engagements.html#byoc">Full scope<span class="visually-hidden"> of track 04</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="help-line" data-reveal>Not sure which one fits? <a href="/order.html?track=custom">Describe your problem and we will suggest a track.</a></p>
+    </div>
+  </section>
+
+  <section class="section section--band" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">How ordering works</p>
+        <h2 id="how-title">Four clear steps from request to evidence.</h2>
+        <p>You stay in control at every step. Nothing confidential moves until an NDA is in place.</p>
+      </div>
+      <ol class="steps">
+        <li data-reveal><span class="step-num">1</span><h3>Send your request</h3><p>A short form. No confidential files, and no payment on this site.</p></li>
+        <li data-reveal><span class="step-num">2</span><h3>We check the fit</h3><p>A non-confidential screen of your block, language and tool flow, answered by email.</p></li>
+        <li data-reveal><span class="step-num">3</span><h3>You approve the scope</h3><p>Mutual NDA, access boundary and a statement of work with milestones and acceptance criteria.</p></li>
+        <li data-reveal><span class="step-num">4</span><h3>We deliver evidence</h3><p>Findings, manifests and reproduction commands, with a walkthrough of what passed and what did not.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -245,62 +418,20 @@
     </div>
   </section>
 
-  <section class="section" id="engagements" aria-labelledby="engagements-title">
+  <section class="section" id="commitments" aria-labelledby="commit-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Engagements</p>
-        <h2 id="engagements-title">Four engagement tracks, each scoped in writing.</h2>
-        <p>Choose a fixed-scope diagnostic, a hardening sprint, a physical sign-off run or a deployment in your own cloud.</p>
+        <p class="kicker">Our commitments</p>
+        <h2 id="commit-title">Your confidence comes first.</h2>
+        <p>Trust in silicon is earned with evidence. These are the terms we work by.</p>
       </div>
-
-      <div class="grid grid-2">
-        <article class="card track-card" data-reveal>
-          <ul class="meta-row"><li>Track 01</li><li>1–2 weeks</li><li>Fixed scope</li></ul>
-          <h3>RTL Verification Effectiveness &amp; Mutation Diagnostic</h3>
-          <dl class="facts">
-            <dt>For</dt>
-            <dd>RTL and DV leads with a passing regression who need to know what it would miss.</dd>
-            <dt>Core deliverable</dt>
-            <dd>Prioritized findings report with a surviving-mutation matrix.</dd>
-          </dl>
-          <a class="card-link" href="/engagements.html#diagnostic">View Full Scope <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card track-card" data-reveal>
-          <ul class="meta-row"><li>Track 02</li><li>2–4 weeks</li><li>Sprint</li></ul>
-          <h3>Formal Equivalence &amp; CI/CD Hardening Sprint</h3>
-          <dl class="facts">
-            <dt>For</dt>
-            <dd>Teams that change RTL often and want proof and regression gates in CI.</dd>
-            <dt>Core deliverable</dt>
-            <dd>Reproducible formal and equivalence harness wired into your CI.</dd>
-          </dl>
-          <a class="card-link" href="/engagements.html#formal-ci">View Full Scope <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card track-card" data-reveal>
-          <ul class="meta-row"><li>Track 03</li><li>1–3 weeks</li><li>SKY130 / Gate G3</li></ul>
-          <h3>Open-PDK Cloud Physical Sign-Off &amp; Shuttle Prep</h3>
-          <dl class="facts">
-            <dt>For</dt>
-            <dd>Open-PDK and shuttle teams preparing a block for submission.</dd>
-            <dt>Core deliverable</dt>
-            <dd>Layer-by-layer L1–L5 report with a SHA-256 evidence manifest.</dd>
-          </dl>
-          <a class="card-link" href="/engagements.html#physical-signoff">View Full Scope <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="card track-card" data-reveal>
-          <ul class="meta-row"><li>Track 04</li><li>2–3 weeks</li><li>Enterprise deployment</li></ul>
-          <h3>Zero-Trust BYOC Verification Infrastructure</h3>
-          <dl class="facts">
-            <dt>For</dt>
-            <dd>Security-conscious teams whose RTL cannot leave their own cloud.</dd>
-            <dt>Core deliverable</dt>
-            <dd>Pinned verification stack deployed in your account, with a runbook.</dd>
-          </dl>
-          <a class="card-link" href="/engagements.html#byoc">View Full Scope <span aria-hidden="true">→</span></a>
-        </article>
+      <div class="grid grid-3">
+        <article class="card commit" data-reveal><h3>Your IP stays yours</h3><p>You keep complete ownership of your RTL, constraints and results.</p></article>
+        <article class="card commit" data-reveal><h3>No training on your code</h3><p>Client RTL is never used to train or fine-tune a model.</p></article>
+        <article class="card commit" data-reveal><h3>AI only with your consent</h3><p>Any AI-assisted step is disclosed in advance and used only if you agree.</p></article>
+        <article class="card commit" data-reveal><h3>No surprise scope</h3><p>Work starts after a written scope with milestones and acceptance criteria.</p></article>
+        <article class="card commit" data-reveal><h3>Failures are reported</h3><p>Surviving mutations and open assumptions appear beside the passes.</p></article>
+        <article class="card commit" data-reveal><h3>You can rerun it</h3><p>Pinned images, hashed files and exact commands, so your team can check our work.</p></article>
       </div>
     </div>
   </section>
@@ -421,7 +552,7 @@
         </article>
         <article class="card record-card" data-reveal>
           <span class="status status--na">Planned</span>
-          <h3>Upcoming Open-Source Wedge</h3>
+          <h3>Coming Open-Source Tool</h3>
           <p><code>lemma-gate</code>, a GitHub Action aimed at a 2-minute CI verification pass on public Verilog and SystemVerilog repositories. Not yet released.</p>
           <a class="card-link" href="https://github.com/lemma-silicon" rel="noopener">Follow the organization <span aria-hidden="true">→</span></a>
         </article>
@@ -429,15 +560,33 @@
     </div>
   </section>
 
+  <section class="section section--band" id="faq" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">What teams ask before they order.</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details><summary>Do you need our RTL to give an answer?</summary><p>No. The first screen uses non-confidential details only: the kind of block, the language, the approximate size and your milestone.</p></details>
+        <details><summary>What does it cost?</summary><p>It depends on the block and the scope. The fee is written into the statement of work, which you approve before any work starts. Sending a request commits you to nothing.</p></details>
+        <details><summary>We already use VCS, Xcelium or Questa. Can you work with us?</summary><p>Yes, alongside them. Our open-toolchain verification, formal and mutation work is complementary to commercial UVM and sign-off flows. Commercial tools, vendor primitives and encrypted IP are scoped as agreed changes.</p></details>
+        <details><summary>Can our code stay inside our own cloud?</summary><p>That is what the BYOC track is designed for: the runners work inside your AWS, GCP or Modal account, and you can revoke our access.</p></details>
+        <details><summary>What if you find nothing wrong?</summary><p>The report says so, together with what was checked, under which assumptions and what was not covered. That is still useful evidence for a review.</p></details>
+        <details><summary>Can you guarantee a chip with no bugs?</summary><p>No honest team can. We state exactly what was proven, what was tested and where each claim stops.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="cta-title">
     <div class="container">
       <div class="banner" data-reveal>
+        <p class="kicker">Ready when you are</p>
         <h2 id="cta-title">Begin with a non-confidential technical compatibility screen. No proprietary RTL is required to scope.</h2>
-        <p>Describe the block, the tool flow and the milestone. A written scope and compatibility decision follows.</p>
+        <p>Open tools and open PDKs have brought silicon within reach of far more teams. We help yours move forward with evidence in hand.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/engagements.html#scoping-builder">Configure Scoping Brief</a>
-          <a class="btn" href="mailto:founder@lemmasilicon.dev">Email founder@lemmasilicon.dev</a>
-          <button class="btn" type="button" data-copy="founder@lemmasilicon.dev"><span data-copy-label>Copy Email</span></button>
+          <a class="btn btn--primary btn--lg" href="/order.html">Start your order <span aria-hidden="true">→</span></a>
+          <a class="btn btn--lg" href="mailto:founder@lemmasilicon.dev">Email founder@lemmasilicon.dev</a>
+          <button class="btn btn--lg" type="button" data-copy="founder@lemmasilicon.dev"><span data-copy-label>Copy Email</span></button>
         </div>
       </div>
     </div>
@@ -449,20 +598,21 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path class="mark-pins" d="M12 2.5V5M20 2.5V5M12 27v2.5M20 27v2.5M2.5 12H5M2.5 20H5M27 12h2.5M27 20h2.5"/>
-  <rect class="mark-die" x="6" y="6" width="20" height="20" rx="4.5"/>
-  <path class="mark-proof" d="M12.25 11v10M12.25 16H20"/>
-  <rect class="mark-node" x="18.5" y="13.75" width="4.5" height="4.5" rx="1.2"/>
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-foot)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-foot)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
 </svg>
-          <span>Lemma Silicon</span></a>
+          <span class="wordmark"><b>Lemma</b> Silicon</span></a>
           <p>Deterministic verification and physical sign-off infrastructure for modern silicon.</p>
           <p>Dhaka &amp; Global Remote</p>
         </div>
         <div>
           <h2>Site</h2>
           <ul>
-            <li><a href="/engagements.html">Engagements</a></li>
+            <li><a href="/engagements.html">Services</a></li>
+            <li><a href="/order.html">Start your order</a></li>
             <li><a href="/evidence.html">Evidence</a></li>
             <li><a href="/security.html">Security &amp; BYOC</a></li>
           </ul>
@@ -484,10 +634,15 @@
       </div>
       <div class="footer-base">
         <span>© 2026 Lemma Silicon</span>
-        <span>No analytics or tracking scripts. Your theme choice stays in your browser.</span>
+        <span>No analytics or tracking scripts. Your theme choice stays in your browser. Order requests reach us through FormSubmit.</span>
       </div>
     </div>
   </footer>
+
+  <div class="dock">
+    <a class="btn btn--primary" href="/order.html">Start your order</a>
+    <span>No RTL needed to start</span>
+  </div>
 
   <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
 </body>
