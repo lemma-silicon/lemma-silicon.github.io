@@ -217,7 +217,7 @@
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="kicker">Live · open source · MIT</p>
-        <h2 id="gate-title">lemma-gate v0.4.0: the gate we use, free to run yourself.</h2>
+        <h2 id="gate-title">lemma-gate v0.5.0: the gate we use, free to run yourself.</h2>
         <p>A GitHub Action and command-line tool that asks two questions about a block and its assertions. Do they hold? Would they notice if the design were wrong?</p>
       </div>
       <div class="gate-grid">
@@ -230,16 +230,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: lemma-silicon/lemma-gate@v0.4.0</pre>
+      - uses: lemma-silicon/lemma-gate@v0.5.0</pre>
           </div>
           <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
-            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.4.0 record</a>
+            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.5.0 record</a>
           </div>
         </div>
         <div class="gate-stats" data-reveal>
-          <div class="stat"><p class="stat-label">Test suite</p><p class="stat-value">245 passed</p><p>In CI at the release commit; 2 skipped.</p></div>
+          <div class="stat"><p class="stat-label">Test suite</p><p class="stat-value">341 passed</p><p>In CI at the release commit; 4 skipped.</p></div>
           <div class="stat"><p class="stat-label">Formal proofs</p><p class="stat-value">17</p><p>Assertions proven for unbounded time.</p></div>
           <div class="stat"><p class="stat-label">Reachability</p><p class="stat-value">22/22</p><p>Covers and triggers reached.</p></div>
           <div class="stat"><p class="stat-label">Tuning kills</p><p class="stat-value">31/36</p><p>Raw. Effective: 31/32, as 4 are proven equivalent.</p></div>
@@ -248,15 +248,36 @@ jobs:
         </div>
       </div>
       <p class="small text-2 mt">Proof and mutation figures above are for the AXI-Lite reference block in the repository, which is our own small design.</p>
-      <!-- CLEAN_ROOM_SUMMARY: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <!-- ZERO_SUMMARY: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
       <div class="card mt" data-reveal>
         <span class="status status--pass">Gate verdict: PASS</span>
-        <h3>Flagship: the clean-room benchmark on OpenTitan <code>rv_timer</code></h3>
-        <p>One pinned model, <code>claude-opus-5-6</code>, started with no assertion. It got the public documents, the port list with its type packages, and port-level traces of the faults that it had missed, but no other RTL. The rules were committed before round 1.</p>
+        <h3>Flagship: zero-contamination benchmark on <code>secure_reg_alert_ctrl</code></h3>
+        <p>The RTL is new: it was written for this benchmark and is in no training data. One pinned model, <code>claude-opus-5-6</code>, started with no assertion. It got a specification and the port list, and it needed one round. The faults include late alerts, lock bypasses, weakened access checks and wrong reset values. The sealed suite then found <strong>3 of 3 planted bugs</strong> that it had never been told about.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/cleanroom-secure-ctrl-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="/evidence.html#zero-contamination">Read the record and its limits</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack">
-          <caption>Round 0 to the sealed grade. Held-out: faults that the model had never seen, graded once.</caption>
+          <caption>Round 0 to the sealed grade for secure_reg_alert_ctrl. Held-out: faults that the model had never seen, graded once.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Round 0</th><td data-label="Assertions proven">0</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">0/117 (0.00%)</td><td data-label="Effective kill rate">0/114 (0.00%)</td></tr>
+            <tr><th scope="row">Round 1</th><td data-label="Assertions proven">91</td><td data-label="Rejected by the gate">none</td><td data-label="Raw kill rate">114/117 (97.44%)</td><td data-label="Effective kill rate">114/114 (100.00%)</td></tr>
+            <tr><th scope="row">Sealed suite, held-out</th><td data-label="Assertions proven">91</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">75/77 (97.40%)</td><td data-label="Effective kill rate">75/75 (100.00%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt" data-reveal>The effective rate leaves out the 2 held-out faults that the gate proved equivalent to the design. Threshold: 85% on the effective rate. This is a favourable case: the specification is short, complete and exact, and the same model wrote it and the RTL in another session. Attestation SHA-256 from x64 Linux CI: <code class="hash">7f0ac165a186ac2039eeee8ad6d9b1689ab40aff76de58bbc2b5b4c7a9dba039</code>.</p>
+      <!-- /ZERO_SUMMARY -->
+      <!-- CLEAN_ROOM_SUMMARY: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="card mt" data-reveal>
+        <span class="status status--pass">Gate verdict: PASS</span>
+        <h3>Clean-room benchmark on OpenTitan <code>rv_timer</code></h3>
+        <p>One pinned model, <code>claude-opus-5-6</code>, started with no assertion. It got the public documents, the port list with its type packages, and port-level traces of the faults that it had missed, but no other RTL. The rules were committed before round 1.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-rv-timer-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="/evidence.html#clean-room">Read the record and its limits</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>Round 0 to the sealed grade for rv_timer. Held-out: faults that the model had never seen, graded once.</caption>
           <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
           <tbody>
             <tr><th scope="row">Round 0</th><td data-label="Assertions proven">0</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">0/133 (0.00%)</td><td data-label="Effective kill rate">0/118 (0.00%)</td></tr>
@@ -267,7 +288,7 @@ jobs:
           </tbody>
         </table>
       </div>
-      <p class="small text-2 mt" data-reveal>The effective rate leaves out the 8 held-out faults that the gate proved equivalent to the design. Threshold: 85% on the effective rate. OpenTitan is public, so the model may have seen this RTL in training. Attestation SHA-256 from x64 Linux CI: <code class="hash">cdb8a911a5b8535ed117a976dc0082cd5f70e8033c320696bc66697d08903148</code>. <a class="card-link" href="/evidence.html#clean-room">Read the record and its limits <span aria-hidden="true">→</span></a></p>
+      <p class="small text-2 mt" data-reveal>The effective rate leaves out the 8 held-out faults that the gate proved equivalent to the design. Threshold: 85% on the effective rate. OpenTitan is public, so the model may have seen this RTL in training. Attestation SHA-256 from x64 Linux CI: <code class="hash">cdb8a911a5b8535ed117a976dc0082cd5f70e8033c320696bc66697d08903148</code>.</p>
       <!-- /CLEAN_ROOM_SUMMARY -->
       <!-- OPENTITAN_SUMMARY: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
       <div class="card mt" data-reveal>
@@ -640,7 +661,7 @@ jobs:
         </article>
         <article class="card record-card" data-reveal>
           <span class="status status--pass">Released</span>
-          <h3>lemma-gate v0.4.0</h3>
+          <h3>lemma-gate v0.5.0</h3>
           <p>Our formal gate as a GitHub Action and command-line tool: proofs, reachability and held-out mutation grading, with a replayable attestation.</p>
           <a class="card-link" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-silicon/lemma-gate <span aria-hidden="true">→</span></a>
         </article>

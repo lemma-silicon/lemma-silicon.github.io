@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write the OpenTitan records in evidence.html and their summaries in index.html.
+"""Write the benchmark records in evidence.html, their summaries in index.html, and demos/.
 
 Usage:
     python3 scripts/update_opentitan_evidence.py            # update both pages
     python3 scripts/update_opentitan_evidence.py --check    # exit 1 if a page is out of date
     python3 scripts/update_opentitan_evidence.py --values   # print the figures
 
-Reads every ~/dev/lemma-gate/benchmarks/opentitan_*/attestation.json, or the same
-file in a lemma-out/ folder below it. No number is typed by hand: each one is taken
+Reads every ~/dev/lemma-gate/benchmarks/{opentitan,cleanroom}_*/attestation.json, or the
+same file in a lemma-out/ folder below it. No number is typed by hand: each one is taken
 from an attestation whose own SHA-256 has been recomputed first.
 
 Nothing is written if any attestation has the wrong digest or schema, if its inputs
@@ -17,7 +17,11 @@ benchmark folder. A FAIL verdict is published as FAIL.
 
 A benchmark with a PREREGISTRATION.json is a clean-room run. It has its own slot, above the
 others, and it is refused if the run is not the registered one or if more than one model
-answered. Standard library only.
+answered. A cleanroom_* benchmark is on RTL of our own, so there is no manifest.json: every input
+must be a file of the benchmark folder. Its bug hunt must be one of the sealed suite.
+
+The report.html of a benchmark is copied to demos/, after a check that it shows the same
+attestation and loads nothing from elsewhere. Standard library only.
 """
 import argparse
 import hashlib
@@ -32,7 +36,15 @@ DIGEST = "attestation_sha256"
 BENCHMARKS = pathlib.Path.home() / "dev" / "lemma-gate" / "benchmarks"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v0.4.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v0.5.0"  # the tag that the links go to; it holds every record on these pages
+DEMOS = {"cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html", "opentitan_rv_timer": "opentitan-rv-timer-report.html"}
+CLASSES = {
+    "operator": "Operator",
+    "temporal": "Temporal",
+    "cwe_1262_lock_bypass": "CWE-1262, lock bypass",
+    "cwe_1280_access_guard": "CWE-1280, access guard",
+    "cwe_1271_reset_leak": "CWE-1271, reset",
+}
 YOSYS_BUILD = re.compile(r"(Yosys \S+ \(git sha1 [0-9a-f]+), .*\)")
 
 
@@ -46,13 +58,14 @@ class Refused(Exception):
 
 def find(benchmarks):
     paths = []
-    for folder in sorted(p for p in benchmarks.glob("opentitan_*") if p.is_dir()):
+    folders = [*benchmarks.glob("opentitan_*"), *benchmarks.glob("cleanroom_*")]
+    for folder in sorted(p for p in folders if p.is_dir()):
         found = [p for p in (folder / "attestation.json", folder / "lemma-out" / "attestation.json") if p.is_file()]
         if len(found) != 1:
             raise Refused(f"{folder}: expected one attestation.json, found {len(found)}")
         paths.append((folder.name, found[0]))
     if not paths:
-        raise Refused(f"no opentitan_*/attestation.json under {benchmarks}")
+        raise Refused(f"no benchmark with an attestation.json under {benchmarks}")
     return paths
 
 
@@ -104,6 +117,8 @@ def trace(folder, data):
     The gate's own git fields cannot show this: the OpenTitan files are fetched, not
     committed, and the sealed grade runs in a copy outside any repository.
     """
+    if folder.name.startswith("cleanroom_"):
+        return own_design(folder, data)
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     upstream = folder / "opentitan"
     own = {
@@ -124,8 +139,24 @@ def trace(folder, data):
     return {
         "repository": manifest["repository"], "commit": manifest["commit"], "files": pinned,
         "changed": changed, "methodology": (folder / "METHODOLOGY.md").is_file(),
-        "run": clean_room(folder, data),
+        "run": clean_room(folder, data), "own": False,
     }
+
+
+def own_design(folder, data):
+    """RTL written for the benchmark. Every input must be a file of the benchmark folder."""
+    for name, value in data["source"]["files_sha256"].items():
+        path = folder / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != value:
+            raise Refused(f"{folder.name}: {name} is not the file in the benchmark folder")
+    run = clean_room(folder, data)
+    hunt = json.loads((folder / "bug_hunt.json").read_text(encoding="utf-8"))
+    if hunt["suite_sha256"] != run["suite_sha256"]:
+        raise Refused(f"{folder.name}: bug_hunt.json is not about the sealed suite")
+    for bug in hunt["bugs"]:
+        if hashlib.sha256((folder / "bugs" / f"{bug['id']}.sv").read_bytes()).hexdigest() != bug["rtl_sha256"]:
+            raise Refused(f"{folder.name}: bug_hunt.json is not about the published {bug['id']}.sv")
+    return {"run": run, "own": True, "bugs": hunt["bugs"]}
 
 
 def clean_room(folder, data):
@@ -330,8 +361,73 @@ def progression(run, data):
         + "</tr>" for row in rows)
 
 
+def fault_classes(data):
+    """The table of the fault classes, for both sets."""
+    mutation = data["stages"]["mutation"]
+
+    def cells(pick):
+        found = []
+        for name in ("tuning", "held_out"):
+            score = pick(mutation[name])
+            left_over = score["survived_real"] + score["equiv_undecided"]
+            found += [f"{score['killed']}/{score['total']}", str(score["proven_equivalent"]), str(left_over)]
+        return found
+
+    rows = [(title, *cells(lambda split, key=key: split["by_fault_class"][key])) for key, title in CLASSES.items()]
+    rows.append(("All classes", *cells(lambda split: split)))
+    labels = [f"{split} {what}" for split in ("Tuning", "Held-out") for what in ("killed", "equivalent", "missed")]
+    body = "\n".join(
+        f'            <tr><th scope="row">{escape(row[0])}</th>'
+        + "".join(f'<td data-label="{label}">{escape(cell)}</td>' for label, cell in zip(labels, row[1:], strict=True))
+        + "</tr>" for row in rows)
+    head = "".join(f'<th scope="col">{label}</th>' for label in labels)
+    return f"""      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Faults by class. The held-out faults were graded once, after the suite was sealed. Equivalent: proven to change no output. Missed: every other fault that was not killed, also an undecided one.</caption>
+          <thead><tr><th scope="col">Fault class</th>{head}</tr></thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>
+"""
+
+
+def bug_table(bugs):
+    """What the sealed suite says about each design with a planted bug."""
+    labels = ("What is wrong", "Found", "First failing assertion", "Cycle", "Failing assertions")
+    rows = []
+    for bug in bugs:
+        cells = (bug["title"], "yes" if bug["detected"] else "no", bug["assertion"] or "none",
+                 "-" if bug["cycle"] is None else str(bug["cycle"]), str(len(bug["failed_assertions"])))
+        rows.append(f'            <tr><th scope="row"><code>{escape(bug["id"])}</code></th>' + "".join(
+            f'<td data-label="{label}">' + (f"<code>{escape(cell)}</code>" if label == "First failing assertion" else escape(cell)) + "</td>"
+            for label, cell in zip(labels, cells, strict=True)) + "</tr>")
+    head = "".join(f'<th scope="col">{label}</th>' for label in labels)
+    body = "\n".join(rows)
+    return f"""      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Blind bug hunt: the sealed suite, unchanged, on three designs with one planted bug each. The cycle is that of the shortest counterexample, counted from the reset cycle 0.</caption>
+          <thead><tr><th scope="col">Defective design</th>{head}</tr></thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>
+"""
+
+
+def found(bugs):
+    return f"{sum(b['detected'] for b in bugs)} of {len(bugs)}"
+
+
+def report_button(name, kind=" btn--primary"):
+    return f'<a class="btn{kind}" href="/demos/{DEMOS[name]}">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a>'
+
+
 def render_clean(name, data, origin, ci):
     f, run = facts(data), origin["run"]
+    own = origin["own"]
     verdict, mutation = data["verdict"], data["stages"]["mutation"]
     version, agent = data["tools"]["lemma-gate"], run["registered"]["agent"]
     folder = f"{REPOSITORY}/tree/{RELEASE}/benchmarks/{name}"
@@ -358,19 +454,43 @@ def render_clean(name, data, origin, ci):
         ("Commit of the registration, before round 1", commit),
         ("Held-out bank SHA-256, registered", mutation["commitments"]["held_out_sha256"]),
         ("Sealed suite SHA-256", run["suite_sha256"]),
-        ("OpenTitan commit", origin["commit"]),
     ]
+    if not own:
+        hashes.append(("OpenTitan commit", origin["commit"]))
     row_html = "\n".join(
         f'            <tr><th scope="row">{escape(k)}</th><td data-label="Recorded">{escape(v)}</td></tr>' for k, v in rows)
     hash_html = "\n".join(f"          <li><span>{escape(k)}</span><code>{escape(v)}</code></li>" for k, v in hashes)
-    state = "with local changes or stubs, listed in manifest.json" if origin["changed"] else "unmodified"
+    seen = (
+        "<strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design "
+        "and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL.")
+    if len(run["rounds"]) == 1:
+        seen = (
+            "<strong>There was only one round.</strong> After the first answer, no tuning fault was left that an assertion could still kill, so the model "
+            "never got a trace of a missed fault. The gate rejected none of its drafts.")
+        assert not run["rejected_by_lemma_gate"]["list"]
+    if own:
+        about = f"One pinned model, <code>{escape(agent['model'])}</code> at effort {escape(agent['effort'])}, wrote every assertion from one specification and the port list."
+        limits = (
+            "The RTL was written for this benchmark, on the day of the run, so it cannot be in the training data of the model. "
+            "The same model wrote the specification, the RTL and the three bugs, in another session, so its habits are on both sides. "
+            "The specification is a best case: short, complete and exact to the cycle. "
+            "This is one run on one small design of our own.")
+        source = "RTL written for this benchmark"
+        extra = bug_table(origin["bugs"]) + fault_classes(data)
+        title = "from a specification and ports"
+    else:
+        state = "with local changes or stubs, listed in manifest.json" if origin["changed"] else "unmodified"
+        about = f"One pinned model, <code>{escape(agent['model'])}</code> at effort {escape(agent['effort'])}, wrote every assertion from the OpenTitan documents and the port list with its type packages."
+        limits = "OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block."
+        source = f"{origin['files']} OpenTitan source files, {state}"
+        extra, title = "", "from documents and ports"
     return f"""      <div class="card mt">
         <span class="status status--{"pass" if verdict == "PASS" else "fail"}">{escape(verdict)}</span>
-        <h3>From no assertion to {len(data["stages"]["soundness"]["assertions"])} proven ones, from documents and ports</h3>
-        <p>One pinned model, <code>{escape(agent["model"])}</code> at effort {escape(agent["effort"])}, wrote every assertion from the OpenTitan documents and the port list with its type packages. The rules were <a href="{REPOSITORY}/commit/{escape(commit)}" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen.{failed}</p>
-        <p><strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL. The prompts and the answers are in the repository.</p>
-        <p><strong>Limits.</strong> OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block. <a href="{escape(blob)}/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="{escape(folder)}" rel="noopener">Open the full record</a> <a class="btn" href="{escape(blob)}/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="{escape(blob)}/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
+        <h3>From no assertion to {len(data["stages"]["soundness"]["assertions"])} proven ones, {title}</h3>
+        <p>{about} The rules were <a href="{REPOSITORY}/commit/{escape(commit)}" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen.{failed}</p>
+        <p>{seen} The prompts and the answers are in the repository.</p>
+        <p><strong>Limits.</strong> {limits} <a href="{escape(blob)}/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row">{report_button(name)} <a class="btn" href="{escape(folder)}" rel="noopener">Open the full record</a> <a class="btn" href="{escape(blob)}/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="{escape(blob)}/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt">
         <table class="table-stack">
@@ -381,9 +501,9 @@ def render_clean(name, data, origin, ci):
           </tbody>
         </table>
       </div>
-      <div class="table-wrap table-wrap--stack mt">
+{extra}      <div class="table-wrap table-wrap--stack mt">
         <table class="table-stack">
-          <caption>The sealed suite for {escape(data["top"])}, graded by lemma-gate v{escape(version)} on {origin["files"]} OpenTitan source files, {state}</caption>
+          <caption>The sealed suite for {escape(data["top"])}, graded by lemma-gate v{escape(version)} on {source}</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
           <tbody>
 {row_html}
@@ -401,27 +521,55 @@ def render_clean(name, data, origin, ci):
 
 
 def summary_clean(name, data, origin, ci):
-    """The first card on the home page."""
+    """A card on the home page."""
     f, run = facts(data), origin["run"]
     held = data["stages"]["mutation"]["held_out"]
-    agent = run["registered"]["agent"]
+    model = f"<code>{escape(run['registered']['agent']['model'])}</code>"
     outcome = "" if data["verdict"] == "PASS" else " That is a FAIL, and we publish it as it is."
+    if origin["own"]:
+        title = f"Flagship: zero-contamination benchmark on <code>{escape(data['top'])}</code>"
+        text = (
+            f"The RTL is new: it was written for this benchmark and is in no training data. One pinned model, {model}, started with no assertion. "
+            f"It got a specification and the port list, and it needed one round. The faults include late alerts, lock "
+            f"bypasses, weakened access checks and wrong reset values. The sealed suite then found <strong>{found(origin['bugs'])} planted bugs</strong> "
+            f"that it had never been told about.{outcome}")
+        caveat = "This is a favourable case: the specification is short, complete and exact, and the same model wrote it and the RTL in another session."
+        anchor = "zero-contamination"
+    else:
+        title = f"Clean-room benchmark on OpenTitan <code>{escape(data['top'])}</code>"
+        text = (
+            f"One pinned model, {model}, started with no assertion. It got the public documents, the port list with its type packages, and "
+            f"port-level traces of the faults that it had missed, but no other RTL. The rules were committed before round 1.{outcome}")
+        caveat, anchor = "OpenTitan is public, so the model may have seen this RTL in training.", "clean-room"
     return f"""      <div class="card mt" data-reveal>
         <span class="status status--{"pass" if data["verdict"] == "PASS" else "fail"}">Gate verdict: {escape(data['verdict'])}</span>
-        <h3>Flagship: the clean-room benchmark on OpenTitan <code>{escape(data['top'])}</code></h3>
-        <p>One pinned model, <code>{escape(agent["model"])}</code>, started with no assertion. It got the public documents, the port list with its type packages, and port-level traces of the faults that it had missed, but no other RTL. The rules were committed before round 1.{outcome}</p>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <div class="btn-row">{report_button(name)} <a class="btn" href="/evidence.html#{anchor}">Read the record and its limits</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack">
-          <caption>Round 0 to the sealed grade. Held-out: faults that the model had never seen, graded once.</caption>
+          <caption>Round 0 to the sealed grade for {escape(data['top'])}. Held-out: faults that the model had never seen, graded once.</caption>
           <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
           <tbody>
 {progression(run, data)}
           </tbody>
         </table>
       </div>
-      <p class="small text-2 mt" data-reveal>The effective rate leaves out the {held["proven_equivalent"]} held-out faults that the gate proved equivalent to the design. Threshold: {escape(f["threshold"])}. OpenTitan is public, so the model may have seen this RTL in training. Attestation SHA-256 from x64 Linux CI: <code class="hash">{escape(ci[DIGEST])}</code>. <a class="card-link" href="/evidence.html#clean-room">Read the record and its limits <span aria-hidden="true">→</span></a></p>
+      <p class="small text-2 mt" data-reveal>The effective rate leaves out the {held["proven_equivalent"]} held-out faults that the gate proved equivalent to the design. Threshold: {escape(f["threshold"])}. {caveat} Attestation SHA-256 from x64 Linux CI: <code class="hash">{escape(ci[DIGEST])}</code>.</p>
 """
+
+
+def demo(folder, data, ci):
+    """The interactive report of a benchmark, if it has one. It must show this attestation."""
+    if folder.name not in DEMOS:
+        return None
+    page = (folder / "report.html").read_text(encoding="utf-8")
+    if data[DIGEST] not in page or ci[DIGEST] not in page:
+        raise Refused(f"{folder.name}: report.html is not about this attestation")
+    if "://" in page:
+        raise Refused(f"{folder.name}: report.html names an address outside the page")
+    return page
 
 
 def values(name, data, origin, ci):
@@ -432,7 +580,7 @@ def values(name, data, origin, ci):
         ("BLOCK", data["top"]), ("VERDICT", data["verdict"]), ("PROOFS", f["proofs"]), ("COVERS", f["covers"]),
         *((k.upper(), f[k]) for k in ("tuning_effective", "tuning_raw", "tuning_left", "held_out_effective",
                                       "held_out_raw", "held_out_left", "threshold", "split")),
-        ("UNCOUNTED", f["uncounted"]), ("GATE", data["tools"]["lemma-gate"]), ("COMMIT", origin["commit"]), ("ATTESTATION", data[DIGEST]),
+        ("UNCOUNTED", f["uncounted"]), ("GATE", data["tools"]["lemma-gate"]), ("COMMIT", origin.get("commit", "own design")), ("ATTESTATION", data[DIGEST]),
         ("ATTESTATION_X64", ci[DIGEST]), ("CROSS_HOST", cross_host_digest(data)),
     ):
         lines.append(f"{prefix}_{key} = {value}")
@@ -448,20 +596,25 @@ def main():
     mode.add_argument("--values", action="store_true", help="write nothing; print the figures")
     args = parser.parse_args()
     try:
-        runs = []
+        runs, demos = [], {}
         for name, path in find(args.benchmarks):
             data = load(path)
             folder = args.benchmarks / name
             runs.append((name, data, trace(folder, data), linux(folder, data)))
+            if page := demo(folder, data, runs[-1][3]):
+                demos[args.site / "demos" / DEMOS[name]] = page
         if args.values:
             print("\n\n".join(values(*run) for run in runs))
             return 0
         pages = []
-        registered = [run for run in runs if run[2]["run"]]
+        own = [run for run in runs if run[2]["own"]]
+        registered = [run for run in runs if run[2]["run"] and not run[2]["own"]]
         others = [run for run in runs if not run[2]["run"]]
         for file, slots in (
-            ("evidence.html", (("CLEAN_ROOM_SLOT", render_clean, registered), ("OPENTITAN_SLOT", render, others))),
-            ("index.html", (("CLEAN_ROOM_SUMMARY", summary_clean, registered), ("OPENTITAN_SUMMARY", summary, others))),
+            ("evidence.html", (("ZERO_SLOT", render_clean, own), ("CLEAN_ROOM_SLOT", render_clean, registered),
+                               ("OPENTITAN_SLOT", render, others))),
+            ("index.html", (("ZERO_SUMMARY", summary_clean, own), ("CLEAN_ROOM_SUMMARY", summary_clean, registered),
+                            ("OPENTITAN_SUMMARY", summary, others))),
         ):
             path = args.site / file
             page = updated = path.read_text(encoding="utf-8")
@@ -473,6 +626,7 @@ def main():
                 # A function, so that a backslash in the evidence is not read as a group reference.
                 updated = pattern.sub(lambda m, body=body: m.group(1) + body + m.group(2), updated)
             pages.append((path, page, updated))
+        pages += [(path, path.read_text(encoding="utf-8") if path.is_file() else "", page) for path, page in demos.items()]
     except (Refused, KeyError, TypeError, AttributeError, ValueError, OSError) as error:
         reason = error if isinstance(error, (Refused, OSError)) else f"unexpected attestation content: {error!r}"
         print(f"refused, nothing written: {reason}", file=sys.stderr)
@@ -481,6 +635,7 @@ def main():
         current = all(page == updated for _, page, updated in pages)
         print("up to date" if current else "out of date")
         return 0 if current else 1
+    (args.site / "demos").mkdir(exist_ok=True)
     for path, _, updated in pages:
         path.write_text(updated, encoding="utf-8")
     for name, data, *_ in runs:

@@ -34,6 +34,7 @@ jobs:
           cp index.html engagements.html order.html evidence.html security.html about.html legal.html 404.html _site/
           cp CNAME robots.txt sitemap.xml _site/
           cp -R assets _site/assets
+          cp -R demos _site/demos
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

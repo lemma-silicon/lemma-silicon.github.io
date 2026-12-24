@@ -16,9 +16,9 @@ The builders on `order.html` and `engagements.html` run entirely in the visitor'
 
 An inquiry therefore arrives only when the visitor sends the email.
 
-## OpenTitan record
+## Benchmark records and demos
 
-The blocks between the `CLEAN_ROOM_…` and `OPENTITAN_…` comments in `evidence.html` and `index.html` are written by a script, from `~/dev/lemma-gate/benchmarks/opentitan_*/attestation.json`:
+The blocks between the `ZERO_…`, `CLEAN_ROOM_…` and `OPENTITAN_…` comments in `evidence.html` and `index.html` are written by a script, from the attestations in `~/dev/lemma-gate/benchmarks/`. It also copies the `report.html` of two benchmarks to `demos/`:
 
 ```sh
 python3 scripts/update_opentitan_evidence.py
@@ -38,7 +38,8 @@ It recomputes each attestation's digest and matches every input to the benchmark
 | `assets/` | Styles, script, mark, social card and images |
 | `tools/` | Scripts that draw the social card and the chip layout image |
 | `github-org-profile/` | Text of the organization profile |
-| `scripts/` | `update_opentitan_evidence.py`, which fills the clean-room and OpenTitan records |
+| `demos/` | Interactive reports of `lemma-gate report`, one self-contained file each |
+| `scripts/` | `update_opentitan_evidence.py`, which fills the benchmark records and `demos/` |
 
 ## Image credit
 
