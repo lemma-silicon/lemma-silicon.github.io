@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the OpenTitan record in evidence.html and its summary in index.html.
+"""Write the OpenTitan records in evidence.html and their summaries in index.html.
 
 Usage:
     python3 scripts/update_opentitan_evidence.py            # update both pages
@@ -11,9 +11,13 @@ file in a lemma-out/ folder below it. No number is typed by hand: each one is ta
 from an attestation whose own SHA-256 has been recomputed first.
 
 Nothing is written if any attestation has the wrong digest or schema, if its inputs
-cannot be traced, or if the x64 Linux attestation gives another result than the sealed one. Every input hash must match manifest.json, which pins the
-OpenTitan commit, or a file in the benchmark folder. A FAIL verdict is published as
-FAIL. Standard library only.
+cannot be traced, or if the x64 Linux attestation gives another result than the sealed one.
+Every input hash must match manifest.json, which pins the OpenTitan commit, or a file in the
+benchmark folder. A FAIL verdict is published as FAIL.
+
+A benchmark with a PREREGISTRATION.json is a clean-room run. It has its own slot, above the
+others, and it is refused if the run is not the registered one or if more than one model
+answered. Standard library only.
 """
 import argparse
 import hashlib
@@ -28,6 +32,7 @@ DIGEST = "attestation_sha256"
 BENCHMARKS = pathlib.Path.home() / "dev" / "lemma-gate" / "benchmarks"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
+RELEASE = "v0.4.0"  # the tag that the links go to; it holds every record on these pages
 YOSYS_BUILD = re.compile(r"(Yosys \S+ \(git sha1 [0-9a-f]+), .*\)")
 
 
@@ -119,7 +124,33 @@ def trace(folder, data):
     return {
         "repository": manifest["repository"], "commit": manifest["commit"], "files": pinned,
         "changed": changed, "methodology": (folder / "METHODOLOGY.md").is_file(),
+        "run": clean_room(folder, data),
     }
+
+
+def clean_room(folder, data):
+    """The evidence of a registered run, or None. It must be the run that was registered."""
+    path = folder / "PREREGISTRATION.json"
+    if not path.is_file():
+        return None
+    registered = json.loads(path.read_text(encoding="utf-8"))
+    run = json.loads((folder / "evidence.json").read_text(encoding="utf-8"))
+    mutation = data["stages"]["mutation"]
+    checks = {
+        "the registration": hashlib.sha256(path.read_bytes()).hexdigest() == run["preregistration"]["sha256"],
+        "the config": hashlib.sha256((folder / "lemma.yaml").read_bytes()).hexdigest() == registered["config_sha256"],
+        "the model": {t["model"] for t in run["turns"]} == {registered["agent"]["model"]},
+        "the threshold": all(mutation[s]["threshold"] == registered[f"{s}_threshold"] for s in ("tuning", "held_out")),
+        "the threshold basis": mutation["threshold_basis"] == registered["threshold_basis"],
+        "the mutants": all(mutation["commitments"][f"{s}_sha256"] == registered["mutants"][f"{s}_sha256"]
+                           for s in ("tuning", "held_out")),
+        "the grade": run["grade"]["attestation_sha256"] == data[DIGEST],
+        "the empty start": registered["base_suite"].startswith("EMPTY") and run["baseline"]["killed"] == 0,
+    }
+    wrong = [name for name, ok in checks.items() if not ok]
+    if wrong:
+        raise Refused(f"{folder.name}: not the registered run: {', '.join(wrong)}")
+    return {"registered": registered, **run}
 
 
 def raw(split):
@@ -186,8 +217,8 @@ def render(name, data, origin, ci):
     verdict = data["verdict"]
     chip = "pass" if verdict == "PASS" else "fail"
     version = data["tools"]["lemma-gate"]
-    folder = f"{REPOSITORY}/tree/v{version}/benchmarks/{name}"
-    blob = f"{REPOSITORY}/blob/v{version}/benchmarks/{name}"
+    folder = f"{REPOSITORY}/tree/{RELEASE}/benchmarks/{name}"
+    blob = f"{REPOSITORY}/blob/{RELEASE}/benchmarks/{name}"
     detail = "" if verdict == "PASS" else (
         f"\n        <p><strong>The gate verdict is {escape(verdict)}.</strong> Stages that did not pass: "
         f"{escape(', '.join(data['failed_stages']))}. We publish the result as it is.</p>")
@@ -261,10 +292,135 @@ def summary(name, data, origin, ci):
     chip = "pass" if data["verdict"] == "PASS" else "fail"
     return f"""      <div class="card mt" data-reveal>
         <span class="status status--{chip}">Gate verdict: {escape(data['verdict'])}</span>
-        <h3>Flagship benchmark: OpenTitan <code>{escape(data['top'])}</code></h3>
+        <h3>Earlier benchmark: OpenTitan <code>{escape(data['top'])}</code></h3>
         <p>Third-party RTL, {"with changes" if origin["changed"] else "unmodified"}, graded once under a secret split. Assertions: {escape(f['proofs'])}. Covers and triggers: {escape(f['covers'])}. Held-out faults killed: {escape(f['held_out_raw'])} raw, {escape(f['held_out_effective'])} effective. The effective rate leaves out the {held['proven_equivalent']} of {survivors} survivors that the gate proved equivalent to the design. Threshold: {escape(f['threshold'])}. Tuning faults killed: {escape(f['tuning_raw'])} raw, {escape(f['tuning_effective'])} effective. x64 Linux CI repeats the grade. The assertions were written by language models, and this is not a clean blind result.</p>{rule_change(data)}
         <a class="card-link" href="/evidence.html#opentitan">Read the OpenTitan record and its limits <span aria-hidden="true">→</span></a>
       </div>
+"""
+
+
+def score(split):
+    """killed / all, and killed / all that are not proven equivalent."""
+    return raw(split), effective(split)
+
+
+def rejected(run, number=None):
+    """What lemma-gate removed from the model's answers, by kind."""
+    kinds = {}
+    for item in run["rejected_by_lemma_gate"]["list"]:
+        if number in (None, item["round"]):
+            kinds[item["kind"]] = kinds.get(item["kind"], 0) + 1
+    words = {"unsound": "false", "unproven": "not proven in time", "does_not_compile": "did not compile"}
+    return ", ".join(f"{count} {words.get(kind, kind.replace('_', ' '))}" for kind, count in kinds.items()) or "none"
+
+
+def progression(run, data):
+    """Round 0 to the sealed grade."""
+    base, final = run["baseline"], data["stages"]["mutation"]["held_out"]
+    proven = len(data["stages"]["soundness"]["assertions"])
+    rows = [("Round 0", "0", "-", *score(base))]
+    for item in run["rounds"]:
+        kill = score(item["tuning"]) if item["tuning"] else ("not graded", "not graded")
+        rows.append((f"Round {item['round']}", str(item["assertions_proven"]), rejected(run, item["round"]), *kill))
+    rows.append(("Sealed suite, held-out", str(proven), "-", *score(final)))
+    labels = ("Assertions proven", "Rejected by the gate", "Raw kill rate", "Effective kill rate")
+    return "\n".join(
+        f'            <tr><th scope="row">{escape(row[0])}</th>'
+        + "".join(f'<td data-label="{label}">{escape(cell)}</td>' for label, cell in zip(labels, row[1:], strict=True))
+        + "</tr>" for row in rows)
+
+
+def render_clean(name, data, origin, ci):
+    f, run = facts(data), origin["run"]
+    verdict, mutation = data["verdict"], data["stages"]["mutation"]
+    version, agent = data["tools"]["lemma-gate"], run["registered"]["agent"]
+    folder = f"{REPOSITORY}/tree/{RELEASE}/benchmarks/{name}"
+    blob = f"{REPOSITORY}/blob/{RELEASE}/benchmarks/{name}"
+    commit = run["preregistration"]["commit"]
+    failed = "" if verdict == "PASS" else (
+        f" Stages that did not pass: {escape(', '.join(data['failed_stages']))}. We publish the result as it is.")
+    rows = [
+        ("Assertions, unbounded proof", f["proofs"]),
+        ("Covers and triggers", f["covers"]),
+        ("Drafts rejected by the gate", rejected(run)),
+        ("Tuning survivors", f["tuning_left"]),
+        ("Held-out survivors", f["held_out_left"]),
+        ("Threshold, registered before round 1", f["threshold"]),
+        ("Mutants not counted", f["uncounted"]),
+        ("Assertions refer to ports only", f["ports"]),
+        ("Portability to other SVA tools", f"{data['stages']['portability']['status']}, checked statically; not run on Jasper or Questa"),
+        ("Bound for BMC and mutant grading", f"{data['settings']['depth']} cycles"),
+    ]
+    hashes = [
+        ("Attestation SHA-256, x64 Linux CI", ci[DIGEST]),
+        ("Sealed attestation SHA-256, macOS", data[DIGEST]),
+        ("Cross-host SHA-256, the same for both", cross_host_digest(data)),
+        ("Commit of the registration, before round 1", commit),
+        ("Held-out bank SHA-256, registered", mutation["commitments"]["held_out_sha256"]),
+        ("Sealed suite SHA-256", run["suite_sha256"]),
+        ("OpenTitan commit", origin["commit"]),
+    ]
+    row_html = "\n".join(
+        f'            <tr><th scope="row">{escape(k)}</th><td data-label="Recorded">{escape(v)}</td></tr>' for k, v in rows)
+    hash_html = "\n".join(f"          <li><span>{escape(k)}</span><code>{escape(v)}</code></li>" for k, v in hashes)
+    state = "with local changes or stubs, listed in manifest.json" if origin["changed"] else "unmodified"
+    return f"""      <div class="card mt">
+        <span class="status status--{"pass" if verdict == "PASS" else "fail"}">{escape(verdict)}</span>
+        <h3>From no assertion to {len(data["stages"]["soundness"]["assertions"])} proven ones, from documents and ports</h3>
+        <p>One pinned model, <code>{escape(agent["model"])}</code> at effort {escape(agent["effort"])}, wrote every assertion from the OpenTitan documents and the port list with its type packages. The rules were <a href="{REPOSITORY}/commit/{escape(commit)}" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen.{failed}</p>
+        <p><strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL. The prompts and the answers are in the repository.</p>
+        <p><strong>Limits.</strong> OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block. <a href="{escape(blob)}/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="{escape(folder)}" rel="noopener">Open the full record</a> <a class="btn" href="{escape(blob)}/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="{escape(blob)}/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Round 0 to the sealed grade. Rounds are graded on the tuning faults, the sealed suite on the held-out faults. The raw rate counts every survivor. The effective rate leaves out those that are proven equivalent to the design.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
+          <tbody>
+{progression(run, data)}
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>The sealed suite for {escape(data["top"])}, graded by lemma-gate v{escape(version)} on {origin["files"]} OpenTitan source files, {state}</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
+          <tbody>
+{row_html}
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <h3>Run identity</h3>
+        <ul class="hash-list">
+{hash_html}
+        </ul>
+        <p class="small text-2 mt">CI repeats the grade on x64 Linux. It agrees with the sealed one on every verdict, count and mutant outcome.</p>
+      </div>
+"""
+
+
+def summary_clean(name, data, origin, ci):
+    """The first card on the home page."""
+    f, run = facts(data), origin["run"]
+    held = data["stages"]["mutation"]["held_out"]
+    agent = run["registered"]["agent"]
+    outcome = "" if data["verdict"] == "PASS" else " That is a FAIL, and we publish it as it is."
+    return f"""      <div class="card mt" data-reveal>
+        <span class="status status--{"pass" if data["verdict"] == "PASS" else "fail"}">Gate verdict: {escape(data['verdict'])}</span>
+        <h3>Flagship: the clean-room benchmark on OpenTitan <code>{escape(data['top'])}</code></h3>
+        <p>One pinned model, <code>{escape(agent["model"])}</code>, started with no assertion. It got the public documents, the port list with its type packages, and port-level traces of the faults that it had missed, but no other RTL. The rules were committed before round 1.{outcome}</p>
+      </div>
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>Round 0 to the sealed grade. Held-out: faults that the model had never seen, graded once.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
+          <tbody>
+{progression(run, data)}
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt" data-reveal>The effective rate leaves out the {held["proven_equivalent"]} held-out faults that the gate proved equivalent to the design. Threshold: {escape(f["threshold"])}. OpenTitan is public, so the model may have seen this RTL in training. Attestation SHA-256 from x64 Linux CI: <code class="hash">{escape(ci[DIGEST])}</code>. <a class="card-link" href="/evidence.html#clean-room">Read the record and its limits <span aria-hidden="true">→</span></a></p>
 """
 
 
@@ -301,14 +457,22 @@ def main():
             print("\n\n".join(values(*run) for run in runs))
             return 0
         pages = []
-        for file, name, block in (("evidence.html", "OPENTITAN_SLOT", render), ("index.html", "OPENTITAN_SUMMARY", summary)):
-            path, pattern = args.site / file, slot(name)
-            page = path.read_text(encoding="utf-8")
-            if len(pattern.findall(page)) != 1:
-                raise Refused(f"{path}: expected exactly one {name}")
-            body = "".join(block(*run) for run in runs)
-            # A function, so that a backslash in the evidence is not read as a group reference.
-            pages.append((path, page, pattern.sub(lambda m, body=body: m.group(1) + body + m.group(2), page)))
+        registered = [run for run in runs if run[2]["run"]]
+        others = [run for run in runs if not run[2]["run"]]
+        for file, slots in (
+            ("evidence.html", (("CLEAN_ROOM_SLOT", render_clean, registered), ("OPENTITAN_SLOT", render, others))),
+            ("index.html", (("CLEAN_ROOM_SUMMARY", summary_clean, registered), ("OPENTITAN_SUMMARY", summary, others))),
+        ):
+            path = args.site / file
+            page = updated = path.read_text(encoding="utf-8")
+            for name, block, chosen in slots:
+                pattern = slot(name)
+                if len(pattern.findall(page)) != 1:
+                    raise Refused(f"{path}: expected exactly one {name}")
+                body = "".join(block(*run) for run in chosen)
+                # A function, so that a backslash in the evidence is not read as a group reference.
+                updated = pattern.sub(lambda m, body=body: m.group(1) + body + m.group(2), updated)
+            pages.append((path, page, updated))
     except (Refused, KeyError, TypeError, AttributeError, ValueError, OSError) as error:
         reason = error if isinstance(error, (Refused, OSError)) else f"unexpected attestation content: {error!r}"
         print(f"refused, nothing written: {reason}", file=sys.stderr)

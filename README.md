@@ -18,13 +18,13 @@ An inquiry therefore arrives only when the visitor sends the email.
 
 ## OpenTitan record
 
-The blocks between the `OPENTITAN_…` comments in `evidence.html` and `index.html` are written by a script, from `~/dev/lemma-gate/benchmarks/opentitan_*/attestation.json`:
+The blocks between the `CLEAN_ROOM_…` and `OPENTITAN_…` comments in `evidence.html` and `index.html` are written by a script, from `~/dev/lemma-gate/benchmarks/opentitan_*/attestation.json`:
 
 ```sh
 python3 scripts/update_opentitan_evidence.py
 ```
 
-It recomputes each attestation's digest and matches every input to the benchmark's `manifest.json` or its own files first, and writes nothing if one does not match, or if the x64 Linux attestation gives another result. `--check` reports a page that is out of date.
+It recomputes each attestation's digest and matches every input to the benchmark's `manifest.json` or its own files first, and writes nothing if one does not match, or if the x64 Linux attestation gives another result. `--check` reports a page that is out of date. After a release of lemma-gate, set `RELEASE` in the script to its tag, because the links go there.
 
 ## Vendor security fact sheet
 
@@ -38,7 +38,7 @@ It recomputes each attestation's digest and matches every input to the benchmark
 | `assets/` | Styles, script, mark, social card and images |
 | `tools/` | Scripts that draw the social card and the chip layout image |
 | `github-org-profile/` | Text of the organization profile |
-| `scripts/` | `update_opentitan_evidence.py`, which fills the OpenTitan record |
+| `scripts/` | `update_opentitan_evidence.py`, which fills the clean-room and OpenTitan records |
 
 ## Image credit
 
