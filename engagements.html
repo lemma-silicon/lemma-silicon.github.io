@@ -340,7 +340,7 @@
       <div class="section-head" data-reveal>
         <p class="kicker">Live open-source infrastructure</p>
         <h2 id="gate-title">Try the gate before you talk to us.</h2>
-        <p><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.2.0</a> is the released gate behind Track 05. It is free, MIT-licensed and runs on your own GitHub runners.</p>
+        <p><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.3.0</a> is the released gate behind Track 05. It is free, MIT-licensed and runs on your own GitHub runners.</p>
       </div>
       <div class="gate-grid">
         <div data-reveal>
@@ -352,21 +352,21 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: lemma-silicon/lemma-gate@v0.2.0</pre>
+      - uses: lemma-silicon/lemma-gate@v0.3.0</pre>
           </div>
           <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
-            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.2.0 record</a>
+            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.3.0 record</a>
           </div>
         </div>
         <div class="card" data-reveal>
           <h3>Verified on the AXI-Lite reference block</h3>
           <ul>
-            <li><strong>157</strong> of the tool’s own tests passing in CI, 1 skipped</li>
+            <li><strong>184</strong> of the tool’s own tests passing in CI, 1 skipped</li>
             <li><strong>17</strong> assertions proven for unbounded time</li>
             <li><strong>22/22</strong> covers and triggers reached</li>
-            <li><strong>31/36</strong> tuning mutants killed; the other 5 are proven to change no valid output</li>
+            <li><strong>31/36</strong> tuning mutants killed (raw); 4 of the other 5 are proven equivalent, so 31/32 effective</li>
             <li><strong>23/23</strong> held-out mutants killed</li>
             <li><strong>Byte-identical</strong> attestation on replay with the same inputs and tools</li>
           </ul>

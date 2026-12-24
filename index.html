@@ -217,7 +217,7 @@
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="kicker">Live · open source · MIT</p>
-        <h2 id="gate-title">lemma-gate v0.2.0: the gate we use, free to run yourself.</h2>
+        <h2 id="gate-title">lemma-gate v0.3.0: the gate we use, free to run yourself.</h2>
         <p>A GitHub Action and command-line tool that asks two questions about a block and its assertions. Do they hold? Would they notice if the design were wrong?</p>
       </div>
       <div class="gate-grid">
@@ -230,19 +230,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: lemma-silicon/lemma-gate@v0.2.0</pre>
+      - uses: lemma-silicon/lemma-gate@v0.3.0</pre>
           </div>
           <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
-            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.2.0 record</a>
+            <a class="btn" href="/evidence.html#lemma-gate">Read the v0.3.0 record</a>
           </div>
         </div>
         <div class="gate-stats" data-reveal>
-          <div class="stat"><p class="stat-label">Test suite</p><p class="stat-value">157 passed</p><p>In CI at the release commit; 1 skipped.</p></div>
+          <div class="stat"><p class="stat-label">Test suite</p><p class="stat-value">184 passed</p><p>In CI at the release commit; 1 skipped.</p></div>
           <div class="stat"><p class="stat-label">Formal proofs</p><p class="stat-value">17</p><p>Assertions proven for unbounded time.</p></div>
           <div class="stat"><p class="stat-label">Reachability</p><p class="stat-value">22/22</p><p>Covers and triggers reached.</p></div>
-          <div class="stat"><p class="stat-label">Tuning kills</p><p class="stat-value">31/36</p><p>Proven: the other 5 change no valid output.</p></div>
+          <div class="stat"><p class="stat-label">Tuning kills</p><p class="stat-value">31/36</p><p>Raw. Effective: 31/32, as 4 are proven equivalent.</p></div>
           <div class="stat"><p class="stat-label">Held-out kills</p><p class="stat-value">23/23</p><p>Mutants kept out of the tuning set.</p></div>
           <div class="stat"><p class="stat-label">Replay</p><p class="stat-value">Identical</p><p>Same inputs and tools, same bytes.</p></div>
         </div>
@@ -250,9 +250,10 @@ jobs:
       <p class="small text-2 mt">Proof and mutation figures above are for the AXI-Lite reference block in the repository, which is our own small design.</p>
       <!-- OPENTITAN_SUMMARY: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
       <div class="card mt" data-reveal>
-        <span class="status status--fail">Gate verdict: FAIL</span>
+        <span class="status status--pass">Gate verdict: PASS</span>
         <h3>Flagship benchmark: OpenTitan <code>tlul_adapter_sram</code></h3>
-        <p>Third-party RTL, unmodified, graded once under a secret split. Assertions: 47/47 proven. Covers and triggers: 61/61 reached. Held-out faults: 41 of 72 mutants killed, against a threshold of 80%. After the seal, 28 of the 31 held-out survivors were proven equivalent to the design. We publish the verdict as it is, and x64 Linux CI repeats it. The assertions were written by a language model, and this is not a clean blind result.</p>
+        <p>Third-party RTL, unmodified, graded once under a secret split. Assertions: 65/65 proven. Covers and triggers: 94/94 reached. Held-out faults killed: 45/72 (62.50%) raw, 45/49 (91.84%) effective. The effective rate leaves out the 23 of 27 survivors that the gate proved equivalent to the design. Threshold: 80% on the effective rate. Tuning faults killed: 70/109 (64.22%) raw, 70/76 (92.11%) effective. x64 Linux CI repeats the grade. The assertions were written by language models, and this is not a clean blind result.</p>
+        <p><strong>On the raw rate the verdict would be FAIL.</strong> lemma-gate v0.2.0 judged the raw rate and failed this block. The rule was changed after that result was known, because no assertion can kill a mutant that is equivalent to the design.</p>
         <a class="card-link" href="/evidence.html#opentitan">Read the OpenTitan record and its limits <span aria-hidden="true">→</span></a>
       </div>
       <!-- /OPENTITAN_SUMMARY -->
@@ -618,7 +619,7 @@ jobs:
         </article>
         <article class="card record-card" data-reveal>
           <span class="status status--pass">Released</span>
-          <h3>lemma-gate v0.2.0</h3>
+          <h3>lemma-gate v0.3.0</h3>
           <p>Our formal gate as a GitHub Action and command-line tool: proofs, reachability and held-out mutation grading, with a replayable attestation.</p>
           <a class="card-link" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-silicon/lemma-gate <span aria-hidden="true">→</span></a>
         </article>

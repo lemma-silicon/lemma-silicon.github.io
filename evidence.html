@@ -103,7 +103,7 @@
       <h1>Verification &amp; Reproducibility Ledger</h1>
       <p class="lead">Start with what is verified. Then read the records behind it, including what did not pass and where each claim stops.</p>
       <ul class="jump" aria-label="On this page">
-        <li><a href="#lemma-gate">lemma-gate v0.2.0</a></li>
+        <li><a href="#lemma-gate">lemma-gate v0.3.0</a></li>
         <li><a href="#opentitan">OpenTitan benchmark</a></li>
         <li><a href="#milestones">Verified milestones</a></li>
         <li><a href="#field-04">SKY130 benchmark</a></li>
@@ -119,8 +119,8 @@
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="kicker">1 · Live open-source verification infrastructure</p>
-        <h2 id="gate-title">lemma-gate v0.2.0</h2>
-        <p>Our formal gate as a GitHub Action and command-line tool, MIT-licensed. It checks that assertions hold, that they can trigger, and that they notice injected faults. Version 0.2.0 reads SystemVerilog packages and structs, can reject assertions that use an internal signal, and adds <code>lemma-agent</code>, a spec-first loop with one sealed grade. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">github.com/lemma-silicon/lemma-gate</a></p>
+        <h2 id="gate-title">lemma-gate v0.3.0</h2>
+        <p>Our formal gate as a GitHub Action and command-line tool, MIT-licensed. It checks that assertions hold, that they can trigger, and that they notice injected faults. Version 0.3.0 proves which surviving faults are equivalent to the design, and reports the kill rate both with them (raw) and without them (effective). It also has <code>lemma-agent</code>, a spec-first loop with one sealed grade. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">github.com/lemma-silicon/lemma-gate</a></p>
       </div>
 
       <div class="table-wrap table-wrap--stack" data-reveal>
@@ -128,10 +128,10 @@
           <caption>Recorded results on the AXI-Lite reference block: four 32-bit registers, our own design, with a port-only checker</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th><th scope="col">How to read it</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Test suite</th><td data-label="Recorded">157 passed</td><td data-label="Reading">The tool’s own tests in CI, at the commit of the v0.2.0 tag. 1 more test needs sv2v, which the image does not contain, and is skipped there.</td></tr>
+            <tr><th scope="row">Test suite</th><td data-label="Recorded">184 passed</td><td data-label="Reading">The tool’s own tests in CI, at the commit of the v0.3.0 tag. 1 more test needs sv2v, which the image does not contain, and is skipped there.</td></tr>
             <tr><th scope="row">Unbounded formal proofs</th><td data-label="Recorded">17 of 17 assertions</td><td data-label="Reading">ABC PDR. Reset is assumed active in the first cycle; the checker adds no assumption.</td></tr>
             <tr><th scope="row">Reachability covers</th><td data-label="Recorded">22/22 reached</td><td data-label="Reading">Five written covers and one trigger check for each assertion, so no proof is vacuous.</td></tr>
-            <tr><th scope="row">Tuning mutants</th><td data-label="Recorded">31/36 killed</td><td data-label="Reading">Four survivors are proven equivalent to the design with <code>lemma-gate equiv</code>. The fifth changes <code>RDATA</code> and <code>RRESP</code> only while <code>RVALID</code> is low, when they have no meaning. That was shown by a separate proof.</td></tr>
+            <tr><th scope="row">Tuning mutants</th><td data-label="Recorded">31/36 killed (raw), 31/32 (effective)</td><td data-label="Reading">The gate proves four survivors equivalent to the design. The fifth counts as a gap. It changes <code>RDATA</code> and <code>RRESP</code> only while <code>RVALID</code> is low, when they have no meaning. That was shown by a separate proof.</td></tr>
             <tr><th scope="row">Held-out mutants</th><td data-label="Recorded">23/23 killed</td><td data-label="Reading">Split by a public seed, so that anyone can replay it. Seven more generated mutants did not elaborate and are not counted.</td></tr>
             <tr><th scope="row">Attestation replay</th><td data-label="Recorded">Byte-identical</td><td data-label="Reading">Two runs on one machine give the same file. Between platforms, a cross-host digest leaves out the compiler that Yosys names, the container record, and which of several broken assertions the solver shows for a killed mutant.</td></tr>
           </tbody>
@@ -148,19 +148,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: lemma-silicon/lemma-gate@v0.2.0</pre>
+      - uses: lemma-silicon/lemma-gate@v0.3.0</pre>
           </div>
           <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
-            <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/actions/runs/51365211111" rel="noopener">Open the CI run</a>
+            <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/actions/runs/51515123356" rel="noopener">Open the CI run</a>
           </div>
         </div>
         <div class="card" data-reveal>
           <h3>Run identity</h3>
           <ul class="hash-list">
-            <li><span>Commit</span><code>dd5b487565e371bf0c9958e4f92cd7e6a317885d</code></li>
-            <li><span>Attestation SHA-256, Linux CI</span><code>3d7a338b0e831d477e77a2e0aac49a0b09f63900ab30b2909b0864cbd349d921</code></li>
+            <li><span>Commit</span><code>6dcc856c6b98478667e157123141ef268d73957c</code></li>
+            <li><span>Attestation SHA-256, Linux CI</span><code>7f3bcd06091919cab311242116e61f1e50778475d60b798829a9e31f95345b74</code></li>
             <li><span>Held-out bank SHA-256</span><code>f8ec9ed2ea74288397363e47b5263192ed1a9994842e2adbbaf46286134f535a</code></li>
             <li><span>RTL SHA-256 · axil_regs.sv</span><code>3a8ff8ebd22cf187dac39c6932a20c487683d1aa9d4c44d65fb51ad891e7a118</code></li>
           </ul>
@@ -179,45 +179,46 @@ jobs:
       </div>
       <!-- OPENTITAN_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
       <div class="card mt">
-        <span class="status status--fail">FAIL</span>
+        <span class="status status--pass">PASS</span>
         <h3><code>tlul_adapter_sram</code></h3>
-        <p>Graded by lemma-gate v0.2.0 on 30 OpenTitan source files, unmodified.</p>
-        <p><strong>The gate verdict is FAIL.</strong> Stages that did not pass: mutation. The thresholds were set before the run, and we publish the result as it is.</p>
-        <p>The assertions were written by a language model. The author had seen some internal signal values in an earlier, discarded run, so this is <strong>not a clean blind result</strong>. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
-        <div class="btn-row"><a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.2.0/benchmarks/opentitan_tlul_adapter_sram" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md" rel="noopener">Read the report</a></div>
+        <p>Graded by lemma-gate v0.3.0 on 30 OpenTitan source files, unmodified.</p>
+        <p><strong>On the raw rate the verdict would be FAIL.</strong> lemma-gate v0.2.0 judged the raw rate and failed this block. The rule was changed after that result was known, because no assertion can kill a mutant that is equivalent to the design.</p>
+        <p>The assertions were written by language models. Only the newer part was written blind. The author of the base suite had seen some internal signal values in a discarded run, so this is <strong>not a clean blind result</strong>. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.3.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.3.0/benchmarks/opentitan_tlul_adapter_sram" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.3.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md" rel="noopener">Read the report</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt">
         <table class="table-stack">
-          <caption>Recorded results for tlul_adapter_sram. The verdict counts every survivor, also those that were later proven equivalent.</caption>
+          <caption>Recorded results for tlul_adapter_sram. The verdict is judged on the effective rate. The raw rate counts every survivor, also those that are proven equivalent.</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">47/47 proven</td></tr>
-            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">61/61 reached</td></tr>
-            <tr><th scope="row">Tuning mutants killed</th><td data-label="Recorded">74/109 (67.89%, threshold 80%)</td></tr>
-            <tr><th scope="row">Held-out mutants killed</th><td data-label="Recorded">41/72 (56.94%, threshold 80%)</td></tr>
+            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">65/65 proven</td></tr>
+            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">94/94 reached</td></tr>
+            <tr><th scope="row">Tuning kill rate, effective</th><td data-label="Recorded">70/76 (92.11%)</td></tr>
+            <tr><th scope="row">Tuning kill rate, raw</th><td data-label="Recorded">70/109 (64.22%)</td></tr>
+            <tr><th scope="row">Tuning survivors</th><td data-label="Recorded">39: 33 proven equivalent, 6 real, 0 undecided</td></tr>
+            <tr><th scope="row">Held-out kill rate, effective</th><td data-label="Recorded">45/49 (91.84%)</td></tr>
+            <tr><th scope="row">Held-out kill rate, raw</th><td data-label="Recorded">45/72 (62.50%)</td></tr>
+            <tr><th scope="row">Held-out survivors</th><td data-label="Recorded">27: 23 proven equivalent, 4 real, 0 undecided</td></tr>
+            <tr><th scope="row">Threshold</th><td data-label="Recorded">80% on the effective rate</td></tr>
             <tr><th scope="row">Held-out split</th><td data-label="Recorded">secret salt</td></tr>
             <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">7 did not elaborate, 72 gave the unchanged netlist</td></tr>
             <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
             <tr><th scope="row">Bound for BMC and mutant grading</th><td data-label="Recorded">12 cycles</td></tr>
-            <tr><th scope="row">Tuning survivors proven equivalent, after the seal</th><td data-label="Recorded">28 of 35</td></tr>
-            <tr><th scope="row">Held-out survivors proven equivalent, after the seal</th><td data-label="Recorded">28 of 31</td></tr>
-            <tr><th scope="row">Tuning kills without proven equivalents, after the seal</th><td data-label="Recorded">74/81 (91.36%)</td></tr>
-            <tr><th scope="row">Held-out kills without proven equivalents, after the seal</th><td data-label="Recorded">41/44 (93.18%)</td></tr>
           </tbody>
         </table>
       </div>
       <div class="card mt">
         <h3>Run identity</h3>
         <ul class="hash-list">
-          <li><span>Sealed attestation SHA-256, macOS</span><code>302bc9ef47dfe28edac07b1487cfd50e2ae9a0828b6384b21de992a78a627a89</code></li>
-          <li><span>Attestation SHA-256, x64 Linux CI</span><code>1ecd4a47ff5dcf169829c62f8e6f88c0e36c069afa9cbd255f6e5f249bfb6f23</code></li>
-          <li><span>Cross-host SHA-256, the same for both</span><code>a7485b6d10af1312671cb8e15f91f6dfb0ab3f87de260d7098e475b2fb7d357e</code></li>
-          <li><span>Held-out bank SHA-256, fixed before grading</span><code>eb43e863af048269d206096ae0561d3b00b6fd3b9a5b8ca5d8a4c47b67e315a9</code></li>
+          <li><span>Sealed attestation SHA-256, macOS</span><code>9c4bae6ebbec1c8620ffafb8b1a3ee3796d700782e51f40479c007175db77547</code></li>
+          <li><span>Attestation SHA-256, x64 Linux CI</span><code>62d66a010d8ad287b826e972f7bd03fc9a67425b82436e5e9dced72e36475e4f</code></li>
+          <li><span>Cross-host SHA-256, the same for both</span><code>ba67180d4bbc9adf386bb747b9968ad185c647726605a8229c992967d74334ec</code></li>
+          <li><span>Held-out bank SHA-256, fixed before grading</span><code>354afa2853a272bcedc2bcbaf7e9643286140d139aa4a4b9cf93c21d490561ca</code></li>
           <li><span>Container base image</span><code>ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09</code></li>
           <li><span>OpenTitan commit</span><code>12cbb7711d0d955060abe0626bfe144428450a4c</code></li>
         </ul>
-        <p class="small text-2 mt">The hash of each source file is in <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/manifest.json" rel="noopener">manifest.json</a>. The two attestations agree on every verdict, count and mutant outcome. They differ in the compiler named by Yosys, the container record and, for some mutants, in which of several broken assertions the solver shows.</p>
-        <ul class="meta-row mt"><li>bitwuzla 0.9.1</li><li>lemma-gate 0.2.0</li><li>sby SBY v0.71-7-gb21f778</li><li>verilator Verilator 5.055 devel rev v5.054-582-g3b026d650 (mod)</li><li>yosys Yosys 0.71+220 (git sha1 0717fcbab)</li><li>z3 Z3 version 4.15.5 - 64 bit</li></ul>
+        <p class="small text-2 mt">The hash of each source file is in <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.3.0/benchmarks/opentitan_tlul_adapter_sram/manifest.json" rel="noopener">manifest.json</a>. The two attestations agree on every verdict, count and mutant outcome. They differ in the compiler named by Yosys, the container record and, for some mutants, in which of several broken assertions the solver shows.</p>
+        <ul class="meta-row mt"><li>bitwuzla 0.9.1</li><li>lemma-gate 0.3.0</li><li>sby SBY v0.71-7-gb21f778</li><li>verilator Verilator 5.055 devel rev v5.054-582-g3b026d650 (mod)</li><li>yosys Yosys 0.71+220 (git sha1 0717fcbab)</li><li>z3 Z3 version 4.15.5 - 64 bit</li></ul>
       </div>
       <!-- /OPENTITAN_SLOT -->
     </div>

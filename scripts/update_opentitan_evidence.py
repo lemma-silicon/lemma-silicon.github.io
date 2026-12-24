@@ -23,7 +23,7 @@ import re
 import sys
 from html import escape
 
-SCHEMA = "lemma-gate/attestation/v1"
+SCHEMA = "lemma-gate/attestation/v2"
 DIGEST = "attestation_sha256"
 BENCHMARKS = pathlib.Path.home() / "dev" / "lemma-gate" / "benchmarks"
 SITE = pathlib.Path(__file__).resolve().parent.parent
@@ -93,22 +93,6 @@ def linux(folder, data):
     return found
 
 
-def survivors(folder, data):
-    """Survivors per split, and how many of them are proven equivalent to the design."""
-    answer = json.loads((folder / "equivalence.json").read_text(encoding="utf-8"))
-    if answer[DIGEST] != data[DIGEST]:
-        raise Refused(f"{folder.name}: equivalence.json belongs to another attestation")
-    result = {}
-    for split in ("tuning", "held_out"):
-        score = data["stages"]["mutation"][split]
-        verdicts = [s["verdict"] for s in answer["survivors"] if s["split"] == split]
-        if len(verdicts) != score["total"] - score["killed"]:
-            raise Refused(f"{folder.name}: equivalence.json does not cover every survivor")
-        result[split] = {"all": len(verdicts), "equivalent": verdicts.count("equivalent"),
-                         "killed": score["killed"], "total": score["total"]}
-    return result
-
-
 def trace(folder, data):
     """Return the pinned OpenTitan origin, after matching every input of the run to it.
 
@@ -138,8 +122,19 @@ def trace(folder, data):
     }
 
 
-def rate(split):
-    return f"{split['killed']}/{split['total']} ({split['kill_rate']:.2%}, threshold {split['threshold']:.0%})"
+def raw(split):
+    return f"{split['killed']}/{split['total']} ({split['raw_kill_rate']:.2%})"
+
+
+def effective(split):
+    """The rate without the mutants that the gate proved equivalent to the design."""
+    return f"{split['killed']}/{split['total'] - split['proven_equivalent']} ({split['effective_kill_rate']:.2%})"
+
+
+def left(split):
+    survivors = split["total"] - split["killed"]
+    return (f"{survivors}: {split['proven_equivalent']} proven equivalent, {split['survived_real']} real, "
+            f"{split['equiv_undecided']} undecided")
 
 
 def facts(data):
@@ -147,7 +142,9 @@ def facts(data):
     stages = data["stages"]
     sound, vacuity, mutation = stages["soundness"], stages["non_vacuity"], stages["mutation"]
     missing = "not measured"
-    result = dict.fromkeys(("proofs", "covers", "tuning", "held_out", "split", "uncounted", "ports"), missing)
+    result = dict.fromkeys(
+        ("proofs", "covers", "tuning_raw", "tuning_effective", "tuning_left", "held_out_raw", "held_out_effective",
+         "held_out_left", "threshold", "split", "uncounted", "ports"), missing)
     if sound["status"] != "NOT_RUN":
         count = len(sound["assertions"])
         # The attestation holds one proof status for all assertions, not one for each.
@@ -158,8 +155,12 @@ def facts(data):
     if vacuity["status"] != "NOT_RUN":
         result["covers"] = f"{sum(vacuity['covers'].values())}/{len(vacuity['covers'])} reached"
     if mutation["status"] != "NOT_RUN":
-        result["tuning"] = rate(mutation["tuning"])
-        result["held_out"] = rate(mutation["held_out"])
+        for name in ("tuning", "held_out"):
+            result[f"{name}_raw"] = raw(mutation[name])
+            result[f"{name}_effective"] = effective(mutation[name])
+            result[f"{name}_left"] = left(mutation[name])
+        limits = {f"{mutation[n]['threshold']:.0%}" for n in ("tuning", "held_out")}
+        result["threshold"] = f"{' and '.join(sorted(limits))} on the {mutation['threshold_basis']} rate"
         result["split"] = "secret salt" if mutation["salted"] else "public seed"
         result["uncounted"] = f"{len(mutation['stillborn'])} did not elaborate"
         if "inactive" in mutation:  # since lemma-gate 0.2
@@ -169,13 +170,18 @@ def facts(data):
     return result
 
 
-def possible(split):
-    """The kills among the mutants that are not proven equivalent. Computed after the seal."""
-    total = split["total"] - split["equivalent"]
-    return f"{split['killed']}/{total} ({split['killed'] / total:.2%})"
+def rule_change(data):
+    """A PASS on the effective rate must not hide that the raw rate misses the threshold."""
+    mutation = data["stages"]["mutation"]
+    low = [n for n in ("tuning", "held_out") if mutation[n]["raw_kill_rate"] < mutation[n]["threshold"]]
+    if mutation["threshold_basis"] != "effective" or data["verdict"] != "PASS" or not low:
+        return ""
+    return ("\n        <p><strong>On the raw rate the verdict would be FAIL.</strong> lemma-gate v0.2.0 judged the raw rate and "
+            "failed this block. The rule was changed after that result was known, because no assertion can kill a mutant "
+            "that is equivalent to the design.</p>")
 
 
-def render(name, data, origin, ci, left):
+def render(name, data, origin, ci):
     f = facts(data)
     verdict = data["verdict"]
     chip = "pass" if verdict == "PASS" else "fail"
@@ -184,20 +190,23 @@ def render(name, data, origin, ci, left):
     blob = f"{REPOSITORY}/blob/v{version}/benchmarks/{name}"
     detail = "" if verdict == "PASS" else (
         f"\n        <p><strong>The gate verdict is {escape(verdict)}.</strong> Stages that did not pass: "
-        f"{escape(', '.join(data['failed_stages']))}. The thresholds were set before the run, and we publish the result as it is.</p>")
+        f"{escape(', '.join(data['failed_stages']))}. We publish the result as it is.</p>")
+    detail += rule_change(data)
     rows = [
         ("Assertions, unbounded proof", f["proofs"]),
         ("Covers and triggers", f["covers"]),
-        ("Tuning mutants killed", f["tuning"]),
-        ("Held-out mutants killed", f["held_out"]),
+        ("Tuning kill rate, effective", f["tuning_effective"]),
+        ("Tuning kill rate, raw", f["tuning_raw"]),
+        ("Tuning survivors", f["tuning_left"]),
+        ("Held-out kill rate, effective", f["held_out_effective"]),
+        ("Held-out kill rate, raw", f["held_out_raw"]),
+        ("Held-out survivors", f["held_out_left"]),
+        ("Threshold", f["threshold"]),
         ("Held-out split", f["split"]),
         ("Mutants not counted", f["uncounted"]),
         ("Assertions refer to ports only", f["ports"]),
         ("Bound for BMC and mutant grading", f"{data['settings']['depth']} cycles"),
     ]
-    after = [(label, left[key]) for label, key in (("Tuning", "tuning"), ("Held-out", "held_out"))]
-    rows += [(f"{label} survivors proven equivalent, after the seal", f"{s['equivalent']} of {s['all']}") for label, s in after]
-    rows += [(f"{label} kills without proven equivalents, after the seal", possible(s)) for label, s in after]
     hashes = [
         ("Sealed attestation SHA-256, macOS", data[DIGEST]),
         ("Attestation SHA-256, x64 Linux CI", ci[DIGEST]),
@@ -215,8 +224,8 @@ def render(name, data, origin, ci, left):
     notes = ""
     if origin["methodology"]:
         notes = (
-            f'\n        <p>The assertions were written by a language model. The author had seen some internal signal values in an earlier, '
-            f'discarded run, so this is <strong>not a clean blind result</strong>. <a href="{escape(blob)}/METHODOLOGY.md" rel="noopener">Read '
+            f'\n        <p>The assertions were written by language models. Only the newer part was written blind. The author of the base suite had '
+            f'seen some internal signal values in a discarded run, so this is <strong>not a clean blind result</strong>. <a href="{escape(blob)}/METHODOLOGY.md" rel="noopener">Read '
             "the methodology</a> with these figures.</p>")
     return f"""      <div class="card mt">
         <span class="status status--{chip}">{escape(verdict)}</span>
@@ -226,7 +235,7 @@ def render(name, data, origin, ci, left):
       </div>
       <div class="table-wrap table-wrap--stack mt">
         <table class="table-stack">
-          <caption>Recorded results for {escape(data['top'])}. The verdict counts every survivor, also those that were later proven equivalent.</caption>
+          <caption>Recorded results for {escape(data['top'])}. The verdict is judged on the {escape(data["stages"]["mutation"]["threshold_basis"])} rate. The raw rate counts every survivor, also those that are proven equivalent.</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
           <tbody>
 {row_html}
@@ -244,31 +253,31 @@ def render(name, data, origin, ci, left):
 """
 
 
-def summary(name, data, origin, ci, left):
+def summary(name, data, origin, ci):
     """The block on the home page."""
     f = facts(data)
-    held = left["held_out"]
+    held = data["stages"]["mutation"]["held_out"]
+    survivors = held["total"] - held["killed"]
     chip = "pass" if data["verdict"] == "PASS" else "fail"
     return f"""      <div class="card mt" data-reveal>
         <span class="status status--{chip}">Gate verdict: {escape(data['verdict'])}</span>
         <h3>Flagship benchmark: OpenTitan <code>{escape(data['top'])}</code></h3>
-        <p>Third-party RTL, {"with changes" if origin["changed"] else "unmodified"}, graded once under a secret split. Assertions: {escape(f['proofs'])}. Covers and triggers: {escape(f['covers'])}. Held-out faults: {held['killed']} of {held['total']} mutants killed, against a threshold of {data['stages']['mutation']['held_out']['threshold']:.0%}. After the seal, {held['equivalent']} of the {held['all']} held-out survivors were proven equivalent to the design. We publish the verdict as it is, and x64 Linux CI repeats it. The assertions were written by a language model, and this is not a clean blind result.</p>
+        <p>Third-party RTL, {"with changes" if origin["changed"] else "unmodified"}, graded once under a secret split. Assertions: {escape(f['proofs'])}. Covers and triggers: {escape(f['covers'])}. Held-out faults killed: {escape(f['held_out_raw'])} raw, {escape(f['held_out_effective'])} effective. The effective rate leaves out the {held['proven_equivalent']} of {survivors} survivors that the gate proved equivalent to the design. Threshold: {escape(f['threshold'])}. Tuning faults killed: {escape(f['tuning_raw'])} raw, {escape(f['tuning_effective'])} effective. x64 Linux CI repeats the grade. The assertions were written by language models, and this is not a clean blind result.</p>{rule_change(data)}
         <a class="card-link" href="/evidence.html#opentitan">Read the OpenTitan record and its limits <span aria-hidden="true">→</span></a>
       </div>
 """
 
 
-def values(name, data, origin, ci, left):
+def values(name, data, origin, ci):
     f = facts(data)
     prefix = "OT"
     lines = [f"# {name}"]
     for key, value in (
         ("BLOCK", data["top"]), ("VERDICT", data["verdict"]), ("PROOFS", f["proofs"]), ("COVERS", f["covers"]),
-        ("TUNING", f["tuning"]), ("HELD_OUT", f["held_out"]), ("SPLIT", f["split"]),
+        *((k.upper(), f[k]) for k in ("tuning_effective", "tuning_raw", "tuning_left", "held_out_effective",
+                                      "held_out_raw", "held_out_left", "threshold", "split")),
         ("UNCOUNTED", f["uncounted"]), ("GATE", data["tools"]["lemma-gate"]), ("COMMIT", origin["commit"]), ("ATTESTATION", data[DIGEST]),
         ("ATTESTATION_X64", ci[DIGEST]), ("CROSS_HOST", cross_host_digest(data)),
-        ("HELD_OUT_EQUIVALENT", f"{left['held_out']['equivalent']} of {left['held_out']['all']}"),
-        ("HELD_OUT_POSSIBLE", possible(left["held_out"])),
     ):
         lines.append(f"{prefix}_{key} = {value}")
     return "\n".join(lines)
@@ -287,7 +296,7 @@ def main():
         for name, path in find(args.benchmarks):
             data = load(path)
             folder = args.benchmarks / name
-            runs.append((name, data, trace(folder, data), linux(folder, data), survivors(folder, data)))
+            runs.append((name, data, trace(folder, data), linux(folder, data)))
         if args.values:
             print("\n\n".join(values(*run) for run in runs))
             return 0

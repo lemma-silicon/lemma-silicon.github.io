@@ -8,7 +8,7 @@
 
 Lemma Silicon finds what a passing testbench misses, with formal proof, mutation analysis and reproducible cloud OpenROAD runs, built to run inside your own cloud perimeter. The work complements commercial EDA flows with open-toolchain infrastructure.
 
-## lemma-gate v0.2.0
+## lemma-gate v0.3.0
 
 [**lemma-gate**](https://github.com/lemma-silicon/lemma-gate) is our open-source formal gate, MIT-licensed. It proves your SystemVerilog assertions, shows that each one can trigger, and grades them on injected faults that their author did not see.
 
@@ -19,24 +19,28 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: lemma-silicon/lemma-gate@v0.2.0
+      - uses: lemma-silicon/lemma-gate@v0.3.0
 ```
 
 Add a [`lemma.yaml`](https://github.com/lemma-silicon/lemma-gate#configuration) that names your RTL and assertions.
 
 ### Flagship benchmark: OpenTitan `tlul_adapter_sram`
 
-Unmodified third-party RTL, one sealed run, a secret held-out split. **The gate verdict is FAIL**, and we publish it as it is.
+Unmodified third-party RTL, one sealed run, a secret held-out split. **The gate verdict is PASS on the effective kill rate. On the raw rate it would be FAIL**, as it was in v0.2.0, which judged the raw rate. The rule was changed after that result was known.
 
 | Check | Result |
 | --- | --- |
-| Assertions proven without a bound | 47 / 47 |
-| Covers and triggers reached | 61 / 61 |
-| Tuning mutants killed | 74 / 109 (67.9%, threshold 80%) |
-| Held-out mutants killed | 41 / 72 (56.9%, threshold 80%) |
-| Held-out survivors proven equivalent, after the seal | 28 of 31 |
+| Assertions proven without a bound | 65 / 65 |
+| Covers and triggers reached | 94 / 94 |
+| Tuning mutants killed, raw | 70 / 109 (64.2%) |
+| Tuning mutants killed, effective | 70 / 76 (92.1%, threshold 80%) |
+| Held-out mutants killed, raw | 45 / 72 (62.5%) |
+| Held-out mutants killed, effective | 45 / 49 (91.8%, threshold 80%) |
+| Survivors proven equivalent to the design | 56 of 66 |
 
-The assertions were written by a language model, and this is not a clean blind result: read the [methodology](https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md) with the [report](https://github.com/lemma-silicon/lemma-gate/blob/v0.2.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md). CI repeats the grade on x64 Linux. OpenTitan is a third-party project, and no endorsement is implied.
+The effective rate leaves out mutants that are proven equivalent to the design. Of the ten other survivors, four are a real gap in the assertions.
+
+The assertions were written by language models, only the newer part was written blind, and this is not a clean blind result: read the [methodology](https://github.com/lemma-silicon/lemma-gate/blob/v0.3.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md) with the [report](https://github.com/lemma-silicon/lemma-gate/blob/v0.3.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md). CI repeats the grade on x64 Linux. OpenTitan is a third-party project, and no endorsement is implied.
 
 ## Services
 
@@ -54,7 +58,7 @@ The compatibility screen is $0, with a written answer within 2 business days. A 
 
 Independent technical contributions. No endorsement by any project or maintainer is implied.
 
-- **lemma-gate v0.2.0:** [record and limits](https://lemmasilicon.dev/evidence.html#lemma-gate), and the [OpenTitan record](https://lemmasilicon.dev/evidence.html#opentitan).
+- **lemma-gate v0.3.0:** [record and limits](https://lemmasilicon.dev/evidence.html#lemma-gate), and the [OpenTitan record](https://lemmasilicon.dev/evidence.html#opentitan).
 - **Machdyne open hardware:** [machdyne/angst #1](https://github.com/machdyne/angst/pull/1), a health-test fix in a random-number core. Merged.
 - **OpenHW ecosystem:** [cv32e20-dv #80](https://github.com/openhwfoundation/cv32e20-dv/pull/80), bind-based SymbiYosys checks for the CV32E20 decoder and CSRs. Open and in review.
 - **AXI-Lite verification sample:** [reports with their limits](https://github.com/lemma-silicon/rtl-verification-sample-axi), including the CV32E20 formal case study.
