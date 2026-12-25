@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
+  <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and open-PDK physical gating">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Security, IP Governance &amp; BYOC · Lemma Silicon">
   <meta name="twitter:description" content="Vendor security packet: BYOC data flow, access, retention, revocation, subprocessors and incident response, with a printable fact sheet for InfoSec.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
-  <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and physical sign-off">
+  <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and open-PDK physical gating">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,7 +123,7 @@
       <p class="sheet-title">Vendor Security Fact Sheet</p>
       <p>Lemma Silicon · lemmasilicon.dev/security.html · Version 23 December 2026</p>
       <dl>
-        <div><dt>Service</dt><dd>RTL verification, formal and physical sign-off engineering</dd></div>
+        <div><dt>Service</dt><dd>RTL verification, formal and open-PDK physical gating</dd></div>
         <div><dt>Contracting party</dt><dd>S. B. Mahafuj Bondhon, Founder &amp; Principal Verification Engineer, Dhaka, Bangladesh. Corporate registration is scheduled for Q1 2027.</dd></div>
         <div><dt>Security contact</dt><dd>security@lemmasilicon.dev</dd></div>
         <div><dt>Contract basis</dt><dd>Bilateral NDA and written Statement of Work, both signed before any design data moves</dd></div>
@@ -330,6 +330,29 @@
     </div>
   </section>
 
+  <section class="section" id="enterprise-ci" aria-labelledby="enterprise-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Inside your perimeter</p>
+        <h2 id="enterprise-title">Your CI, your registry, your licences</h2>
+        <p>The gate runs in GitLab, in Jenkins, or on a machine without a network. No step has to call us or GitHub.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">Enterprise integration and what leaves the perimeter</caption>
+          <thead><tr><th scope="col">Where it runs</th><th scope="col">How</th><th scope="col">What it writes</th><th scope="col">What leaves your perimeter</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GitLab CI</th><td data-label="How">Template, with the image from your own registry</td><td data-label="Writes">SARIF 2.1, JUnit XML, HTML report as artifacts</td><td data-label="Leaves">Nothing</td></tr>
+            <tr><th scope="row">Jenkins</th><td data-label="How">Declarative pipeline on your own agent</td><td data-label="Writes">JUnit XML, archived HTML report and attestation</td><td data-label="Leaves">Nothing</td></tr>
+            <tr><th scope="row">Air-gapped Docker</th><td data-label="How"><code>docker save</code>, carry the file across, <code>docker load</code>, <code>--network none</code></td><td data-label="Writes">All reports, in a folder that you choose</td><td data-label="Leaves">Nothing</td></tr>
+            <tr><th scope="row">Your commercial tools</th><td data-label="How">Client validation kit for VCS, Xcelium, Questa Formal and JasperGold. Ready for client-hosted verification; statically dual-parser verified. We have not run these tools</td><td data-label="Writes">A small receipt: the tool, the name of the top module, the result of the step, and file hashes. No RTL</td><td data-label="Leaves">The receipt, only if you send it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">The coverage bridge writes UCIS-aligned XML and JSON to keep beside your own database. The full <a href="/engagements.html#compatibility">commercial compatibility matrix</a> says what was executed and what was only checked. Advanced-node foundry sign-off (Calibre, PrimeTime) remains inside your licensed commercial flow.</p>
+    </div>
+  </section>
+
   <section class="section" id="provenance" aria-labelledby="provenance-title">
     <div class="container">
       <div class="section-head" data-reveal>
@@ -382,6 +405,7 @@
             <li>Do not access, change or keep data that is not yours.</li>
             <li>Allow a reasonable time for a fix before any public disclosure.</li>
           </ul>
+          <p>We hold ourselves to the same rule. What our benchmarks on third-party RTL turn up is triaged against upstream first, and a security matter goes to the project, such as lowRISC for OpenTitan, through its private channel before we publish.</p>
           <div class="btn-row">
             <a class="btn" href="mailto:security@lemmasilicon.dev?subject=Security%20report">Email security@lemmasilicon.dev</a>
             <button class="btn" type="button" data-copy="security@lemmasilicon.dev"><span data-copy-label>Copy Address</span></button>
@@ -419,7 +443,7 @@
   <path fill="url(#lg-foot)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
 </svg>
           <span class="wordmark"><b>Lemma</b> Silicon</span></a>
-          <p>Deterministic verification and physical sign-off infrastructure for modern silicon.</p>
+          <p>Deterministic verification and open-PDK pre-silicon physical gating for modern silicon.</p>
           <p>Dhaka &amp; Global Remote</p>
         </div>
         <div>

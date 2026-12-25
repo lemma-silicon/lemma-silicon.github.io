@@ -36,8 +36,13 @@ DIGEST = "attestation_sha256"
 BENCHMARKS = pathlib.Path.home() / "dev" / "lemma-gate" / "benchmarks"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v0.5.0"  # the tag that the links go to; it holds every record on these pages
-DEMOS = {"cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html", "opentitan_rv_timer": "opentitan-rv-timer-report.html"}
+RELEASE = "v0.6.0"  # the tag that the links go to; it holds every record on these pages
+DEMOS = {
+    "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",
+    "opentitan_rv_timer": "opentitan-rv-timer-report.html",
+    "opentitan_xbar_main": "opentitan-xbar-main-report.html",
+}
+TELEMETRY = "telemetry"  # memory and times of one run, so it is in no digest
 CLASSES = {
     "operator": "Operator",
     "temporal": "Temporal",
@@ -83,7 +88,7 @@ def load(path):
 
 def digest(data):
     """The same canonical form as lemma_gate.report.digest."""
-    body = {k: v for k, v in data.items() if k != DIGEST}
+    body = {k: v for k, v in data.items() if k not in (DIGEST, TELEMETRY)}
     text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(text.encode()).hexdigest()
 
@@ -339,7 +344,7 @@ def rejected(run, number=None):
     """What lemma-gate removed from the model's answers, by kind."""
     kinds = {}
     for item in run["rejected_by_lemma_gate"]["list"]:
-        if number in (None, item["round"]):
+        if number in (None, item["round"]) and item["kind"] != "not_judged":
             kinds[item["kind"]] = kinds.get(item["kind"], 0) + 1
     words = {"unsound": "false", "unproven": "not proven in time", "does_not_compile": "did not compile"}
     return ", ".join(f"{count} {words.get(kind, kind.replace('_', ' '))}" for kind, count in kinds.items()) or "none"
@@ -352,7 +357,8 @@ def progression(run, data):
     rows = [("Round 0", "0", "-", *score(base))]
     for item in run["rounds"]:
         kill = score(item["tuning"]) if item["tuning"] else ("not graded", "not graded")
-        rows.append((f"Round {item['round']}", str(item["assertions_proven"]), rejected(run, item["round"]), *kill))
+        why = rejected(run, item["round"]) if item["tuning"] else "no verdict: the check of all assertions together timed out"
+        rows.append((f"Round {item['round']}", str(item["assertions_proven"]), why, *kill))
     rows.append(("Sealed suite, held-out", str(proven), "-", *score(final)))
     labels = ("Assertions proven", "Rejected by the gate", "Raw kill rate", "Effective kill rate")
     return "\n".join(
@@ -373,7 +379,9 @@ def fault_classes(data):
             found += [f"{score['killed']}/{score['total']}", str(score["proven_equivalent"]), str(left_over)]
         return found
 
-    rows = [(title, *cells(lambda split, key=key: split["by_fault_class"][key])) for key, title in CLASSES.items()]
+    none = {"killed": 0, "total": 0, "proven_equivalent": 0, "survived_real": 0, "equiv_undecided": 0}
+    rows = [(title, *cells(lambda split, key=key: split["by_fault_class"].get(key, none))) for key, title in CLASSES.items()
+            if any(key in mutation[name]["by_fault_class"] for name in ("tuning", "held_out"))]
     rows.append(("All classes", *cells(lambda split: split)))
     labels = [f"{split} {what}" for split in ("Tuning", "Held-out") for what in ("killed", "equivalent", "missed")]
     body = "\n".join(
@@ -385,6 +393,66 @@ def fault_classes(data):
         <table class="table-stack">
           <caption>Faults by class. The held-out faults were graded once, after the suite was sealed. Equivalent: proven to change no output. Missed: every other fault that was not killed, also an undecided one.</caption>
           <thead><tr><th scope="col">Fault class</th>{head}</tr></thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>
+"""
+
+
+def interval(split, name):
+    found = split["confidence_intervals"][name]
+    return f"{found['wilson_ci_95_low']:.1%} to {found['wilson_ci_95_high']:.1%}"
+
+
+def beside_the_pass(data):
+    """What a reader must know with the verdict of a sampled run."""
+    held = data["stages"]["mutation"]["held_out"]
+    low, limit = held["confidence_intervals"]["effective"]["wilson_ci_95_low"], held["threshold"]
+    text = ""
+    if data["verdict"] == "PASS" and held["raw_kill_rate"] < limit:
+        text += (f" <strong>On the raw rate the verdict would be FAIL:</strong> {raw(held)} of the held-out faults is below "
+                 f"{limit:.0%}. The effective rate was registered as the basis before the run.")
+    if data["verdict"] == "PASS" and low < limit:
+        text += (f" The 95% interval of the effective held-out rate starts at {low:.1%}, so the sample does not show that the "
+                 f"rate over all faults is above {limit:.0%}.")
+    return text
+
+
+def scale_rows(data):
+    """How large the design is, what was sampled, and what the sealed grade took."""
+    scale, cost, mutation = data["design_scale"], data[TELEMETRY], data["stages"]["mutation"]
+    median, high, most = cost["solver_p50_p95_max_s"]
+    rows = [
+        ("Modules, instances", f"{scale['module_count']:,} modules, {scale['instance_count']:,} instances"),
+        ("Yosys cells after elaboration", f"{scale['yosys_cell_count']:,} word-level cells. These are not gates"),
+        ("State", f"{scale['dff_count']:,} flip-flop bits and {scale['memory_bits']:,} memory bits"),
+    ]
+    if coi := mutation.get("coi"):
+        rows.append(("Cone-of-influence pruning", f"{coi['cell_reduction']:.1%} fewer cells, {coi['mutants_in_cone']:,} of "
+                     f"{coi['mutants_before']:,} mutants left, for {len(coi['targets'])} target outputs"))
+    if sample := mutation.get("sampling"):
+        rows.append(("Stratified sample", f"{sample['sampled_size']:,} of {sample['population_size']:,} mutants"))
+    for name, title in (("held_out", "Held-out"), ("tuning", "Tuning")):
+        for kind in ("effective", "raw"):
+            rows.append((f"{title}, {kind} rate, 95% Wilson interval",
+                         f"{effective(mutation[name]) if kind == 'effective' else raw(mutation[name])}, {interval(mutation[name], kind)}"))
+    rows += [
+        ("Peak memory of one tool process", f"{cost['peak_rss_mb']:,.0f} MB"),
+        ("Solver time, p50 / p95 / longest", f"{median:g} s / {high:g} s / {most:g} s over {cost['solver_jobs']:,} jobs"),
+        ("Throughput", f"{cost['mutants_per_minute']:g} mutants per minute with {cost['workers']} workers, {cost['wall_s'] / 60:.0f} minutes in total"),
+    ]
+    return rows
+
+
+def scale_table(data):
+    body = "\n".join(
+        f'            <tr><th scope="row">{escape(k)}</th><td data-label="Recorded">{escape(v)}</td></tr>' for k, v in scale_rows(data))
+    return f"""      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Design scale, sampling and telemetry of the sealed grade. Memory and times are from an 8 GB laptop and are in no digest.</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Recorded</th></tr></thead>
           <tbody>
 {body}
           </tbody>
@@ -435,6 +503,8 @@ def render_clean(name, data, origin, ci):
     commit = run["preregistration"]["commit"]
     failed = "" if verdict == "PASS" else (
         f" Stages that did not pass: {escape(', '.join(data['failed_stages']))}. We publish the result as it is.")
+    if "design_scale" in data:
+        failed += beside_the_pass(data)
     rows = [
         ("Assertions, unbounded proof", f["proofs"]),
         ("Covers and triggers", f["covers"]),
@@ -460,6 +530,7 @@ def render_clean(name, data, origin, ci):
     row_html = "\n".join(
         f'            <tr><th scope="row">{escape(k)}</th><td data-label="Recorded">{escape(v)}</td></tr>' for k, v in rows)
     hash_html = "\n".join(f"          <li><span>{escape(k)}</span><code>{escape(v)}</code></li>" for k, v in hashes)
+    slower = ", with three times the time limit for each solver job, because that machine is slower" if "design_scale" in data else ""
     seen = (
         "<strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design "
         "and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL.")
@@ -484,6 +555,13 @@ def render_clean(name, data, origin, ci):
         limits = "OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block."
         source = f"{origin['files']} OpenTitan source files, {state}"
         extra, title = "", "from documents and ports"
+        if "design_scale" in data:
+            extra = scale_table(data) + fault_classes(data)
+            limits += (
+                " The gate models one clock, so the target outputs are the 29 that do not sit behind a clock crossing. "
+                "The four resets are assumed to be equal. "
+                f"{len(run['plan_trace']['open'])} of the {run['plan_trace']['obligations']} requirements that the model had planned have no "
+                "assertion of their own.")
     return f"""      <div class="card mt">
         <span class="status status--{"pass" if verdict == "PASS" else "fail"}">{escape(verdict)}</span>
         <h3>From no assertion to {len(data["stages"]["soundness"]["assertions"])} proven ones, {title}</h3>
@@ -515,7 +593,7 @@ def render_clean(name, data, origin, ci):
         <ul class="hash-list">
 {hash_html}
         </ul>
-        <p class="small text-2 mt">CI repeats the grade on x64 Linux. It agrees with the sealed one on every verdict, count and mutant outcome.</p>
+        <p class="small text-2 mt">CI repeats the grade on x64 Linux{slower}. It agrees with the sealed one on every verdict, count and mutant outcome.</p>
       </div>
 """
 
@@ -535,6 +613,18 @@ def summary_clean(name, data, origin, ci):
             f"that it had never been told about.{outcome}")
         caveat = "This is a favourable case: the specification is short, complete and exact, and the same model wrote it and the RTL in another session."
         anchor = "zero-contamination"
+    elif "design_scale" in data:
+        scale = data["design_scale"]
+        title = f"Multi-module benchmark: the main crossbar of OpenTitan Earlgrey, <code>{escape(data['top'])}</code>"
+        text = (
+            f"Unmodified third-party RTL: {scale['module_count']:,} modules, {scale['yosys_cell_count']:,} word-level Yosys cells, "
+            f"{scale['dff_count']:,} flip-flop bits, 4 hosts and 31 devices. One pinned model, {model}, started with no assertion. It got the "
+            f"public documents, the port list with its packages, and port-level traces of the faults that it had missed. The rules were "
+            f"committed before round 1.{outcome}{beside_the_pass(data)}")
+        caveat = (
+            f"95% Wilson interval of the held-out effective rate: {interval(held, 'effective')}, from a stratified sample. Peak memory of one tool "
+            f"process: {data[TELEMETRY]['peak_rss_mb']:,.0f} MB. OpenTitan is public, so the model may have seen this RTL in training.")
+        anchor = "subsystem"
     else:
         title = f"Clean-room benchmark on OpenTitan <code>{escape(data['top'])}</code>"
         text = (
@@ -608,12 +698,13 @@ def main():
             return 0
         pages = []
         own = [run for run in runs if run[2]["own"]]
-        registered = [run for run in runs if run[2]["run"] and not run[2]["own"]]
+        registered = [run for run in runs if run[2]["run"] and not run[2]["own"] and "design_scale" not in run[1]]
+        large = [run for run in runs if run[2]["run"] and "design_scale" in run[1]]
         others = [run for run in runs if not run[2]["run"]]
         for file, slots in (
-            ("evidence.html", (("ZERO_SLOT", render_clean, own), ("CLEAN_ROOM_SLOT", render_clean, registered),
+            ("evidence.html", (("SUBSYSTEM_SLOT", render_clean, large), ("ZERO_SLOT", render_clean, own), ("CLEAN_ROOM_SLOT", render_clean, registered),
                                ("OPENTITAN_SLOT", render, others))),
-            ("index.html", (("ZERO_SUMMARY", summary_clean, own), ("CLEAN_ROOM_SUMMARY", summary_clean, registered),
+            ("index.html", (("SUBSYSTEM_SUMMARY", summary_clean, large), ("ZERO_SUMMARY", summary_clean, own), ("CLEAN_ROOM_SUMMARY", summary_clean, registered),
                             ("OPENTITAN_SUMMARY", summary, others))),
         ):
             path = args.site / file

@@ -133,10 +133,10 @@ def render(font_dir):
     monogram(image, 72, 62, 56)
     tracked(draw, (148, 102), "LEMMA", fonts.head(27, 800), TEXT, 4.6)
     tracked(draw, (282, 102), "SILICON", fonts.head(27, 400), TEXT, 4.6)
-    tracked(draw, (72, 186), "PRE-SILICON VERIFICATION & SIGN-OFF", fonts.mono(16, 500), TEAL, 2.0)
+    tracked(draw, (72, 186), "PRE-SILICON VERIFICATION & GATING", fonts.mono(16, 500), TEAL, 2.0)
 
     title = fonts.head(50, 800)
-    for line, top in (("Deterministic", 260), ("Verification &", 320), ("Physical Sign-Off", 380)):
+    for line, top in (("Deterministic", 260), ("Verification &", 320), ("Physical Gating", 380)):
         draw.text((s(70), s(top)), line, font=title, fill=TEXT, anchor="ls")
     draw.text((s(72), s(440)), "Find what a passing testbench misses.", font=fonts.body(24, 400), fill=TEXT_2, anchor="ls")
 
@@ -145,7 +145,7 @@ def render(font_dir):
 
     draw.text((s(1148), s(494)), "NEORV32 layout from our flow · a design file", font=fonts.mono(12, 400), fill=LABEL, anchor="rm")
     draw.line([(s(72), s(566)), (s(1128), s(566))], fill=(44, 54, 72), width=s(1))
-    draw.text((s(72), s(596)), "RTL to physical sign-off", font=fonts.mono(16, 400), fill=LABEL, anchor="lm")
+    draw.text((s(72), s(596)), "RTL to open-PDK physical gating", font=fonts.mono(16, 400), fill=LABEL, anchor="lm")
     draw.text((s(1128), s(596)), "lemmasilicon.dev", font=fonts.mono(18, 600), fill=TEAL, anchor="rm")
 
     final = image.convert("RGB").resize((WIDTH, HEIGHT), Image.LANCZOS)
