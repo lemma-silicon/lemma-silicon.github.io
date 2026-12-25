@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the benchmark records in evidence.html, their summaries in index.html, and demos/.
+"""Write the benchmark records in evidence.html, the proof strip in index.html, and demos/.
 
 Usage:
     python3 scripts/update_opentitan_evidence.py            # update both pages
@@ -21,11 +21,15 @@ answered. A cleanroom_* benchmark is on RTL of our own, so there is no manifest.
 must be a file of the benchmark folder. Its bug hunt must be one of the sealed suite.
 
 The report.html of a benchmark is copied to demos/, after a check that it shows the same
-attestation and loads nothing from elsewhere. Standard library only.
+attestation and loads nothing from elsewhere. So is strict/executive_triage.html, the two-page
+report of a second grade: the sealed suite, unchanged, on every security and temporal fault.
+That grade is refused if one of its inputs is not an input of the sealed one.
+Standard library only.
 """
 import argparse
 import hashlib
 import json
+import math
 import pathlib
 import re
 import sys
@@ -36,11 +40,19 @@ DIGEST = "attestation_sha256"
 BENCHMARKS = pathlib.Path.home() / "dev" / "lemma-gate" / "benchmarks"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v0.6.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v0.7.0"  # the tag that the links go to; it holds every record on these pages
 DEMOS = {
     "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",
     "opentitan_rv_timer": "opentitan-rv-timer-report.html",
     "opentitan_xbar_main": "opentitan-xbar-main-report.html",
+}
+EXECUTIVE = {
+    "opentitan_rv_timer": "opentitan-rv-timer-executive.html",
+    "opentitan_xbar_main": "opentitan-xbar-main-executive.html",
+}
+KIND = {
+    "opentitan_rv_timer": "A timer peripheral",
+    "opentitan_xbar_main": "The main crossbar of the Earlgrey chip, 4 hosts and 31 devices",
 }
 TELEMETRY = "telemetry"  # memory and times of one run, so it is in no digest
 CLASSES = {
@@ -320,21 +332,6 @@ def render(name, data, origin, ci):
 """
 
 
-def summary(name, data, origin, ci):
-    """The block on the home page."""
-    f = facts(data)
-    held = data["stages"]["mutation"]["held_out"]
-    survivors = held["total"] - held["killed"]
-    chip = "pass" if data["verdict"] == "PASS" else "fail"
-    return f"""      <div class="card mt" data-reveal>
-        <span class="status status--{chip}">Gate verdict: {escape(data['verdict'])}</span>
-        <h3>Earlier benchmark: OpenTitan <code>{escape(data['top'])}</code></h3>
-        <p>Third-party RTL, {"with changes" if origin["changed"] else "unmodified"}, graded once under a secret split. Assertions: {escape(f['proofs'])}. Covers and triggers: {escape(f['covers'])}. Held-out faults killed: {escape(f['held_out_raw'])} raw, {escape(f['held_out_effective'])} effective. The effective rate leaves out the {held['proven_equivalent']} of {survivors} survivors that the gate proved equivalent to the design. Threshold: {escape(f['threshold'])}. Tuning faults killed: {escape(f['tuning_raw'])} raw, {escape(f['tuning_effective'])} effective. x64 Linux CI repeats the grade. The assertions were written by language models, and this is not a clean blind result.</p>{rule_change(data)}
-        <a class="card-link" href="/evidence.html#opentitan">Read the OpenTitan record and its limits <span aria-hidden="true">→</span></a>
-      </div>
-"""
-
-
 def score(split):
     """killed / all, and killed / all that are not proven equivalent."""
     return raw(split), effective(split)
@@ -517,6 +514,13 @@ def render_clean(name, data, origin, ci):
         ("Portability to other SVA tools", f"{data['stages']['portability']['status']}, checked statically; not run on Jasper or Questa"),
         ("Bound for BMC and mutant grading", f"{data['settings']['depth']} cycles"),
     ]
+    if "design_scale" not in data:  # the table of a sampled run has them already
+        held = mutation["held_out"]
+        rows[5:5] = [
+            ("Held-out, raw rate, 95% Wilson interval", f"{raw(held)}, {between(held['killed'], held['total'])}"),
+            ("Held-out, effective rate, 95% Wilson interval",
+             f"{effective(held)}, {between(held['killed'], held['total'] - held['proven_equivalent'])}"),
+        ]
     hashes = [
         ("Attestation SHA-256, x64 Linux CI", ci[DIGEST]),
         ("Sealed attestation SHA-256, macOS", data[DIGEST]),
@@ -598,55 +602,146 @@ def render_clean(name, data, origin, ci):
 """
 
 
-def summary_clean(name, data, origin, ci):
-    """A card on the home page."""
-    f, run = facts(data), origin["run"]
+def wilson(killed, total):
+    """The 95% interval, as lemma_gate.scaling.wilson. Runs before v0.6.0 do not record it."""
+    z = 1.959963984540054
+    rate, spread = killed / total, z * z / total
+    half = z * math.sqrt(rate * (1 - rate) / total + spread / (4 * total))
+    return (rate + spread / 2 - half) / (1 + spread), (rate + spread / 2 + half) / (1 + spread)
+
+
+def between(killed, total):
+    low, high = wilson(killed, total)
+    return f"{low:.1%} to {high:.1%}"
+
+
+def rates(split, mixed=False):
+    """The two kill rates of one split, side by side. Neither is ever shown alone.
+
+    ``mixed``: a sample together with classes that were graded in full. One interval over both would
+    say nothing, so it is given for the sample alone.
+    """
+    killed = split["killed"]
+    cells = ""
+    for title, total in (("Raw kill rate", split["total"]), ("Effective kill rate", split["total"] - split["proven_equivalent"])):
+        note = "every survivor counts" if title.startswith("Raw") else "without proven equivalent faults"
+        interval = f"95% interval {between(killed, total)}"
+        if mixed:
+            part = split["sampled"]
+            drawn = part["total"] - (0 if title.startswith("Raw") else part["proven_equivalent"])
+            interval = f"The sample in it: {part['killed']} of {drawn}, 95% interval {between(part['killed'], drawn)}"
+        cells += (f"<div><dt>{title}</dt><dd><b>{killed / total:.1%}</b>{killed} of {total} faults, {note}<br>"
+                  f"{interval}</dd></div>")
+    return f'<dl class="rates">{cells}</dl>'
+
+
+def strict_grade(folder, sealed):
+    """The second grade of the sealed suite, or None. Its inputs must be those of the sealed one."""
+    path = folder / "strict" / "attestation.json"
+    if folder.name not in EXECUTIVE or not path.is_file():
+        return None
+    data = load(path)
+    known = set(sealed["source"]["files_sha256"].values())
+    config = hashlib.sha256((path.parent / "lemma.yaml").read_bytes()).hexdigest()
+    for name, value in data["source"]["files_sha256"].items():
+        if value not in known and value != config:
+            raise Refused(f"{path}: {name} is not an input of the sealed grade")
+    page = (path.parent / "executive_triage.html").read_text(encoding="utf-8")
+    if data[DIGEST] not in page:
+        raise Refused(f"{path.parent}: executive_triage.html is not about this attestation")
+    if "://" in page.replace("https://lemmasilicon.dev", ""):
+        raise Refused(f"{path.parent}: executive_triage.html names an address outside the page")
+    return {"data": data, "page": page}
+
+
+def full_classes(data):
+    """What became of the faults of the classes that are never sampled, over both splits."""
+    mutation = data["stages"]["mutation"]
+    names = mutation["strict_coverage"]["classes"]
+    rows = []
+    for name in names:
+        total = dict.fromkeys(("total", "killed", "proven_equivalent", "survived_real", "equiv_undecided"), 0)
+        for split in ("tuning", "held_out"):
+            for key, value in mutation[split]["by_fault_class"].get(name, {}).items():
+                if key in total:
+                    total[key] += value
+        rows.append((name, mutation["strict_coverage"]["by_fault_class"][name], total))
+    return rows
+
+
+def caught(data):
+    """(killed, all that are not proven equivalent) of the classes that are never sampled."""
+    rows = [total for _, _, total in full_classes(data)]
+    return sum(r["killed"] for r in rows), sum(r["total"] - r["proven_equivalent"] for r in rows)
+
+
+def proof_card(name, data, origin, ci, strict):
+    """A card on the home page: the blind held-out grade first, then the strict one."""
     held = data["stages"]["mutation"]["held_out"]
-    model = f"<code>{escape(run['registered']['agent']['model'])}</code>"
-    outcome = "" if data["verdict"] == "PASS" else " That is a FAIL, and we publish it as it is."
-    if origin["own"]:
-        title = f"Flagship: zero-contamination benchmark on <code>{escape(data['top'])}</code>"
-        text = (
-            f"The RTL is new: it was written for this benchmark and is in no training data. One pinned model, {model}, started with no assertion. "
-            f"It got a specification and the port list, and it needed one round. The faults include late alerts, lock "
-            f"bypasses, weakened access checks and wrong reset values. The sealed suite then found <strong>{found(origin['bugs'])} planted bugs</strong> "
-            f"that it had never been told about.{outcome}")
-        caveat = "This is a favourable case: the specification is short, complete and exact, and the same model wrote it and the RTL in another session."
-        anchor = "zero-contamination"
-    elif "design_scale" in data:
-        scale = data["design_scale"]
-        title = f"Multi-module benchmark: the main crossbar of OpenTitan Earlgrey, <code>{escape(data['top'])}</code>"
-        text = (
-            f"Unmodified third-party RTL: {scale['module_count']:,} modules, {scale['yosys_cell_count']:,} word-level Yosys cells, "
-            f"{scale['dff_count']:,} flip-flop bits, 4 hosts and 31 devices. One pinned model, {model}, started with no assertion. It got the "
-            f"public documents, the port list with its packages, and port-level traces of the faults that it had missed. The rules were "
-            f"committed before round 1.{outcome}{beside_the_pass(data)}")
-        caveat = (
-            f"95% Wilson interval of the held-out effective rate: {interval(held, 'effective')}, from a stratified sample. Peak memory of one tool "
-            f"process: {data[TELEMETRY]['peak_rss_mb']:,.0f} MB. OpenTitan is public, so the model may have seen this RTL in training.")
-        anchor = "subsystem"
-    else:
-        title = f"Clean-room benchmark on OpenTitan <code>{escape(data['top'])}</code>"
-        text = (
-            f"One pinned model, {model}, started with no assertion. It got the public documents, the port list with its type packages, and "
-            f"port-level traces of the faults that it had missed, but no other RTL. The rules were committed before round 1.{outcome}")
-        caveat, anchor = "OpenTitan is public, so the model may have seen this RTL in training.", "clean-room"
+    proven = len(data["stages"]["soundness"]["assertions"])
+    scale = strict["data"]["design_scale"]
+    killed, total = caught(strict["data"])
+    second = (f"Graded once more with {RELEASE}, on every generated CWE and temporal fault: {killed} of the {total} that count were caught. A fault that is proven to change no output does not count."
+              + ("" if strict["data"]["verdict"] == "PASS" else f" <strong>The verdict of that stricter grade is {escape(strict['data']['verdict'])}</strong>, and the report says why."))
+    anchor = "subsystem" if "design_scale" in data else "clean-room"
+    limits = beside_the_pass(data).strip() if "design_scale" in data else ""
+    return f"""        <article class="card proof" data-reveal>
+          <span class="status status--{"pass" if data["verdict"] == "PASS" else "fail"}">Gate verdict: {escape(data["verdict"])}</span>
+          <div><h3>OpenTitan <code>{escape(data["top"])}</code></h3><p class="small">{KIND[name]}. {scale["yosys_cell_count"]:,} word-level cells, {proven} assertions, all proven.</p></div>
+          {rates(held)}
+          <p class="small">{limits + " " if limits else ""}{second}</p>
+          <div class="btn-row"><a class="btn" href="/demos/{EXECUTIVE[name]}">2-page report</a> <a class="card-link" href="/demos/{DEMOS[name]}">Interactive waveforms</a> <a class="card-link" href="/evidence.html#{anchor}">Record and limits</a></div>
+        </article>
+"""
+
+
+def proof_strip(cards):
+    return f"""      <div class="grid grid-2">
+{"".join(proof_card(*card) for card in cards)}      </div>
+      <p class="small text-2 mt" data-reveal>These are held-out faults: they were chosen and locked by hash before the assertions were written, and graded once. The threshold is 85% on the effective rate, set before the run. OpenTitan is public, so the model may have seen this RTL in training. OpenTitan is a third-party project, and no endorsement is implied.</p>
+"""
+
+
+def executive_card(name, data, origin, ci, strict):
+    second = strict["data"]
+    mutation = second["stages"]["mutation"]
+    verdict = second["verdict"]
+    head = "".join(f'<th scope="col">{label}</th>' for label in ("Generated", "Graded", "Caught", "Equivalent", "Missed", "Undecided"))
+    body = ""
+    for kind, made, total in full_classes(second):
+        cells = (made["generated"], made["graded"], total["killed"], total["proven_equivalent"], total["survived_real"], total["equiv_undecided"])
+        body += f'            <tr><th scope="row">{escape(CLASSES[kind])}</th>' + "".join(
+            f'<td data-label="{label}">{value}</td>' for label, value in
+            zip(("Generated", "Graded", "Caught", "Equivalent", "Missed", "Undecided"), cells, strict=True)) + "</tr>\n"
+    reasons = "" if verdict == "PASS" else (
+        " <strong>Why it does not pass:</strong> " + escape("; ".join(mutation.get("reasons", []) or second["failed_stages"])) + ".")
+    sample = mutation.get("sampling")
+    mixed = bool(sample) and sample["examined"] < sample["population_size"]
+    others = (f"The operator faults are a stratified sample, {sample['sampled_size']:,} of {sample['population_size']:,}." if mixed
+              else "Every operator fault was graded too, so nothing here is a sample.")
+    stopped = sum(row["outcome"] == "unresolved" and row["class"] == "SURVIVED_REAL"
+                  for split in ("tuning", "held_out") for row in mutation[split]["mutants"])
+    if stopped:
+        others += (f" On {stopped} of the missed faults, the solver stopped before it had checked every assertion. They count as "
+                   "missed, but an assertion might still catch them.")
+    left = ("Generated faults that are not graded lie outside the outputs under test, do not elaborate, change nothing in the netlist, "
+            "or give the same circuit as another fault. The attestation counts each kind.")
     return f"""      <div class="card mt" data-reveal>
-        <span class="status status--{"pass" if data["verdict"] == "PASS" else "fail"}">Gate verdict: {escape(data['verdict'])}</span>
-        <h3>{title}</h3>
-        <p>{text}</p>
-        <div class="btn-row">{report_button(name)} <a class="btn" href="/evidence.html#{anchor}">Read the record and its limits</a></div>
+        <p><span class="status status--{"pass" if verdict == "PASS" else "fail"}">Strict grade: {escape(verdict)}</span></p>
+        <h3>OpenTitan <code>{escape(second["top"])}</code></h3>
+        {rates(mutation["held_out"], mixed)}
+        <p class="mt">{others} The table counts the classes that are never sampled, over both splits.{reasons}</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/{EXECUTIVE[name]}">Open the 2-page report <span aria-hidden="true">→</span></a> <a class="btn" href="/demos/{DEMOS[name]}">Interactive waveforms of the blind grade</a> <a class="btn" href="{REPOSITORY}/tree/{RELEASE}/benchmarks/{name}/strict" rel="noopener">Open the record</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack">
-          <caption>Round 0 to the sealed grade for {escape(data['top'])}. Held-out: faults that the model had never seen, graded once.</caption>
-          <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
+          <caption>Security and temporal faults of {escape(second["top"])}, both splits. {left}</caption>
+          <thead><tr><th scope="col">Fault class</th>{head}</tr></thead>
           <tbody>
-{progression(run, data)}
-          </tbody>
+{body}          </tbody>
         </table>
       </div>
-      <p class="small text-2 mt" data-reveal>The effective rate leaves out the {held["proven_equivalent"]} held-out faults that the gate proved equivalent to the design. Threshold: {escape(f["threshold"])}. {caveat} Attestation SHA-256 from x64 Linux CI: <code class="hash">{escape(ci[DIGEST])}</code>.</p>
+      <p class="small text-2 mt">Attestation SHA-256: <code class="hash">{escape(second[DIGEST])}</code></p>
 """
 
 
@@ -686,13 +781,18 @@ def main():
     mode.add_argument("--values", action="store_true", help="write nothing; print the figures")
     args = parser.parse_args()
     try:
-        runs, demos = [], {}
+        runs, demos, strict = [], {}, {}
         for name, path in find(args.benchmarks):
             data = load(path)
             folder = args.benchmarks / name
             runs.append((name, data, trace(folder, data), linux(folder, data)))
             if page := demo(folder, data, runs[-1][3]):
                 demos[args.site / "demos" / DEMOS[name]] = page
+            if second := strict_grade(folder, data):
+                strict[name] = second
+                demos[args.site / "demos" / EXECUTIVE[name]] = second["page"]
+        if missing := set(EXECUTIVE) - set(strict):
+            raise Refused(f"no strict grade for {', '.join(sorted(missing))}")
         if args.values:
             print("\n\n".join(values(*run) for run in runs))
             return 0
@@ -701,19 +801,20 @@ def main():
         registered = [run for run in runs if run[2]["run"] and not run[2]["own"] and "design_scale" not in run[1]]
         large = [run for run in runs if run[2]["run"] and "design_scale" in run[1]]
         others = [run for run in runs if not run[2]["run"]]
+        cards = [(*run, strict[run[0]]) for run in (*registered, *large)]
         for file, slots in (
-            ("evidence.html", (("SUBSYSTEM_SLOT", render_clean, large), ("ZERO_SLOT", render_clean, own), ("CLEAN_ROOM_SLOT", render_clean, registered),
-                               ("OPENTITAN_SLOT", render, others))),
-            ("index.html", (("SUBSYSTEM_SUMMARY", summary_clean, large), ("ZERO_SUMMARY", summary_clean, own), ("CLEAN_ROOM_SUMMARY", summary_clean, registered),
-                            ("OPENTITAN_SUMMARY", summary, others))),
+            ("evidence.html", (("EXECUTIVE_SLOT", "".join(executive_card(*card) for card in cards)),
+                               *((name, "".join(block(*run) for run in chosen)) for name, block, chosen in (
+                                   ("SUBSYSTEM_SLOT", render_clean, large), ("ZERO_SLOT", render_clean, own),
+                                   ("CLEAN_ROOM_SLOT", render_clean, registered), ("OPENTITAN_SLOT", render, others))))),
+            ("index.html", (("PROOF_STRIP", proof_strip(cards)),)),
         ):
             path = args.site / file
             page = updated = path.read_text(encoding="utf-8")
-            for name, block, chosen in slots:
+            for name, body in slots:
                 pattern = slot(name)
                 if len(pattern.findall(page)) != 1:
                     raise Refused(f"{path}: expected exactly one {name}")
-                body = "".join(block(*run) for run in chosen)
                 # A function, so that a backslash in the evidence is not read as a group reference.
                 updated = pattern.sub(lambda m, body=body: m.group(1) + body + m.group(2), updated)
             pages.append((path, page, updated))

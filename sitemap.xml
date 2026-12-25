@@ -2,19 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lemmasilicon.dev/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/engagements.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/order.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/evidence.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/demos/opentitan-rv-timer-executive.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/demos/opentitan-xbar-main-executive.html</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/demos/opentitan-xbar-main-report.html</loc>
@@ -30,14 +38,14 @@
   </url>
   <url>
     <loc>https://lemmasilicon.dev/security.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/about.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/legal.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

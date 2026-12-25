@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verification &amp; Reproducibility Ledger · Lemma Silicon</title>
-  <meta name="description" content="Dated records with their limits: SKY130 OpenROAD benchmark, dual-engine functional oracle, AXI-Lite mutation and formal sample, and negative model results.">
+  <title>Evidence · OpenTitan benchmarks and records · Lemma Silicon</title>
+  <meta name="description" content="Graded assertion suites for OpenTitan rv_timer and xbar_main, with raw and effective kill rates, 95% intervals, waveforms, hashes and limits.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/evidence.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
-  <meta property="og:title" content="Verification &amp; Reproducibility Ledger · Lemma Silicon">
-  <meta property="og:description" content="Dated records with their limits: SKY130 OpenROAD benchmark, dual-engine functional oracle, AXI-Lite mutation and formal sample, and negative model results.">
+  <meta property="og:title" content="Evidence · OpenTitan benchmarks and records · Lemma Silicon">
+  <meta property="og:description" content="Graded assertion suites for OpenTitan rv_timer and xbar_main, with raw and effective kill rates, 95% intervals, waveforms, hashes and limits.">
   <meta property="og:url" content="https://lemmasilicon.dev/evidence.html">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lemma Silicon: deterministic verification and open-PDK physical gating">
+  <meta property="og:image:alt" content="Lemma Silicon: your assertions pass. Would they catch a bug?">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Verification &amp; Reproducibility Ledger · Lemma Silicon">
-  <meta name="twitter:description" content="Dated records with their limits: SKY130 OpenROAD benchmark, dual-engine functional oracle, AXI-Lite mutation and formal sample, and negative model results.">
+  <meta name="twitter:title" content="Evidence · OpenTitan benchmarks and records · Lemma Silicon">
+  <meta name="twitter:description" content="Graded assertion suites for OpenTitan rv_timer and xbar_main, with raw and effective kill rates, 95% intervals, waveforms, hashes and limits.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
-  <meta name="twitter:image:alt" content="Lemma Silicon: deterministic verification and open-PDK physical gating">
+  <meta name="twitter:image:alt" content="Lemma Silicon: your assertions pass. Would they catch a bug?">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,12 +47,11 @@
       <span class="wordmark"><b>Lemma</b> Silicon</span></a>
       <nav class="nav-primary" aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="/engagements.html">Services</a></li>
+          <li><a href="/engagements.html">The Audit</a></li>
           <li><a href="/evidence.html" aria-current="page">Evidence</a></li>
-          <li><a href="/security.html">Security &amp; BYOC</a></li>
+          <li><a href="/security.html">Security</a></li>
           <li><a href="/about.html">About</a></li>
-          <li><a href="/#faq">FAQ</a></li>
-          <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">GitHub</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -60,7 +59,7 @@
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm nav-cta" href="/order.html">Start your order</a>
+        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#audit-request">Grade One Module</a>
         <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -84,45 +83,158 @@
       </button>
     </div>
     <nav aria-label="Mobile">
-      <a href="/">Overview</a>
-      <a href="/engagements.html">Services</a>
+      <a href="/">Home</a>
+      <a href="/engagements.html">The Audit</a>
       <a href="/evidence.html" aria-current="page">Evidence</a>
-      <a href="/security.html">Security &amp; BYOC</a>
+      <a href="/security.html">Security</a>
       <a href="/about.html">About</a>
-      <a href="/#faq">FAQ</a>
       <a href="/legal.html">Legal</a>
-      <a href="https://github.com/lemma-silicon" rel="noopener">GitHub</a>
+      <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn btn--primary" href="/order.html">Start your order</a>
+    <a class="btn btn--primary" href="/engagements.html#audit-request">Grade One Module</a>
   </div>
 
   <main id="main">
   <section class="page-head">
     <div class="container">
       <p class="kicker">Evidence</p>
-      <h1>Verification &amp; Reproducibility Ledger</h1>
-      <p class="lead">Start with what is verified. Then read the records behind it, including what did not pass and where each claim stops.</p>
+      <h1>Records, not claims.</h1>
+      <p class="lead">Each result below comes from an attestation that you can repeat with open tools. What did not pass, and where a result stops, is written beside it.</p>
       <ul class="jump" aria-label="On this page">
-        <li><a href="#subsystem">OpenTitan crossbar benchmark</a></li>
-        <li><a href="#zero-contamination">Zero-contamination benchmark</a></li>
-        <li><a href="#clean-room">OpenTitan clean-room benchmark</a></li>
-        <li><a href="#opentitan">Earlier OpenTitan benchmark</a></li>
-        <li><a href="#lemma-gate">lemma-gate v0.6.0</a></li>
-        <li><a href="#milestones">Verified milestones</a></li>
-        <li><a href="#field-04">SKY130 benchmark</a></li>
-        <li><a href="#oracle">Functional oracle</a></li>
-        <li><a href="#doctrine-6">Doctrine 6</a></li>
-        <li><a href="#case-studies">Case studies</a></li>
-        <li><a href="#axi-lite">Archive</a></li>
+        <li><a href="#reports">2-page reports</a></li>
+        <li><a href="#clean-room">OpenTitan rv_timer</a></li>
+        <li><a href="#subsystem">OpenTitan xbar_main</a></li>
+        <li><a href="#opentitan">Earlier OpenTitan block</a></li>
+        <li><a href="#zero-contamination">Synthetic test</a></li>
+        <li><a href="#lemma-gate">lemma-gate v0.7.0</a></li>
+        <li><a href="#archive">Engineering Archive</a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section section--tight" id="subsystem" aria-labelledby="subsystem-title">
+  <section class="section section--tight" id="reports" aria-labelledby="reports-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Third-party subsystem · registered in advance</p>
-        <h2 id="subsystem-title">Beyond one block: the OpenTitan crossbar <code>xbar_main</code></h2>
+        <p class="kicker">Start here</p>
+        <h2 id="reports-title">Two pages that a manager can read</h2>
+        <p>Page 1 is the verdict. Page 2 ranks what to fix. Both reports grade the sealed suites from the records below once more with v0.7.0, on every security and temporal fault. The suites are unchanged. These settings were chosen after the blind runs, so this is a second look and not a new blind result.</p>
+      </div>
+      <!-- EXECUTIVE_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="card mt" data-reveal>
+        <p><span class="status status--pass">Strict grade: PASS</span></p>
+        <h3>OpenTitan <code>rv_timer</code></h3>
+        <dl class="rates"><div><dt>Raw kill rate</dt><dd><b>87.5%</b>140 of 160 faults, every survivor counts<br>95% interval 81.5% to 91.8%</dd></div><div><dt>Effective kill rate</dt><dd><b>98.6%</b>140 of 142 faults, without proven equivalent faults<br>95% interval 95.0% to 99.6%</dd></div></dl>
+        <p class="mt">Every operator fault was graded too, so nothing here is a sample. On 3 of the missed faults, the solver stopped before it had checked every assertion. They count as missed, but an assertion might still catch them. The table counts the classes that are never sampled, over both splits.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-rv-timer-executive.html">Open the 2-page report <span aria-hidden="true">→</span></a> <a class="btn" href="/demos/opentitan-rv-timer-report.html">Interactive waveforms of the blind grade</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.7.0/benchmarks/opentitan_rv_timer/strict" rel="noopener">Open the record</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>Security and temporal faults of rv_timer, both splits. Generated faults that are not graded lie outside the outputs under test, do not elaborate, change nothing in the netlist, or give the same circuit as another fault. The attestation counts each kind.</caption>
+          <thead><tr><th scope="col">Fault class</th><th scope="col">Generated</th><th scope="col">Graded</th><th scope="col">Caught</th><th scope="col">Equivalent</th><th scope="col">Missed</th><th scope="col">Undecided</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporal</th><td data-label="Generated">11</td><td data-label="Graded">11</td><td data-label="Caught">7</td><td data-label="Equivalent">1</td><td data-label="Missed">3</td><td data-label="Undecided">0</td></tr>
+            <tr><th scope="row">CWE-1262, lock bypass</th><td data-label="Generated">105</td><td data-label="Graded">94</td><td data-label="Caught">86</td><td data-label="Equivalent">6</td><td data-label="Missed">2</td><td data-label="Undecided">0</td></tr>
+            <tr><th scope="row">CWE-1280, access guard</th><td data-label="Generated">140</td><td data-label="Graded">120</td><td data-label="Caught">106</td><td data-label="Equivalent">13</td><td data-label="Missed">1</td><td data-label="Undecided">0</td></tr>
+            <tr><th scope="row">CWE-1271, reset</th><td data-label="Generated">4</td><td data-label="Graded">4</td><td data-label="Caught">2</td><td data-label="Equivalent">2</td><td data-label="Missed">0</td><td data-label="Undecided">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">Attestation SHA-256: <code class="hash">2d6bf54035563960be8e4deb6b30d2de33020c9f421df19ebdac0eee133b7215</code></p>
+      <div class="card mt" data-reveal>
+        <p><span class="status status--pass">Strict grade: PASS</span></p>
+        <h3>OpenTitan <code>xbar_main</code></h3>
+        <dl class="rates"><div><dt>Raw kill rate</dt><dd><b>83.0%</b>83 of 100 faults, every survivor counts<br>The sample in it: 50 of 55, 95% interval 80.4% to 96.1%</dd></div><div><dt>Effective kill rate</dt><dd><b>94.3%</b>83 of 88 faults, without proven equivalent faults<br>The sample in it: 50 of 52, 95% interval 87.0% to 98.9%</dd></div></dl>
+        <p class="mt">The operator faults are a stratified sample, 110 of 1,145. The table counts the classes that are never sampled, over both splits.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-xbar-main-executive.html">Open the 2-page report <span aria-hidden="true">→</span></a> <a class="btn" href="/demos/opentitan-xbar-main-report.html">Interactive waveforms of the blind grade</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.7.0/benchmarks/opentitan_xbar_main/strict" rel="noopener">Open the record</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack">
+          <caption>Security and temporal faults of xbar_main, both splits. Generated faults that are not graded lie outside the outputs under test, do not elaborate, change nothing in the netlist, or give the same circuit as another fault. The attestation counts each kind.</caption>
+          <thead><tr><th scope="col">Fault class</th><th scope="col">Generated</th><th scope="col">Graded</th><th scope="col">Caught</th><th scope="col">Equivalent</th><th scope="col">Missed</th><th scope="col">Undecided</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Temporal</th><td data-label="Generated">42</td><td data-label="Graded">30</td><td data-label="Caught">20</td><td data-label="Equivalent">10</td><td data-label="Missed">0</td><td data-label="Undecided">0</td></tr>
+            <tr><th scope="row">CWE-1262, lock bypass</th><td data-label="Generated">0</td><td data-label="Graded">0</td><td data-label="Caught">0</td><td data-label="Equivalent">0</td><td data-label="Missed">0</td><td data-label="Undecided">0</td></tr>
+            <tr><th scope="row">CWE-1280, access guard</th><td data-label="Generated">57</td><td data-label="Graded">35</td><td data-label="Caught">33</td><td data-label="Equivalent">2</td><td data-label="Missed">0</td><td data-label="Undecided">0</td></tr>
+            <tr><th scope="row">CWE-1271, reset</th><td data-label="Generated">38</td><td data-label="Graded">26</td><td data-label="Caught">14</td><td data-label="Equivalent">6</td><td data-label="Missed">5</td><td data-label="Undecided">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">Attestation SHA-256: <code class="hash">74233a00f1cc59e69e1c1cb44e3542767578f8c19430fe2ba3c588f5dfa9338a</code></p>
+      <!-- /EXECUTIVE_SLOT -->
+    </div>
+  </section>
+
+  <section class="section" id="clean-room" aria-labelledby="clean-room-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Third-party RTL · registered in advance</p>
+        <h2 id="clean-room-title">OpenTitan <code>rv_timer</code>: from no assertion to a sealed grade</h2>
+        <p>How many faults can a model find in a real block if it starts with no assertion and gets only the documents and the port definitions? OpenTitan is a third-party open-source project, and no endorsement is implied.</p>
+      </div>
+      <!-- CLEAN_ROOM_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="card mt">
+        <span class="status status--pass">PASS</span>
+        <h3>From no assertion to 88 proven ones, from documents and ports</h3>
+        <p>One pinned model, <code>claude-opus-5-6</code> at effort xhigh, wrote every assertion from the OpenTitan documents and the port list with its type packages. The rules were <a href="https://github.com/lemma-silicon/lemma-gate/commit/356a3c728616c01032af584e510f42764faf2bbd" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen.</p>
+        <p><strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL. The prompts and the answers are in the repository.</p>
+        <p><strong>Limits.</strong> OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_rv_timer/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-rv-timer-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.7.0/benchmarks/opentitan_rv_timer" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_rv_timer/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_rv_timer/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Round 0 to the sealed grade. Rounds are graded on the tuning faults, the sealed suite on the held-out faults. The raw rate counts every survivor. The effective rate leaves out those that are proven equivalent to the design.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Round 0</th><td data-label="Assertions proven">0</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">0/133 (0.00%)</td><td data-label="Effective kill rate">0/118 (0.00%)</td></tr>
+            <tr><th scope="row">Round 1</th><td data-label="Assertions proven">58</td><td data-label="Rejected by the gate">22 not proven in time</td><td data-label="Raw kill rate">102/133 (76.69%)</td><td data-label="Effective kill rate">102/118 (86.44%)</td></tr>
+            <tr><th scope="row">Round 2</th><td data-label="Assertions proven">82</td><td data-label="Rejected by the gate">6 false</td><td data-label="Raw kill rate">105/133 (78.95%)</td><td data-label="Effective kill rate">105/118 (88.98%)</td></tr>
+            <tr><th scope="row">Round 3</th><td data-label="Assertions proven">88</td><td data-label="Rejected by the gate">none</td><td data-label="Raw kill rate">118/133 (88.72%)</td><td data-label="Effective kill rate">118/118 (100.00%)</td></tr>
+            <tr><th scope="row">Sealed suite, held-out</th><td data-label="Assertions proven">88</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">78/88 (88.64%)</td><td data-label="Effective kill rate">78/80 (97.50%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>The sealed suite for rv_timer, graded by lemma-gate v0.4.0 on 43 OpenTitan source files, unmodified</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">88/88 proven</td></tr>
+            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">102/102 reached</td></tr>
+            <tr><th scope="row">Drafts rejected by the gate</th><td data-label="Recorded">22 not proven in time, 6 false</td></tr>
+            <tr><th scope="row">Tuning survivors</th><td data-label="Recorded">15: 15 proven equivalent, 0 real, 0 undecided</td></tr>
+            <tr><th scope="row">Held-out survivors</th><td data-label="Recorded">10: 8 proven equivalent, 1 real, 1 undecided</td></tr>
+            <tr><th scope="row">Held-out, raw rate, 95% Wilson interval</th><td data-label="Recorded">78/88 (88.64%), 80.3% to 93.7%</td></tr>
+            <tr><th scope="row">Held-out, effective rate, 95% Wilson interval</th><td data-label="Recorded">78/80 (97.50%), 91.3% to 99.3%</td></tr>
+            <tr><th scope="row">Threshold, registered before round 1</th><td data-label="Recorded">85% on the effective rate</td></tr>
+            <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">45 did not elaborate, 16 gave the unchanged netlist</td></tr>
+            <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
+            <tr><th scope="row">Portability to other SVA tools</th><td data-label="Recorded">PASS, checked statically; not run on Jasper or Questa</td></tr>
+            <tr><th scope="row">Bound for BMC and mutant grading</th><td data-label="Recorded">12 cycles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <h3>Run identity</h3>
+        <ul class="hash-list">
+          <li><span>Attestation SHA-256, x64 Linux CI</span><code>cdb8a911a5b8535ed117a976dc0082cd5f70e8033c320696bc66697d08903148</code></li>
+          <li><span>Sealed attestation SHA-256, macOS</span><code>a743e2aa1d4770a9b6e0340c90d077fde8adbc5979d64db3664b35777615dfad</code></li>
+          <li><span>Cross-host SHA-256, the same for both</span><code>23bbb2cd1d926a69a532968ed2e970a74fdd60b2f09dd24be9f741acbc14f072</code></li>
+          <li><span>Commit of the registration, before round 1</span><code>356a3c728616c01032af584e510f42764faf2bbd</code></li>
+          <li><span>Held-out bank SHA-256, registered</span><code>0e562a4166f2543095276eee9bc0ce755fe181418e53417be840080c730563d6</code></li>
+          <li><span>Sealed suite SHA-256</span><code>779672d6adfc1b87b66d890d0c89cb73d0b757ef3d8f750e01a65e456cbaf483</code></li>
+          <li><span>OpenTitan commit</span><code>12cbb7711d0d955060abe0626bfe144428450a4c</code></li>
+        </ul>
+        <p class="small text-2 mt">CI repeats the grade on x64 Linux. It agrees with the sealed one on every verdict, count and mutant outcome.</p>
+      </div>
+      <!-- /CLEAN_ROOM_SLOT -->
+    </div>
+  </section>
+
+  <section class="section" id="subsystem" aria-labelledby="subsystem-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Third-party RTL · registered in advance</p>
+        <h2 id="subsystem-title">OpenTitan <code>xbar_main</code>: 17 modules, 4 hosts, 31 devices</h2>
         <p>A crossbar with 4 hosts and 31 devices, from arbiters and decoders to FIFOs and clock crossings. This run shows how far the gate scales on a laptop, with sampled faults, confidence intervals and the memory that it took.</p>
       </div>
       <!-- SUBSYSTEM_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
@@ -131,8 +243,8 @@
         <h3>From no assertion to 68 proven ones, from documents and ports</h3>
         <p>One pinned model, <code>claude-opus-5-6</code> at effort xhigh, wrote every assertion from the OpenTitan documents and the port list with its type packages. The rules were <a href="https://github.com/lemma-silicon/lemma-gate/commit/ce7e94edd1ca810be7a423d0ceb0ae38f6bbb8d9" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen. <strong>On the raw rate the verdict would be FAIL:</strong> 50/60 (83.33%) of the held-out faults is below 85%. The effective rate was registered as the basis before the run. The 95% interval of the effective held-out rate starts at 84.6%, so the sample does not show that the rate over all faults is above 85%.</p>
         <p><strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL. The prompts and the answers are in the repository.</p>
-        <p><strong>Limits.</strong> OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block. The gate models one clock, so the target outputs are the 29 that do not sit behind a clock crossing. The four resets are assumed to be equal. 21 of the 52 requirements that the model had planned have no assertion of their own. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_xbar_main/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-xbar-main-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.6.0/benchmarks/opentitan_xbar_main" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_xbar_main/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_xbar_main/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
+        <p><strong>Limits.</strong> OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block. The gate models one clock, so the target outputs are the 29 that do not sit behind a clock crossing. The four resets are assumed to be equal. 21 of the 52 requirements that the model had planned have no assertion of their own. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_xbar_main/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-xbar-main-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.7.0/benchmarks/opentitan_xbar_main" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_xbar_main/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_xbar_main/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt">
         <table class="table-stack">
@@ -215,12 +327,66 @@
     </div>
   </section>
 
+  <section class="section" id="opentitan" aria-labelledby="opentitan-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Earlier benchmark, not a clean blind result</p>
+        <h2 id="opentitan-title">OpenTitan <code>tlul_adapter_sram</code></h2>
+        <p>The same gate on peripheral RTL that we did not write. OpenTitan is a third-party open-source project, and no endorsement is implied.</p>
+      </div>
+      <!-- OPENTITAN_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="card mt">
+        <span class="status status--pass">PASS</span>
+        <h3><code>tlul_adapter_sram</code></h3>
+        <p>Graded by lemma-gate v0.3.0 on 30 OpenTitan source files, unmodified.</p>
+        <p><strong>On the raw rate the verdict would be FAIL.</strong> lemma-gate v0.2.0 judged the raw rate and failed this block. The rule was changed after that result was known, because no assertion can kill a mutant that is equivalent to the design.</p>
+        <p>The assertions were written by language models. Only the newer part was written blind. The author of the base suite had seen some internal signal values in a discarded run, so this is <strong>not a clean blind result</strong>. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.7.0/benchmarks/opentitan_tlul_adapter_sram" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md" rel="noopener">Read the report</a></div>
+      </div>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>Recorded results for tlul_adapter_sram. The verdict is judged on the effective rate. The raw rate counts every survivor, also those that are proven equivalent.</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">65/65 proven</td></tr>
+            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">94/94 reached</td></tr>
+            <tr><th scope="row">Tuning kill rate, effective</th><td data-label="Recorded">70/76 (92.11%)</td></tr>
+            <tr><th scope="row">Tuning kill rate, raw</th><td data-label="Recorded">70/109 (64.22%)</td></tr>
+            <tr><th scope="row">Tuning survivors</th><td data-label="Recorded">39: 33 proven equivalent, 6 real, 0 undecided</td></tr>
+            <tr><th scope="row">Held-out kill rate, effective</th><td data-label="Recorded">45/49 (91.84%)</td></tr>
+            <tr><th scope="row">Held-out kill rate, raw</th><td data-label="Recorded">45/72 (62.50%)</td></tr>
+            <tr><th scope="row">Held-out survivors</th><td data-label="Recorded">27: 23 proven equivalent, 4 real, 0 undecided</td></tr>
+            <tr><th scope="row">Threshold</th><td data-label="Recorded">80% on the effective rate</td></tr>
+            <tr><th scope="row">Held-out split</th><td data-label="Recorded">secret salt</td></tr>
+            <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">7 did not elaborate, 72 gave the unchanged netlist</td></tr>
+            <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
+            <tr><th scope="row">Bound for BMC and mutant grading</th><td data-label="Recorded">12 cycles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <h3>Run identity</h3>
+        <ul class="hash-list">
+          <li><span>Sealed attestation SHA-256, macOS</span><code>9c4bae6ebbec1c8620ffafb8b1a3ee3796d700782e51f40479c007175db77547</code></li>
+          <li><span>Attestation SHA-256, x64 Linux CI</span><code>62d66a010d8ad287b826e972f7bd03fc9a67425b82436e5e9dced72e36475e4f</code></li>
+          <li><span>Cross-host SHA-256, the same for both</span><code>ba67180d4bbc9adf386bb747b9968ad185c647726605a8229c992967d74334ec</code></li>
+          <li><span>Held-out bank SHA-256, fixed before grading</span><code>354afa2853a272bcedc2bcbaf7e9643286140d139aa4a4b9cf93c21d490561ca</code></li>
+          <li><span>Container base image</span><code>ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09</code></li>
+          <li><span>OpenTitan commit</span><code>12cbb7711d0d955060abe0626bfe144428450a4c</code></li>
+        </ul>
+        <p class="small text-2 mt">The hash of each source file is in <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/opentitan_tlul_adapter_sram/manifest.json" rel="noopener">manifest.json</a>. The two attestations agree on every verdict, count and mutant outcome. They differ in the compiler named by Yosys, the container record and, for some mutants, in which of several broken assertions the solver shows.</p>
+        <ul class="meta-row mt"><li>bitwuzla 0.9.1</li><li>lemma-gate 0.3.0</li><li>sby SBY v0.71-7-gb21f778</li><li>verilator Verilator 5.055 devel rev v5.054-582-g3b026d650 (mod)</li><li>yosys Yosys 0.71+220 (git sha1 0717fcbab)</li><li>z3 Z3 version 4.15.5 - 64 bit</li></ul>
+      </div>
+      <!-- /OPENTITAN_SLOT -->
+    </div>
+  </section>
+
   <section class="section" id="zero-contamination" aria-labelledby="zero-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Flagship benchmark · new RTL · registered in advance</p>
-        <h2 id="zero-title">Zero contamination: <code>secure_reg_alert_ctrl</code></h2>
-        <p>A model may have read public RTL in training. So we wrote a new design for this test: a register and alert controller with a write-once lock and an alert that must come exactly one cycle after a violation. The faults go beyond wrong operators. They delay an alert, bypass a lock, weaken an access check or break a reset value. Assertions can now also use multi-cycle SVA. lemma-gate rewrites it for the open-source engine, and tests compare the result with Verilator over 50,000 random cycles for each property, without a mismatch. The model used that syntax in one assertion and nine covers, and tracked the other delays with registers in its own checker.</p>
+        <p class="kicker">Synthetic Zero-Training-Data Test · our own RTL · registered in advance</p>
+        <h2 id="zero-title"><code>secure_reg_alert_ctrl</code>, a design written for this test</h2>
+        <p><strong>This is a synthetic block and not a product or a third-party design.</strong> A model may have read public RTL in training. So we wrote a new design for this test: a register and alert controller with a write-once lock and an alert that must come exactly one cycle after a violation. The faults go beyond wrong operators. They delay an alert, bypass a lock, weaken an access check or break a reset value. Assertions can now also use multi-cycle SVA. lemma-gate rewrites it for the open-source engine, and tests compare the result with Verilator over 50,000 random cycles for each property, without a mismatch. The model used that syntax in one assertion and nine covers, and tracked the other delays with registers in its own checker.</p>
       </div>
       <!-- ZERO_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
       <div class="card mt">
@@ -228,8 +394,8 @@
         <h3>From no assertion to 91 proven ones, from a specification and ports</h3>
         <p>One pinned model, <code>claude-opus-5-6</code> at effort xhigh, wrote every assertion from one specification and the port list. The rules were <a href="https://github.com/lemma-silicon/lemma-gate/commit/c6c3412c8b407d46cc3aadafbb7a33edbf2e4b70" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen.</p>
         <p><strong>There was only one round.</strong> After the first answer, no tuning fault was left that an assertion could still kill, so the model never got a trace of a missed fault. The gate rejected none of its drafts. The prompts and the answers are in the repository.</p>
-        <p><strong>Limits.</strong> The RTL was written for this benchmark, on the day of the run, so it cannot be in the training data of the model. The same model wrote the specification, the RTL and the three bugs, in another session, so its habits are on both sides. The specification is a best case: short, complete and exact to the cycle. This is one run on one small design of our own. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/cleanroom_secure_ctrl/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/demos/cleanroom-secure-ctrl-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.6.0/benchmarks/cleanroom_secure_ctrl" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/cleanroom_secure_ctrl/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/cleanroom_secure_ctrl/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
+        <p><strong>Limits.</strong> The RTL was written for this benchmark, on the day of the run, so it cannot be in the training data of the model. The same model wrote the specification, the RTL and the three bugs, in another session, so its habits are on both sides. The specification is a best case: short, complete and exact to the cycle. This is one run on one small design of our own. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/cleanroom_secure_ctrl/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/demos/cleanroom-secure-ctrl-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.7.0/benchmarks/cleanroom_secure_ctrl" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/cleanroom_secure_ctrl/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/benchmarks/cleanroom_secure_ctrl/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
       </div>
       <div class="table-wrap table-wrap--stack mt">
         <table class="table-stack">
@@ -277,6 +443,8 @@
             <tr><th scope="row">Drafts rejected by the gate</th><td data-label="Recorded">none</td></tr>
             <tr><th scope="row">Tuning survivors</th><td data-label="Recorded">3: 3 proven equivalent, 0 real, 0 undecided</td></tr>
             <tr><th scope="row">Held-out survivors</th><td data-label="Recorded">2: 2 proven equivalent, 0 real, 0 undecided</td></tr>
+            <tr><th scope="row">Held-out, raw rate, 95% Wilson interval</th><td data-label="Recorded">75/77 (97.40%), 91.0% to 99.3%</td></tr>
+            <tr><th scope="row">Held-out, effective rate, 95% Wilson interval</th><td data-label="Recorded">75/75 (100.00%), 95.1% to 100.0%</td></tr>
             <tr><th scope="row">Threshold, registered before round 1</th><td data-label="Recorded">85% on the effective rate</td></tr>
             <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">18 did not elaborate, 0 gave the unchanged netlist</td></tr>
             <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
@@ -301,130 +469,12 @@
     </div>
   </section>
 
-  <section class="section" id="clean-room" aria-labelledby="clean-room-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Clean room on third-party RTL · registered in advance</p>
-        <h2 id="clean-room-title">Zero to sealed grade: OpenTitan <code>rv_timer</code></h2>
-        <p>How many faults can a model find in a real block if it starts with no assertion and gets only the documents and the port definitions? OpenTitan is a third-party open-source project, and no endorsement is implied.</p>
-      </div>
-      <!-- CLEAN_ROOM_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
-      <div class="card mt">
-        <span class="status status--pass">PASS</span>
-        <h3>From no assertion to 88 proven ones, from documents and ports</h3>
-        <p>One pinned model, <code>claude-opus-5-6</code> at effort xhigh, wrote every assertion from the OpenTitan documents and the port list with its type packages. The rules were <a href="https://github.com/lemma-silicon/lemma-gate/commit/356a3c728616c01032af584e510f42764faf2bbd" rel="noopener">committed before round 1</a>. The gate graded the sealed suite once on faults that the model had never seen.</p>
-        <p><strong>What the model saw of a surviving fault:</strong> a trace of the ports from the formal miter, with the inputs, the outputs of the design and the outputs of the faulty design. The feedback held no line, line number or internal name of the RTL. The prompts and the answers are in the repository.</p>
-        <p><strong>Limits.</strong> OpenTitan is public, so the model may have seen this RTL in training. &ldquo;Blind&rdquo; means that no prompt held it. This is one run on one block. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_rv_timer/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/demos/opentitan-rv-timer-report.html">Inspect Interactive Waveform Report <span aria-hidden="true">→</span></a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.6.0/benchmarks/opentitan_rv_timer" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_rv_timer/REPORT.md" rel="noopener">Read the report</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_rv_timer/PREREGISTRATION.json" rel="noopener">See the registration</a></div>
-      </div>
-      <div class="table-wrap table-wrap--stack mt">
-        <table class="table-stack">
-          <caption>Round 0 to the sealed grade. Rounds are graded on the tuning faults, the sealed suite on the held-out faults. The raw rate counts every survivor. The effective rate leaves out those that are proven equivalent to the design.</caption>
-          <thead><tr><th scope="col">Step</th><th scope="col">Assertions proven</th><th scope="col">Rejected by the gate</th><th scope="col">Raw kill rate</th><th scope="col">Effective kill rate</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Round 0</th><td data-label="Assertions proven">0</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">0/133 (0.00%)</td><td data-label="Effective kill rate">0/118 (0.00%)</td></tr>
-            <tr><th scope="row">Round 1</th><td data-label="Assertions proven">58</td><td data-label="Rejected by the gate">22 not proven in time</td><td data-label="Raw kill rate">102/133 (76.69%)</td><td data-label="Effective kill rate">102/118 (86.44%)</td></tr>
-            <tr><th scope="row">Round 2</th><td data-label="Assertions proven">82</td><td data-label="Rejected by the gate">6 false</td><td data-label="Raw kill rate">105/133 (78.95%)</td><td data-label="Effective kill rate">105/118 (88.98%)</td></tr>
-            <tr><th scope="row">Round 3</th><td data-label="Assertions proven">88</td><td data-label="Rejected by the gate">none</td><td data-label="Raw kill rate">118/133 (88.72%)</td><td data-label="Effective kill rate">118/118 (100.00%)</td></tr>
-            <tr><th scope="row">Sealed suite, held-out</th><td data-label="Assertions proven">88</td><td data-label="Rejected by the gate">-</td><td data-label="Raw kill rate">78/88 (88.64%)</td><td data-label="Effective kill rate">78/80 (97.50%)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-wrap table-wrap--stack mt">
-        <table class="table-stack">
-          <caption>The sealed suite for rv_timer, graded by lemma-gate v0.4.0 on 43 OpenTitan source files, unmodified</caption>
-          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">88/88 proven</td></tr>
-            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">102/102 reached</td></tr>
-            <tr><th scope="row">Drafts rejected by the gate</th><td data-label="Recorded">22 not proven in time, 6 false</td></tr>
-            <tr><th scope="row">Tuning survivors</th><td data-label="Recorded">15: 15 proven equivalent, 0 real, 0 undecided</td></tr>
-            <tr><th scope="row">Held-out survivors</th><td data-label="Recorded">10: 8 proven equivalent, 1 real, 1 undecided</td></tr>
-            <tr><th scope="row">Threshold, registered before round 1</th><td data-label="Recorded">85% on the effective rate</td></tr>
-            <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">45 did not elaborate, 16 gave the unchanged netlist</td></tr>
-            <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
-            <tr><th scope="row">Portability to other SVA tools</th><td data-label="Recorded">PASS, checked statically; not run on Jasper or Questa</td></tr>
-            <tr><th scope="row">Bound for BMC and mutant grading</th><td data-label="Recorded">12 cycles</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card mt">
-        <h3>Run identity</h3>
-        <ul class="hash-list">
-          <li><span>Attestation SHA-256, x64 Linux CI</span><code>cdb8a911a5b8535ed117a976dc0082cd5f70e8033c320696bc66697d08903148</code></li>
-          <li><span>Sealed attestation SHA-256, macOS</span><code>a743e2aa1d4770a9b6e0340c90d077fde8adbc5979d64db3664b35777615dfad</code></li>
-          <li><span>Cross-host SHA-256, the same for both</span><code>23bbb2cd1d926a69a532968ed2e970a74fdd60b2f09dd24be9f741acbc14f072</code></li>
-          <li><span>Commit of the registration, before round 1</span><code>356a3c728616c01032af584e510f42764faf2bbd</code></li>
-          <li><span>Held-out bank SHA-256, registered</span><code>0e562a4166f2543095276eee9bc0ce755fe181418e53417be840080c730563d6</code></li>
-          <li><span>Sealed suite SHA-256</span><code>779672d6adfc1b87b66d890d0c89cb73d0b757ef3d8f750e01a65e456cbaf483</code></li>
-          <li><span>OpenTitan commit</span><code>12cbb7711d0d955060abe0626bfe144428450a4c</code></li>
-        </ul>
-        <p class="small text-2 mt">CI repeats the grade on x64 Linux. It agrees with the sealed one on every verdict, count and mutant outcome.</p>
-      </div>
-      <!-- /CLEAN_ROOM_SLOT -->
-    </div>
-  </section>
-
-  <section class="section" id="opentitan" aria-labelledby="opentitan-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Earlier benchmark, not a clean blind result</p>
-        <h2 id="opentitan-title">OpenTitan <code>tlul_adapter_sram</code></h2>
-        <p>The same gate on peripheral RTL that we did not write. OpenTitan is a third-party open-source project, and no endorsement is implied.</p>
-      </div>
-      <!-- OPENTITAN_SLOT: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
-      <div class="card mt">
-        <span class="status status--pass">PASS</span>
-        <h3><code>tlul_adapter_sram</code></h3>
-        <p>Graded by lemma-gate v0.3.0 on 30 OpenTitan source files, unmodified.</p>
-        <p><strong>On the raw rate the verdict would be FAIL.</strong> lemma-gate v0.2.0 judged the raw rate and failed this block. The rule was changed after that result was known, because no assertion can kill a mutant that is equivalent to the design.</p>
-        <p>The assertions were written by language models. Only the newer part was written blind. The author of the base suite had seen some internal signal values in a discarded run, so this is <strong>not a clean blind result</strong>. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_tlul_adapter_sram/METHODOLOGY.md" rel="noopener">Read the methodology</a> with these figures.</p>
-        <div class="btn-row"><a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v0.6.0/benchmarks/opentitan_tlul_adapter_sram" rel="noopener">Open the full record</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_tlul_adapter_sram/REPORT.md" rel="noopener">Read the report</a></div>
-      </div>
-      <div class="table-wrap table-wrap--stack mt">
-        <table class="table-stack">
-          <caption>Recorded results for tlul_adapter_sram. The verdict is judged on the effective rate. The raw rate counts every survivor, also those that are proven equivalent.</caption>
-          <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Assertions, unbounded proof</th><td data-label="Recorded">65/65 proven</td></tr>
-            <tr><th scope="row">Covers and triggers</th><td data-label="Recorded">94/94 reached</td></tr>
-            <tr><th scope="row">Tuning kill rate, effective</th><td data-label="Recorded">70/76 (92.11%)</td></tr>
-            <tr><th scope="row">Tuning kill rate, raw</th><td data-label="Recorded">70/109 (64.22%)</td></tr>
-            <tr><th scope="row">Tuning survivors</th><td data-label="Recorded">39: 33 proven equivalent, 6 real, 0 undecided</td></tr>
-            <tr><th scope="row">Held-out kill rate, effective</th><td data-label="Recorded">45/49 (91.84%)</td></tr>
-            <tr><th scope="row">Held-out kill rate, raw</th><td data-label="Recorded">45/72 (62.50%)</td></tr>
-            <tr><th scope="row">Held-out survivors</th><td data-label="Recorded">27: 23 proven equivalent, 4 real, 0 undecided</td></tr>
-            <tr><th scope="row">Threshold</th><td data-label="Recorded">80% on the effective rate</td></tr>
-            <tr><th scope="row">Held-out split</th><td data-label="Recorded">secret salt</td></tr>
-            <tr><th scope="row">Mutants not counted</th><td data-label="Recorded">7 did not elaborate, 72 gave the unchanged netlist</td></tr>
-            <tr><th scope="row">Assertions refer to ports only</th><td data-label="Recorded">PASS</td></tr>
-            <tr><th scope="row">Bound for BMC and mutant grading</th><td data-label="Recorded">12 cycles</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card mt">
-        <h3>Run identity</h3>
-        <ul class="hash-list">
-          <li><span>Sealed attestation SHA-256, macOS</span><code>9c4bae6ebbec1c8620ffafb8b1a3ee3796d700782e51f40479c007175db77547</code></li>
-          <li><span>Attestation SHA-256, x64 Linux CI</span><code>62d66a010d8ad287b826e972f7bd03fc9a67425b82436e5e9dced72e36475e4f</code></li>
-          <li><span>Cross-host SHA-256, the same for both</span><code>ba67180d4bbc9adf386bb747b9968ad185c647726605a8229c992967d74334ec</code></li>
-          <li><span>Held-out bank SHA-256, fixed before grading</span><code>354afa2853a272bcedc2bcbaf7e9643286140d139aa4a4b9cf93c21d490561ca</code></li>
-          <li><span>Container base image</span><code>ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09</code></li>
-          <li><span>OpenTitan commit</span><code>12cbb7711d0d955060abe0626bfe144428450a4c</code></li>
-        </ul>
-        <p class="small text-2 mt">The hash of each source file is in <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.6.0/benchmarks/opentitan_tlul_adapter_sram/manifest.json" rel="noopener">manifest.json</a>. The two attestations agree on every verdict, count and mutant outcome. They differ in the compiler named by Yosys, the container record and, for some mutants, in which of several broken assertions the solver shows.</p>
-        <ul class="meta-row mt"><li>bitwuzla 0.9.1</li><li>lemma-gate 0.3.0</li><li>sby SBY v0.71-7-gb21f778</li><li>verilator Verilator 5.055 devel rev v5.054-582-g3b026d650 (mod)</li><li>yosys Yosys 0.71+220 (git sha1 0717fcbab)</li><li>z3 Z3 version 4.15.5 - 64 bit</li></ul>
-      </div>
-      <!-- /OPENTITAN_SLOT -->
-    </div>
-  </section>
-
   <section class="section" id="lemma-gate" aria-labelledby="gate-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">1 · Live open-source verification infrastructure</p>
-        <h2 id="gate-title">lemma-gate v0.6.0</h2>
-        <p>Our formal gate as a GitHub Action and command-line tool, MIT-licensed. It checks that assertions hold, that they can trigger, and that they notice injected faults. It proves which surviving faults are equivalent to the design, and reports the kill rate with them (raw) and without them (effective). Version 0.6.0 grades larger designs: it mutates only the logic that drives chosen outputs, draws a stratified sample, and gives each kill rate a 95% Wilson interval, with the size of the design, the memory and the solver times beside it. It also exports SARIF 2.1.0, JUnit and UCIS files, and comes with templates for GitLab CI, Jenkins and machines without a network. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">github.com/lemma-silicon/lemma-gate</a></p>
+        <p class="kicker">The tool behind the grades</p>
+        <h2 id="gate-title">lemma-gate v0.7.0</h2>
+        <p>Our open-source gate, a command-line tool and a GitHub Action under the MIT licence. It checks that assertions hold, that they can trigger, and that they notice injected faults. It proves which surviving faults are equivalent to the design, and reports the kill rate with them (raw) and without them (effective). Version 0.7.0 starts from the assertions that you already have: <code>lemma-gate init</code> finds your RTL, top, clock, reset and checkers, and writes the config. <code>--strict-coverage</code> grades every fault of the security and temporal classes and samples only the rest. <code>strict_ci_gate</code> asks for the lower end of the 95% interval to clear the threshold. A 2-page executive report, an offline appliance with a self-check, and support for open-weight models on your own server come with it. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">github.com/lemma-silicon/lemma-gate</a></p>
       </div>
 
       <div class="table-wrap table-wrap--stack" data-reveal>
@@ -432,7 +482,7 @@
           <caption>Recorded results on the AXI-Lite reference block: four 32-bit registers, our own design, with a port-only checker</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Recorded</th><th scope="col">How to read it</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Test suite</th><td data-label="Recorded">473 passed</td><td data-label="Reading">The tool’s own tests in CI, at the commit of the v0.6.0 tag. 8 more are skipped there: one needs sv2v, which the image does not contain, two need the macOS sandbox, two belong to the releases that made earlier benchmark runs, and three check the validation kit on OpenTitan files that this job does not download.</td></tr>
+            <tr><th scope="row">Test suite</th><td data-label="Recorded">594 passed</td><td data-label="Reading">The tool’s own tests in CI, at the commit of the v0.7.0 tag. 10 more are skipped there: one needs sv2v, which the image does not contain, three need the macOS sandbox, three belong to the releases that made earlier benchmark runs, and three check the validation kit on OpenTitan files that this job does not download.</td></tr>
             <tr><th scope="row">Unbounded formal proofs</th><td data-label="Recorded">17 of 17 assertions</td><td data-label="Reading">ABC PDR. Reset is assumed active in the first cycle; the checker adds no assumption.</td></tr>
             <tr><th scope="row">Reachability covers</th><td data-label="Recorded">22/22 reached</td><td data-label="Reading">Five written covers and one trigger check for each assertion, so no proof is vacuous.</td></tr>
             <tr><th scope="row">Tuning mutants</th><td data-label="Recorded">31/36 killed (raw), 31/32 (effective)</td><td data-label="Reading">The gate proves four survivors equivalent to the design. The fifth counts as a gap. It changes <code>RDATA</code> and <code>RRESP</code> only while <code>RVALID</code> is low, when they have no meaning. That was shown by a separate proof.</td></tr>
@@ -452,19 +502,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: lemma-silicon/lemma-gate@v0.6.0</pre>
+      - uses: lemma-silicon/lemma-gate@v0.7.0</pre>
           </div>
           <p class="small text-2">Add a <code>lemma.yaml</code> that names your RTL and assertions (<a href="https://github.com/lemma-silicon/lemma-gate#configuration" rel="noopener">format</a>). The report lands in the job summary.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate on GitHub <span aria-hidden="true">→</span></a>
-            <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/actions/runs/51697930394" rel="noopener">Open the CI run</a>
+            <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/actions/runs/51742984096" rel="noopener">Open the CI run</a>
           </div>
         </div>
         <div class="card" data-reveal>
           <h3>Run identity</h3>
           <ul class="hash-list">
-            <li><span>Commit</span><code>854f04d6f9618ec5523a331c103101c9f01ea6a5</code></li>
-            <li><span>Attestation SHA-256, Linux CI</span><code>c7e3fee9e475f34ac3b2519a43aea3433e60fdbc44ecadd1cd467d57678225fa</code></li>
+            <li><span>Commit</span><code>1689f88ab2c3d3a0beb396d3b50fe1cbe5034431</code></li>
+            <li><span>Attestation SHA-256, Linux CI</span><code>7e507d02dd60e68e60384956288bf4fdf289af8fa433ce4765b67d8ee630891a</code></li>
             <li><span>Held-out bank SHA-256</span><code>f8ec9ed2ea74288397363e47b5263192ed1a9994842e2adbbaf46286134f535a</code></li>
             <li><span>RTL SHA-256 · axil_regs.sv</span><code>3a8ff8ebd22cf187dac39c6932a20c487683d1aa9d4c44d65fb51ad891e7a118</code></li>
           </ul>
@@ -474,59 +524,66 @@ jobs:
     </div>
   </section>
 
-  <section class="section" id="milestones" aria-labelledby="milestones-title">
+  <section class="section" id="standard" aria-labelledby="standard-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">2 · Proof</p>
-        <h2 id="milestones-title">Verified Engineering Milestones</h2>
+        <p class="kicker">How the records are kept</p>
+        <h2 id="standard-title">Four rules for every record</h2>
       </div>
-      <div class="grid grid-3 milestones">
-        <article class="card milestone" data-reveal>
-          <span class="status status--pass">Verified</span>
-          <h3>Bit-exact cloud-to-farm parity on SKY130</h3>
-          <p>All three default runs match the farm run on synthesis netlist SHA-256, and on worst slack to every printed digit.</p>
-          <p><a href="#field-04">Read the record</a></p>
+      <blockquote data-reveal>Gates are commands that can fail. A gate that cannot fail is not a gate.</blockquote>
+      <div class="grid grid-4">
+        <article class="card" data-reveal>
+          <h3>Pinned container digests</h3>
+          <p>Tool images are referenced by digest, so a later run uses the same binaries. A moving tag is not evidence.</p>
         </article>
-        <article class="card milestone" data-reveal>
-          <span class="status status--pass">Verified</span>
-          <h3>Clean L1–L5 layout: <code>aes_sbox_dom</code></h3>
-          <p>DRC, LVS, three-corner timing, IR drop and antenna checks pass on both recipes. A second grading on a Mac gave identical layers.</p>
-          <p><a href="#field-04">Read the record</a></p>
+        <article class="card" data-reveal>
+          <h3>SHA-256 manifests</h3>
+          <p>Inputs and outputs are hashed. Files fetched back from cloud storage are checked against the recorded value.</p>
         </article>
-        <article class="card milestone" data-reveal>
-          <span class="status status--pass">Verified</span>
-          <h3>Functional oracle: 18/18 and 0/18</h3>
-          <p>Verilator with Yosys EQY accepts all 18 reference fixes and rejects all 18 unrepaired defective files.</p>
-          <p><a href="#oracle">Read the record</a></p>
+        <article class="card" data-reveal>
+          <h3>Deterministic replay</h3>
+          <p>Commands and settings are recorded so a result can be run again, and differences are reported.</p>
         </article>
-        <article class="card milestone" data-reveal>
-          <span class="status status--pass">Verified</span>
-          <h3>lemma-gate: 23 of 23 held-out mutants killed</h3>
-          <p>17 assertions proven for unbounded time on the AXI-Lite reference block, with a replayable attestation.</p>
-          <p><a href="#lemma-gate">Read the record</a></p>
-        </article>
-        <article class="card milestone" data-reveal>
-          <span class="status status--pass">Merged</span>
-          <h3>Machdyne upstream RTL fix</h3>
-          <p>A fix contributed to an open hardware project and merged by its maintainer.</p>
-          <p><a href="https://github.com/machdyne/angst/pull/1" rel="noopener">machdyne/angst pull request 1</a></p>
-        </article>
-        <article class="card milestone" data-reveal>
-          <span class="status status--pending">Under review</span>
-          <h3>OpenHW CV32E20 pull request</h3>
-          <p>Formal and mutation methodology work, open for review in the OpenHW repository. It is not merged.</p>
-          <p><a href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">cv32e20-dv pull request 80</a></p>
+        <article class="card" data-reveal>
+          <h3>Equal weight to limits</h3>
+          <p>Verified results and scope boundaries appear side by side. A missing value is shown as not measured, never as zero.</p>
         </article>
       </div>
-      <p class="note mt" data-reveal><strong>Read with the limits.</strong> Two of six SKY130 runs are clean on L1–L5, and none reads <code>PASS_G3</code>. The <a href="#field-04">benchmark record</a> gives both reasons.</p>
-      <p class="small">Third-party projects are named to identify the work. No endorsement is implied.</p>
+    </div>
+  </section>
+
+  <section class="section" id="case-studies" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Clients</p>
+        <h2 id="cases-title">Commercial case studies</h2>
+      </div>
+      <div class="card case-status" data-reveal>
+        <span class="status status--pending">None published yet</span>
+        <p>Public evidence covers open-source RTL only. Commercial client engagements operate under strict NDA; anonymized case studies will follow as Founding Partner audits close.</p>
+        <p><a class="btn" href="/engagements.html#design-partner">See the Founding Partner slots</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section archive-head" id="archive" aria-labelledby="archive-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Earlier research and development</p>
+        <h2 id="archive-title">Engineering Archive</h2>
+        <p>Records from before the Assertion Trust Audit: layout runs on an open process with OpenROAD, a repair oracle, tests of our own models, and our first public sample. None of it is part of the audit. It stays here because the records are public and include what failed. The names FIELD, Gate G3 and Doctrine are our internal labels from that time.</p>
+      </div>
+      <figure class="die die--archive" data-reveal>
+        <div class="die-frame"><img loading="lazy" src="/assets/img/neorv32-layout-800.webp" width="800" height="800" alt="Physical layout of a NEORV32 RISC-V system-on-chip on the SKY130 process"></div>
+        <figcaption>NEORV32 on SKY130, 16,536 cells, timing met at a 10 ns clock. A layout from our OpenROAD flow, drawn from its GDSII file. It is a design file and not fabricated silicon, and this run was not a foundry sign-off. NEORV32 is by Stephan Nolting and contributors, BSD-3-Clause.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section" id="field-04" aria-labelledby="field04-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Record 2A · FIELD-04 · 22 December 2026</p>
+        <p class="kicker">Archive · FIELD-04 · 22 December 2026</p>
         <h2 id="field04-title">SKY130 cloud OpenROAD &amp; Gate G3 physical benchmark</h2>
         <p>A matched evaluation of six runs: three open-source designs, each with the default production recipe and with one candidate recipe proposed by our model-based design-space search. Outcome rules were fixed before the runs.</p>
       </div>
@@ -626,7 +683,7 @@ jobs:
   <section class="section" id="oracle" aria-labelledby="oracle-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Record 2B · Functional oracle</p>
+        <p class="kicker">Archive · Functional oracle</p>
         <h2 id="oracle-title">Dual-engine functional oracle</h2>
         <p>Eighteen cases, each with a reference file and a defective file in which an operator was altered. A candidate fix passes only when the Verilator testbench and Yosys EQY equivalence both pass.</p>
       </div>
@@ -654,39 +711,11 @@ jobs:
     </div>
   </section>
 
-  <section class="section" id="standard" aria-labelledby="standard-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">How the records are kept</p>
-        <h2 id="standard-title">The evidence-first engineering standard</h2>
-      </div>
-      <blockquote data-reveal>Gates are commands that can fail. A gate that cannot fail is not a gate.<cite>Doctrine 3, internal engineering rules</cite></blockquote>
-      <div class="grid grid-4">
-        <article class="card" data-reveal>
-          <h3>Pinned container digests</h3>
-          <p>Tool images are referenced by digest, so a later run uses the same binaries. A moving tag is not evidence.</p>
-        </article>
-        <article class="card" data-reveal>
-          <h3>SHA-256 manifests</h3>
-          <p>Inputs and outputs are hashed. Files fetched back from cloud storage are checked against the recorded value.</p>
-        </article>
-        <article class="card" data-reveal>
-          <h3>Deterministic replay</h3>
-          <p>Commands and settings are recorded so a result can be run again, and differences are reported.</p>
-        </article>
-        <article class="card" data-reveal>
-          <h3>Equal weight to limits</h3>
-          <p>Verified results and scope boundaries appear side by side. A missing value is shown as not measured, never as zero.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="doctrine-6" aria-labelledby="doctrine-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">3 · Doctrine 6</p>
-        <h2 id="doctrine-title">Why Our Gates Rejected 3 AI Models (Doctrine 6)</h2>
+        <p class="kicker">Archive · Model tests</p>
+        <h2 id="doctrine-title">Why our gates rejected three of our own AI models</h2>
         <p>We never ship uncalibrated heuristics. Here is why our gates locked Model 2 and kept Model 3 advisory, and why Model 1 no longer ranks anything. For you, this means a model cannot talk its way past a failing check.</p>
       </div>
 
@@ -725,25 +754,11 @@ jobs:
     </div>
   </section>
 
-  <section class="section" id="case-studies" aria-labelledby="cases-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">4 · Clients</p>
-        <h2 id="cases-title">Commercial Case Studies</h2>
-      </div>
-      <div class="card case-status" data-reveal>
-        <span class="status status--pending">None published yet</span>
-        <p>Public evidence covers open-source RTL only. Commercial client engagements operate under strict NDA; anonymized case studies will be published as Founding Design Partner deliveries close.</p>
-        <p><a class="btn" href="/engagements.html#design-partner">See the Founding Design Partner program</a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="axi-lite" aria-labelledby="axi-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Historical Methodology Archive</p>
-        <h2 id="axi-title">Archived: 8-bit AXI-Lite interconnect sample</h2>
+        <p class="kicker">Archive · First public sample</p>
+        <h2 id="axi-title">8-bit AXI-Lite interconnect sample</h2>
         <p>Our first public sample, kept for its method and superseded by the lemma-gate record above. It covers the AXI-Lite shared interconnect from <a href="https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53" rel="noopener">alexforencich/verilog-axi</a> at commit <code>516bd5d</code>, with an 8-bit formal configuration. Third-party open-source RTL; no endorsement, sponsorship or review by the author is implied. The upstream repository is now deprecated in favour of its successor. The sample stays tied to this commit so that it can be reproduced.</p>
       </div>
 
@@ -788,12 +803,9 @@ jobs:
   <section class="section" aria-labelledby="evidence-cta-title">
     <div class="container">
       <div class="banner">
-        <h2 id="evidence-cta-title">Want this level of evidence for your block?</h2>
-        <p>Start with a non-confidential screen. You approve a written scope before any work begins.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary btn--lg" href="/order.html">Start your order <span aria-hidden="true">→</span></a>
-          <a class="btn btn--lg" href="/engagements.html">Compare the services</a>
-        </div>
+        <h2 id="evidence-cta-title">Want this record for your own block?</h2>
+        <p>One module, $1,500, and $0 if zero non-equivalent surviving faults are found.</p>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/engagements.html#audit-request">Grade One Module</a></div>
       </div>
     </div>
   </section>
@@ -811,17 +823,17 @@ jobs:
   <path fill="url(#lg-foot)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
 </svg>
           <span class="wordmark"><b>Lemma</b> Silicon</span></a>
-          <p>Deterministic verification and open-PDK pre-silicon physical gating for modern silicon.</p>
+          <p>Independent grading of RTL assertions, with proofs and waveforms that you can repeat.</p>
           <p>Dhaka &amp; Global Remote</p>
         </div>
         <div>
           <h2>Site</h2>
           <ul>
-            <li><a href="/engagements.html">Services</a></li>
-            <li><a href="/order.html">Start your order</a></li>
+            <li><a href="/engagements.html">The Audit</a></li>
             <li><a href="/evidence.html">Evidence</a></li>
-            <li><a href="/security.html">Security &amp; BYOC</a></li>
+            <li><a href="/security.html">Security</a></li>
             <li><a href="/about.html">About</a></li>
+            <li><a href="/engagements.html#audit-request">Request an audit</a></li>
             <li><a href="/legal.html">Legal</a></li>
           </ul>
         </div>
@@ -835,21 +847,21 @@ jobs:
         <div>
           <h2>Contact</h2>
           <ul>
-            <li><span class="email-role">Scoping and orders</span><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></li>
-            <li><span class="email-role">Founder, direct correspondence</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
-            <li><span class="email-role">IP security and responsible disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Audits</span><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Founder</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Security and disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-base">
         <span>© 2026 Lemma Silicon</span>
-        <span>No cookies, analytics or tracking scripts. Scoping briefs are built on your device and sent from your own email.</span>
+        <span>No cookies, analytics or tracking scripts. Requests are built on your device and sent from your own email.</span>
       </div>
     </div>
   </footer>
 
   <div class="dock">
-    <a class="btn btn--primary" href="/order.html">Start your order</a>
+    <a class="btn btn--primary" href="/engagements.html#audit-request">Grade One Module</a>
     <span>No RTL needed to start</span>
   </div>
 

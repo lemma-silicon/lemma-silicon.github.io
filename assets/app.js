@@ -242,7 +242,18 @@
     });
   }
 
-  /* ---- Scoping builder ------------------------------------------------ */
+  /* ---- Audit request -------------------------------------------------- */
+
+  /* ?track= in a link. The numbers are those of an older version of this site. */
+  var OFFERS = ["module", "founding", "subsystem", "appliance", "partner", "additional", "custom"];
+  var OLD_TRACKS = { "01": "module", "02": "additional", "03": "additional", "04": "additional", "05": "additional" };
+
+  function requestedOffer() {
+    var found = /[?&]track=([a-z0-9]+)(?:&|$)/.exec(window.location.search);
+    if (/[?&]partner=1(?:&|$)/.test(window.location.search)) return "founding";
+    var name = found && (OLD_TRACKS[found[1]] || found[1]);
+    return OFFERS.indexOf(name) >= 0 ? name : "";
+  }
 
   function initScoping() {
     var form = $("#scoping-form");
@@ -267,15 +278,16 @@
       var rule = "----------------------------------------";
       var notes = value("notes");
       return [
-        "NON-CONFIDENTIAL SCOPING BRIEF",
-        "Lemma Silicon | " + ORDERS_EMAIL,
+        "ASSERTION TRUST AUDIT REQUEST (NON-CONFIDENTIAL)",
+        "To: Lemma Silicon <" + ORDERS_EMAIL + ">",
         rule,
-        "Engagement track : " + trackText(),
-        "Block/interface  : " + (value("block") || "(not specified)"),
-        "RTL language     : " + value("language"),
-        "Approximate size : " + value("size"),
-        "Execution        : " + value("execution"),
-        "Target timeline  : " + value("timeline"),
+        "Service      : " + trackText(),
+        "Module       : " + (value("block") || "(not specified)"),
+        "RTL language : " + value("language"),
+        "Rough size   : " + value("size"),
+        "Assertions   : " + value("origin"),
+        "Runs         : " + value("execution"),
+        "Timeline     : " + value("timeline"),
         "",
         "Notes:",
         notes || "(none)",
@@ -286,8 +298,11 @@
 
     function subject() {
       var block = value("block");
-      var short = trackSelect.value === "custom" ? "Custom scope" : "Track " + trackSelect.value;
-      return "Scoping brief: " + short + (block ? " (" + block.slice(0, 80) + ")" : "");
+      var short = {
+        module: "Single-Module Audit", founding: "Founding Partner slot", subsystem: "Subsystem Audit",
+        appliance: "Verification Appliance", partner: "Partner or CRA evidence", additional: "Additional capability"
+      }[trackSelect.value] || "Not sure yet";
+      return "Audit request: " + short + (block ? " (" + block.slice(0, 80) + ")" : "");
     }
 
     function update() {
@@ -322,15 +337,14 @@
       link.addEventListener("click", function (event) {
         if (!selectTrack(link.getAttribute("data-preselect"))) return;
         event.preventDefault();
-        var target = $("#scoping-builder");
+        var target = $("#audit-request");
         target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
         trackSelect.focus({ preventScroll: true });
-        if (window.history && window.history.pushState) window.history.pushState(null, "", "#scoping-builder");
+        if (window.history && window.history.pushState) window.history.pushState(null, "", "#audit-request");
       });
     });
 
-    var requested = /[?&]track=(0[1-5])(?:&|$)/.exec(window.location.search);
-    if (requested) selectTrack(requested[1]);
+    if (requestedOffer()) selectTrack(requestedOffer());
 
     update();
     /* Browsers may restore form state after DOMContentLoaded. */
@@ -349,37 +363,40 @@
     return "LS-" + day + "-" + Array.prototype.map.call(bytes, function (b) { return alphabet[b % alphabet.length]; }).join("");
   }
 
-  /* Estimator: thirds of the published price bands, and settings of lemma-gate.
+  /* Estimator: the prices of the list on the same page, and settings of lemma-gate.
      Nothing is stored and nothing is sent. */
   function initEstimator() {
     var form = $("#estimator-form");
     if (!form) return;
 
-    // The bands and durations of the pricing table on the same page.
-    var TRACKS = {
-      "01": { fee: [1200, 2500], weeks: [1, 2] },
-      "02": { fee: [2500, 5000], weeks: [2, 4] },
-      "03": { fee: [1500, 3500], weeks: [1, 3] },
-      "04": { fee: [3000, 6000], weeks: [2, 3] },
-      "05": { fee: [1800, 3800], weeks: [1, 2] }
+    /* A subsystem of 3 to 5 blocks is $4,500 to $8,500, in even steps. */
+    var SCOPES = {
+      self: { offer: "", price: "$0", time: "Your own pace", text: "Run lemma-gate init in your project, then lemma-gate check. Neither needs an API key." },
+      module: { offer: "module", price: "$1,500", time: "1–2 weeks", text: "One sealed grade. The fee is $0 if zero non-equivalent surviving faults are found." },
+      founding: { offer: "founding", price: "$600", time: "1–2 weeks", text: "One sealed grade with the same $0 waiver, for an anonymized case study and a private reference. Two slots are open for Q1 2027." },
+      3: { offer: "subsystem", price: "About $4,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
+      4: { offer: "subsystem", price: "About $6,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
+      5: { offer: "subsystem", price: "About $8,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
+      appliance: { offer: "appliance", price: "$750 – $1,500 per month", time: "Monthly review", text: "A version-locked container that your CI runs on every change. We test each tool upgrade before you get it." }
     };
-    var STEP = { s: 0, m: 1, l: 2 };
-    var POSTURE = {
-      s: "Grade every mutant. A sample is not needed at this size.",
-      m: "Grade a stratified sample of up to 60 mutants per split, with 95% Wilson intervals on both kill rates.",
-      l: "Limit mutants to the cone of influence of the ports that matter most, then grade a stratified sample of up to 60 per split with 95% Wilson intervals.",
-      x: "Split the design. Each block gets its own configuration, port list and grade. One flat run of a whole chip is not offered."
+    var SIZES = {
+      s: "Every fault is graded. At this size nothing needs a sample.",
+      m: "Every CWE and temporal fault is graded. The plain operator faults are a sample, and the lower end of its 95% interval has to clear the threshold.",
+      l: "This is above the size that we recommend today. We would first cut the block down to the logic behind its alert, error, lock and privilege outputs, and tell you if it still does not fit."
     };
+    var CLASSES = "  fault_classes: [operator, temporal, cwe_1262, cwe_1280, cwe_1271]\n";
+    var SAMPLED = "  strict_coverage_classes: [temporal, cwe_1262, cwe_1280, cwe_1271]\n" +
+      "  sampling: stratified\n  max_mutants_per_split: 60\n  strict_ci_gate: true\n";
     var YAML = {
-      s: "mutation:\n  sampling: equal\n  max_mutants: 200\n  threshold_basis: effective",
-      m: "mutation:\n  sampling: stratified\n  max_mutants_per_split: 60\n  cone_slicing: true\n  threshold_basis: effective",
-      l: "mutation:\n  coi_targets: [your_protocol_port, your_alert_port]\n  sampling: stratified\n  max_mutants_per_split: 60\n  cone_slicing: true\n  threshold_basis: effective"
+      s: "mutation:\n" + CLASSES + "  max_mutants: 1000",
+      m: "mutation:\n" + CLASSES + SAMPLED + "  cone_slicing: true",
+      l: "mutation:\n" + CLASSES + SAMPLED + "  security_coi: true\n  cone_slicing: true"
     };
     var CI = {
+      airgap: "No network: run_airgapped.sh packs one file. Carry it across and run it with the network off.",
       gitlab: "GitLab CI: use .gitlab-ci.lemma-gate.yml. JUnit shows in merge requests; the SARIF report widget depends on your GitLab tier and version.",
       jenkins: "Jenkins: use Jenkinsfile.lemma-gate. It publishes JUnit and archives the waveform report.",
-      github: "GitHub Actions: use the action lemma-silicon/lemma-gate@v0.6.0.",
-      airgap: "No network: pack the image with run_airgapped.sh, carry one file across, and run it with the network off."
+      github: "GitHub Actions: use the action lemma-silicon/lemma-gate@v0.7.0."
     };
     var FLOW = {
       vcs: "vcs_check.sh",
@@ -387,34 +404,18 @@
       questa: "questa_formal.do",
       jasper: "jasper_check.tcl"
     };
-
-    function dollars(n) { return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-    function hundred(n) { return Math.round(n / 100) * 100; }
+    var order = $("#e-order");
 
     function update() {
+      var scope = SCOPES[form.elements.scope.value];
       var size = form.elements.size.value;
-      var track = form.elements.track.value;
-      var band = TRACKS[track];
-      var third = (band.fee[1] - band.fee[0]) / 3;
-      var weeks = band.weeks;
-      if (size === "x") {
-        $("#e-price").textContent = dollars(band.fee[0]) + " – " + dollars(band.fee[1]) + " per block";
-        $("#e-time").textContent = weeks[0] + "–" + weeks[1] + " weeks per block";
-      } else {
-        var low = band.fee[0] + third * STEP[size];
-        $("#e-price").textContent = dollars(hundred(low)) + " – " + dollars(hundred(low + third));
-        $("#e-time").textContent = size === "s" ? "About " + weeks[0] + (weeks[0] === 1 ? " week" : " weeks")
-          : size === "l" ? "About " + weeks[1] + " weeks" : weeks[0] + "–" + weeks[1] + " weeks";
-      }
+      $("#e-price").textContent = scope.price;
+      $("#e-time").textContent = scope.time;
 
-      var physical = track === "03";
-      var lines = [
-        physical ? "Physical gating covers L1 to L5 on an open PDK. Advanced-node foundry sign-off stays in your own licensed flow." : POSTURE[size]
-      ];
-      if (!physical) lines.push(CI[form.elements.ci.value]);
+      var lines = [scope.text, SIZES[size], CI[form.elements.ci.value]];
       var script = FLOW[form.elements.flow.value];
-      if (script && !physical) {
-        lines.push("Commercial flow: run " + script + " from the validation kit on your own licence. Ready for client-hosted verification; statically dual-parser verified. We have not run this tool.");
+      if (script) {
+        lines.push("Commercial tool: run " + script + " from the validation kit on your own licence. Ready for client-hosted verification; statically dual-parser verified. We have not run this tool.");
       }
       var list = $("#e-posture");
       list.textContent = "";
@@ -423,13 +424,18 @@
         item.textContent = line;
         list.appendChild(item);
       });
-      var yaml = physical ? "" : YAML[size === "x" ? "l" : size];
-      $("#e-yaml").textContent = yaml;
-      $("#e-yaml").hidden = physical;
-      $('[data-copy-from="e-yaml"]').hidden = physical;
-      $("#e-order").href = "/order.html?track=" + track;
+      $("#e-yaml").textContent = YAML[size];
+      order.textContent = scope.offer ? "Use this in my request" : "Get lemma-gate";
+      order.href = scope.offer ? "#audit-request" : "https://github.com/lemma-silicon/lemma-gate#grade-your-own-assertions";
+      order.setAttribute("data-offer", scope.offer);
     }
 
+    order.addEventListener("click", function () {
+      var select = $("#f-track");
+      if (!select || !order.getAttribute("data-offer")) return;
+      select.value = order.getAttribute("data-offer");
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     form.addEventListener("submit", function (event) { event.preventDefault(); });
@@ -444,7 +450,6 @@
     var preview = $("#o-preview");
     var mailLink = $("#o-mail");
     var copyButton = $("#o-copy");
-    var partner = $("#o-partner");
 
     function value(name) {
       var field = form.elements[name];
@@ -456,14 +461,13 @@
         "NON-CONFIDENTIAL SCOPING BRIEF " + reference,
         "To: Lemma Silicon <" + ORDERS_EMAIL + ">",
         "",
-        "Service            : " + (value("service") || "Not sure yet: please recommend a track"),
+        "Service            : " + (value("service") || "Not sure yet: please advise"),
         "Block or interface : " + (value("block") || "(not specified)"),
         "RTL language       : " + value("language"),
         "Approximate size   : " + value("size"),
         "Execution          : " + value("execution"),
         "Timeline           : " + value("timeline")
       ];
-      if (partner && partner.checked) lines.push("Design partner     : Yes, I am applying for a Founding Design Partner slot");
       lines.push(
         "",
         "Goal and notes:",
@@ -483,7 +487,7 @@
       var track = chosen && chosen.getAttribute("data-track");
       var who = value("company") || value("contact");
       return "Scoping brief " + reference + " | " +
-        (track && track !== "custom" ? "Track " + track : "Track to be advised") +
+        (track && track !== "custom" ? value("service") : "Service to be advised") +
         (who ? " | " + who.slice(0, 60) : "");
     }
 
@@ -509,12 +513,10 @@
       });
     }
 
-    var requested = /[?&]track=(0[1-5]|custom)(?:&|$)/.exec(window.location.search);
-    if (requested) {
-      var radio = $('input[data-track="' + requested[1] + '"]', form);
+    if (requestedOffer()) {
+      var radio = $('input[data-track="' + requestedOffer() + '"]', form);
       if (radio) radio.checked = true;
     }
-    if (partner && /[?&]partner=1(?:&|$)/.test(window.location.search)) partner.checked = true;
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
