@@ -18,7 +18,7 @@ An inquiry therefore arrives only when the visitor sends the email.
 
 ## Benchmark records and demos
 
-The blocks between the `ZERO_…`, `CLEAN_ROOM_…` and `OPENTITAN_…` comments in `evidence.html` and `index.html` are written by a script, from the attestations in `~/dev/lemma-gate/benchmarks/`. It also copies the `report.html` of two benchmarks to `demos/`:
+The blocks between the `…_SLOT` and `PROOF_STRIP` comments in `evidence.html` and `index.html` are written by a script, from the attestations in `~/dev/lemma-gate/benchmarks/`. It also copies the `report.html` and `executive_triage.html` of the benchmarks to `demos/`:
 
 ```sh
 python3 scripts/update_opentitan_evidence.py

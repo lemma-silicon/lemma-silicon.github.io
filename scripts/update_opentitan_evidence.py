@@ -24,6 +24,10 @@ The report.html of a benchmark is copied to demos/, after a check that it shows 
 attestation and loads nothing from elsewhere. So is strict/executive_triage.html, the two-page
 report of a second grade: the sealed suite, unchanged, on every security and temporal fault.
 That grade is refused if one of its inputs is not an input of the sealed one.
+
+upstream_suite_* and multiclock_* have slots of their own. No model wrote those suites blind, so
+there is no registration. Every input must be pinned by manifest.json or lie in the benchmark folder,
+and in the grade of an upstream suite only lemma.yaml may be ours.
 Standard library only.
 """
 import argparse
@@ -40,7 +44,7 @@ DIGEST = "attestation_sha256"
 BENCHMARKS = pathlib.Path.home() / "dev" / "lemma-gate" / "benchmarks"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v0.7.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v0.8.0"  # the tag that the links go to; it holds every record on these pages
 DEMOS = {
     "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",
     "opentitan_rv_timer": "opentitan-rv-timer-report.html",
@@ -54,6 +58,13 @@ KIND = {
     "opentitan_rv_timer": "A timer peripheral",
     "opentitan_xbar_main": "The main crossbar of the Earlgrey chip, 4 hosts and 31 devices",
 }
+UPSTREAM = "upstream_suite_alert_handler_esc_timer"
+CLOCKS = "multiclock_cdc_fifo_gray"
+AUDITS = {  # benchmark: (interactive report, two-page report) in demos/
+    UPSTREAM: ("opentitan-esc-timer-upstream-report.html", "opentitan-esc-timer-upstream-executive.html"),
+    CLOCKS: ("pulp-cdc-fifo-gray-report.html", "pulp-cdc-fifo-gray-executive.html"),
+}
+ASSURANCE = "assertion_assurance_record"
 TELEMETRY = "telemetry"  # memory and times of one run, so it is in no digest
 CLASSES = {
     "operator": "Operator",
@@ -681,7 +692,7 @@ def proof_card(name, data, origin, ci, strict):
     proven = len(data["stages"]["soundness"]["assertions"])
     scale = strict["data"]["design_scale"]
     killed, total = caught(strict["data"])
-    second = (f"Graded once more with {RELEASE}, on every generated CWE and temporal fault: {killed} of the {total} that count were caught. A fault that is proven to change no output does not count."
+    second = (f"Graded once more with v{strict['data']['tools']['lemma-gate']}, on every generated CWE and temporal fault: {killed} of the {total} that count were caught. A fault that is proven to change no output does not count."
               + ("" if strict["data"]["verdict"] == "PASS" else f" <strong>The verdict of that stricter grade is {escape(strict['data']['verdict'])}</strong>, and the report says why."))
     anchor = "subsystem" if "design_scale" in data else "clean-room"
     limits = beside_the_pass(data).strip() if "design_scale" in data else ""
@@ -695,11 +706,203 @@ def proof_card(name, data, origin, ci, strict):
 """
 
 
-def proof_strip(cards):
+def proof_strip(cards, audits):
     return f"""      <div class="grid grid-2">
-{"".join(proof_card(*card) for card in cards)}      </div>
-      <p class="small text-2 mt" data-reveal>These are held-out faults: they were chosen and locked by hash before the assertions were written, and graded once. The threshold is 85% on the effective rate, set before the run. OpenTitan is public, so the model may have seen this RTL in training. OpenTitan is a third-party project, and no endorsement is implied.</p>
+{upstream_card(audits[UPSTREAM])}{"".join(proof_card(*card) for card in cards)}{clocks_card(audits[CLOCKS])}      </div>
+      <p class="small text-2 mt" data-reveal>On <code>rv_timer</code> and <code>xbar_main</code>, a model wrote the assertions. The faults shown are held-out ones: they were chosen and locked by hash before the assertions were written, and graded once, against a threshold of 85% that was set before the run. OpenTitan is public, so the model may have seen that RTL in training. On the other two blocks, every fault that can be graded was graded, against the default threshold of 90%. OpenTitan and pulp-platform are third-party projects, and no endorsement is implied.</p>
 """
+
+
+def audit(folder):
+    """A benchmark whose suite was not written blind: an upstream suite, or a checker of ours."""
+    data = load(folder / "attestation.json")
+    ci = linux(folder, data)
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    pinned = {f"{source['folder']}/{name}": value for source in manifest["sources"]
+              for name, value in source["files_sha256"].items()}
+    ours = []
+    for name, value in data["source"]["files_sha256"].items():
+        if name in pinned:
+            if pinned[name] != value:
+                raise Refused(f"{folder.name}: {name} is not the file that manifest.json pins")
+        elif hashlib.sha256((folder / name).read_bytes()).hexdigest() != value:
+            raise Refused(f"{folder.name}: {name} is not the file in the benchmark folder")
+        else:
+            ours.append(name)
+    if folder.name == UPSTREAM and not any(
+            (row["line"], row["original"], row["replacement"], row.get("class")) == (141, "1'b0", "1'b1", "SURVIVED_REAL")
+            for split in ("tuning", "held_out") for row in data["stages"]["mutation"][split]["mutants"]):
+        raise Refused(f"{folder.name}: the example at line 141 is not in the record")  # the text of both pages names it
+    if folder.name == UPSTREAM and ours != ["lemma.yaml"]:
+        raise Refused(f"{folder.name}: a file of ours is in the grade of the upstream suite: {ours}")
+    pages = []
+    for file, both in (("report.html", True), ("executive_triage.html", False)):
+        page = (folder / file).read_text(encoding="utf-8")
+        if data[DIGEST] not in page or (both and ci[DIGEST] not in page):
+            raise Refused(f"{folder.name}: {file} is not about this attestation")
+        if "://" in page.replace("https://lemmasilicon.dev", ""):
+            raise Refused(f"{folder.name}: {file} names an address outside the page")
+        pages.append(page)
+    mutation = data["stages"]["mutation"]
+    total = {key: sum(mutation[split][key] for split in ("tuning", "held_out"))
+             for key in ("total", "killed", "proven_equivalent", "survived_real", "equiv_undecided")}
+    if mutation["generated"] != total["total"] + sum(len(mutation[k]) for k in ("stillborn", "inactive", "duplicates")):
+        raise Refused(f"{folder.name}: not every fault was graded")
+    return {"name": folder.name, "data": data, "ci": ci, "sources": manifest["sources"], "pages": pages, "total": total}
+
+
+def all_rates(total):
+    """Both kill rates over every fault that can be graded. Nothing is sampled, so there is no interval."""
+    cells = ""
+    for title, base, note in (("Raw kill rate", total["total"], "every survivor counts"),
+                              ("Effective kill rate", total["total"] - total["proven_equivalent"], "without proven equivalent faults")):
+        cells += (f"<div><dt>{title}</dt><dd><b>{total['killed'] / base:.1%}</b>{total['killed']} of {base} faults, {note}<br>"
+                  "Every fault, not a sample</dd></div>")
+    return f'<dl class="rates">{cells}</dl>'
+
+
+def weak(record):
+    """(assertions that notice nothing, audited ones, assertions with a dead clause, limiting assumptions, all)."""
+    rows = [row for row in record["assertions"] if not row.get("library")]
+    dead = {(row["file"], row["assertion"]) for row in record["clauses"]["dead"]}
+    limiting = sum(bool(a["hides"] or a["fixes_inputs"]) for a in record["assumptions"])
+    return sum(row["zero_kill"] for row in rows), len(rows), len(dead), limiting, len(record["assumptions"])
+
+
+def verdict_chip(data, words="Gate verdict"):
+    return f'<span class="status status--{"pass" if data["verdict"] == "PASS" else "fail"}">{words}: {escape(data["verdict"])}</span>'
+
+
+def upstream_card(found):
+    data, total = found["data"], found["total"]
+    read = data["suite"]
+    idle, audited, dead, _, _ = weak(data[ASSURANCE])
+    full, pages = AUDITS[UPSTREAM]
+    return f"""        <article class="card proof" data-reveal>
+          {verdict_chip(data)}
+          <div><h3>OpenTitan <code>{escape(data["top"])}</code></h3><p class="small">The suite of its own authors. {read["assertions_checked"]} of {read["assertions_written"]} assertions checked, all proven. We wrote none, and no model did.</p></div>
+          {all_rates(total)}
+          <p class="small"><strong>Every assertion passes, and {total["survived_real"]} faults escape.</strong> One of them leaves all four escalation signals on all the time. {idle} of {audited} assertions notice no fault at all, and {dead} have a clause that does nothing. The faults are planted, and no bug in OpenTitan is claimed.</p>
+          <div class="btn-row"><a class="btn" href="/demos/{pages}">2-page report</a> <a class="card-link" href="/demos/{full}">Interactive waveforms</a> <a class="card-link" href="/evidence.html#upstream-suite">Record and limits</a></div>
+        </article>
+"""
+
+
+def clocks_card(found):
+    data, total = found["data"], found["total"]
+    full, pages = AUDITS[CLOCKS]
+    return f"""        <article class="card proof" data-reveal>
+          {verdict_chip(data)}
+          <div><h3>pulp-platform <code>{escape(data["top"])}</code></h3><p class="small">A FIFO between two unrelated clocks. {len(data["stages"]["soundness"]["assertions"])} assertions of our own checker, all proven for every ratio of the clocks.</p></div>
+          {all_rates(total)}
+          <p class="small">{total["survived_real"]} faults escape, and the held-out half is below the threshold. One of them is a synchronizer with one stage less. It still follows the protocol, so finding it is the work of a structural CDC check.</p>
+          <div class="btn-row"><a class="btn" href="/demos/{pages}">2-page report</a> <a class="card-link" href="/demos/{full}">Interactive waveforms</a> <a class="card-link" href="/evidence.html#multiclock">Record and limits</a></div>
+        </article>
+"""
+
+
+def two_columns(caption, rows, heads=("Check", "Recorded")):
+    body = "\n".join(f'            <tr><th scope="row">{k}</th>' + "".join(
+        f'<td data-label="{head}">{cell}</td>' for head, cell in zip(heads[1:], cells, strict=True)) + "</tr>" for k, *cells in rows)
+    head = "".join(f'<th scope="col">{h}</th>' for h in heads)
+    return f"""      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack">
+          <caption>{caption}</caption>
+          <thead><tr>{head}</tr></thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>
+"""
+
+
+def coded(text):
+    """Text of the record. What stands between backticks is code."""
+    return re.sub(r"`([^`<]+)`", r"<code>\1</code>", escape(text))
+
+
+def grade_rows(found):
+    data, total = found["data"], found["total"]
+    mutation = data["stages"]["mutation"]
+    idle, audited, dead, limiting, made = weak(data[ASSURANCE])
+    clauses = data[ASSURANCE]["clauses"]
+    base = total["total"] - total["proven_equivalent"]
+    left_out = [f"{len(mutation[key])} {words}" for key, words in (
+        ("inactive", "in a branch that this configuration does not build, or without effect on the netlist"),
+        ("stillborn", "did not elaborate"), ("duplicates", "the same circuit as another")) if mutation[key]]
+    return [
+        ("Faults made", f"{mutation['generated']}: {total['total']} graded, {', '.join(left_out)}"),
+        ("Noticed", f"{total['killed']} of {total['total']} raw ({total['killed'] / total['total']:.2%}), {total['killed']} of {base} effective ({total['killed'] / base:.2%})"),
+        ("Not noticed", f"{total['survived_real']} real, {total['proven_equivalent']} proven equivalent, {total['equiv_undecided']} undecided"),
+        ("Threshold", f"{mutation['held_out']['threshold']:.0%} on the {mutation['threshold_basis']} rate, in each half. The halves are at "
+                      f"{mutation['tuning']['effective_kill_rate']:.2%} and {mutation['held_out']['effective_kill_rate']:.2%}"),
+        ("Assertions that notice no fault", f"{idle} of {audited}"),
+        ("Assertions with a dead clause", f"{dead} of {audited}; {len(clauses['dead'])} of {clauses['checked']} clauses"),
+        ("Assumptions that hide a case", f"{limiting} of {made}"),
+        ("Bound for the grade", f"{data['settings']['depth']} steps. The proofs have no bound"),
+    ]
+
+
+def identity(found):
+    data, ci = found["data"], found["ci"]
+    rows = [("Attestation SHA-256, x64 Linux CI", ci[DIGEST]), ("Attestation SHA-256, macOS", data[DIGEST]),
+            ("Cross-host SHA-256, the same for both", cross_host_digest(data)), ("Container base image", ci["container"]["base_image"])]
+    rows += [(f"Commit of {source['repository'].removeprefix('https://github.com/')}", source["commit"]) for source in found["sources"]]
+    items = "\n".join(f"          <li><span>{escape(k)}</span><code>{escape(v)}</code></li>" for k, v in rows)
+    return f"""      <div class="card mt">
+        <h3>Run identity</h3>
+        <ul class="hash-list">
+{items}
+        </ul>
+        <p class="small text-2 mt">CI repeats the grade on x64 Linux on every change, and must meet the recorded file byte for byte.</p>
+      </div>
+"""
+
+
+def audit_buttons(name):
+    full, pages = AUDITS[name]
+    return (f'<div class="btn-row"><a class="btn btn--primary" href="/demos/{pages}">Open the 2-page report <span aria-hidden="true">→</span></a> '
+            f'<a class="btn" href="/demos/{full}">Interactive waveforms</a> <a class="btn" href="{REPOSITORY}/tree/{RELEASE}/benchmarks/{name}" rel="noopener">Open the full record</a> '
+            f'<a class="btn" href="{REPOSITORY}/blob/{RELEASE}/benchmarks/{name}/METHODOLOGY.md" rel="noopener">Read the methodology</a></div>')
+
+
+def upstream_block(found):
+    data, total = found["data"], found["total"]
+    read, record = data["suite"], data[ASSURANCE]
+    aside = " and ".join(f"<code>{escape(row['name'])}</code>" for row in read["set_aside"])
+    kinds = {"zero_kill": "Notices no fault", "dead_clause": "Dead clause", "over_constraint": "Hides a case",
+             "never_triggered": "Never triggered", "reset_only": "True in reset only"}
+    findings = [(f"<code>{escape(f['name'])}</code>", kinds[f["kind"]], coded(f["text"])) for f in record["findings"]]
+    rows = [("Assertions in the upstream suite", f"{read['assertions_written']} in this configuration, {read['assertions_checked']} checked, {len(read['set_aside'])} set aside"),
+            ("Unbounded proof", f"{read['assertions_checked']} of {read['assertions_checked']} checked assertions"), *grade_rows(found)]
+    return f"""      <div class="card mt">
+        {verdict_chip(data)}
+        <h3>{read["assertions_checked"]} upstream assertions pass. {total["survived_real"]} faults escape them.</h3>
+        <p>One command made this record, <code>lemma-gate mirror</code>, on unmodified files of OpenTitan. No assertion was written for it, by a person or by a model.</p>
+        <p><strong>The clearest example.</strong> At line 141, the default of the error flag <code>fsm_error</code> becomes 1. Then all four escalation signals are always on. The assertions that forbid this make an exception when that flag is set, so they read the broken flag and excuse the broken outputs. All {read["assertions_checked"]} pass.</p>
+        <p><strong>Limits.</strong> This is one block and its own suite. OpenTitan also has simulation and larger formal testbenches, which may notice many of these faults. {aside} need a commercial tool and are not in the grade. The two assumptions that hide cases are there on purpose. No bug in OpenTitan is claimed.</p>
+        {audit_buttons(UPSTREAM)}
+      </div>
+{two_columns(f"The upstream suite of {escape(data['top'])}, graded by lemma-gate v{escape(data['tools']['lemma-gate'])}", rows)}{two_columns("What the audit says about the assertions that pass. A dead clause is no error: it says that the assertion holds without it.", findings, ("Name", "Finding", "What was seen"))}{identity(found)}"""
+
+
+def clocks_block(found):
+    data, total = found["data"], found["total"]
+    survivors = [(f"<code>{escape(row['file'].rsplit('/', 1)[-1])}:{row['line']}</code>", f"<code>{escape(row['original'])}</code> to <code>{escape(row['replacement'])}</code>")
+                 for split in ("tuning", "held_out") for row in data["stages"]["mutation"][split]["mutants"] if row.get("class") == "SURVIVED_REAL"]
+    proven = len(data["stages"]["soundness"]["assertions"])
+    rows = [("Clocks", "2, unrelated. Each may rise at any step, alone or with the other, or stop"),
+            ("Resets", "2, asynchronous. Each is released at any time"),
+            ("Assertions, unbounded proof", f"{proven} of {proven}"), *grade_rows(found)]
+    return f"""      <div class="card mt">
+        {verdict_chip(data)}
+        <h3>{proven} assertions hold for every ratio of the two clocks. {total["survived_real"]} faults escape them.</h3>
+        <p>The FIFO <code>{escape(data["top"])}</code> of pulp-platform is unmodified. The checker is ours and was written with the RTL in sight, because upstream has none for this block. We changed neither the checker nor the threshold after the result was known, so the verdict stays as it is.</p>
+        <p><strong>Limits.</strong> Metastability is not modelled, and nothing here checks the structure or the timing of a crossing. A synchronizer with one stage less escapes for that reason. The proofs hold for a FIFO of two items, 2 bits wide.</p>
+        {audit_buttons(CLOCKS)}
+      </div>
+{two_columns(f"{escape(data['top'])} with two clocks, graded by lemma-gate v{escape(data['tools']['lemma-gate'])}", rows)}{two_columns("The faults that escape. The methodology says why for each.", survivors, ("Place", "Fault"))}{identity(found)}"""
 
 
 def executive_card(name, data, origin, ci, strict):
@@ -791,6 +994,9 @@ def main():
             if second := strict_grade(folder, data):
                 strict[name] = second
                 demos[args.site / "demos" / EXECUTIVE[name]] = second["page"]
+        audits = {name: audit(args.benchmarks / name) for name in AUDITS}
+        for name, found in audits.items():
+            demos.update(zip((args.site / "demos" / file for file in AUDITS[name]), found["pages"], strict=True))
         if missing := set(EXECUTIVE) - set(strict):
             raise Refused(f"no strict grade for {', '.join(sorted(missing))}")
         if args.values:
@@ -804,10 +1010,11 @@ def main():
         cards = [(*run, strict[run[0]]) for run in (*registered, *large)]
         for file, slots in (
             ("evidence.html", (("EXECUTIVE_SLOT", "".join(executive_card(*card) for card in cards)),
+                               ("UPSTREAM_SLOT", upstream_block(audits[UPSTREAM])), ("MULTICLOCK_SLOT", clocks_block(audits[CLOCKS])),
                                *((name, "".join(block(*run) for run in chosen)) for name, block, chosen in (
                                    ("SUBSYSTEM_SLOT", render_clean, large), ("ZERO_SLOT", render_clean, own),
                                    ("CLEAN_ROOM_SLOT", render_clean, registered), ("OPENTITAN_SLOT", render, others))))),
-            ("index.html", (("PROOF_STRIP", proof_strip(cards)),)),
+            ("index.html", (("PROOF_STRIP", proof_strip(cards, audits)),)),
         ):
             path = args.site / file
             page = updated = path.read_text(encoding="utf-8")
@@ -830,7 +1037,7 @@ def main():
     (args.site / "demos").mkdir(exist_ok=True)
     for path, _, updated in pages:
         path.write_text(updated, encoding="utf-8")
-    for name, data, *_ in runs:
+    for name, data in [*((name, data) for name, data, *_ in runs), *((name, a["data"]) for name, a in audits.items())]:
         print(f"{name}: {data['verdict']} {data[DIGEST]}")
     return 0
 

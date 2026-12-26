@@ -245,7 +245,7 @@
   /* ---- Audit request -------------------------------------------------- */
 
   /* ?track= in a link. The numbers are those of an older version of this site. */
-  var OFFERS = ["module", "founding", "subsystem", "appliance", "partner", "additional", "custom"];
+  var OFFERS = ["module", "founding", "subsystem", "appliance", "enterprise", "partner", "additional", "custom"];
   var OLD_TRACKS = { "01": "module", "02": "additional", "03": "additional", "04": "additional", "05": "additional" };
 
   function requestedOffer() {
@@ -300,7 +300,7 @@
       var block = value("block");
       var short = {
         module: "Single-Module Audit", founding: "Founding Partner slot", subsystem: "Subsystem Audit",
-        appliance: "Verification Appliance", partner: "Partner or CRA evidence", additional: "Additional capability"
+        appliance: "Verification Appliance", enterprise: "Enterprise appliance program", partner: "Partner or CRA evidence", additional: "Additional capability"
       }[trackSelect.value] || "Not sure yet";
       return "Audit request: " + short + (block ? " (" + block.slice(0, 80) + ")" : "");
     }
@@ -371,13 +371,14 @@
 
     /* A subsystem of 3 to 5 blocks is $4,500 to $8,500, in even steps. */
     var SCOPES = {
-      self: { offer: "", price: "$0", time: "Your own pace", text: "Run lemma-gate init in your project, then lemma-gate check. Neither needs an API key." },
+      self: { offer: "", price: "$0", time: "Your own pace", text: "Run lemma-gate mirror on your RTL and your assertions. It needs no API key." },
       module: { offer: "module", price: "$1,500", time: "1–2 weeks", text: "One sealed grade. The fee is $0 if zero non-equivalent surviving faults are found." },
       founding: { offer: "founding", price: "$600", time: "1–2 weeks", text: "One sealed grade with the same $0 waiver, for an anonymized case study and a private reference. Two slots are open for Q1 2027." },
       3: { offer: "subsystem", price: "About $4,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
       4: { offer: "subsystem", price: "About $6,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
       5: { offer: "subsystem", price: "About $8,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
-      appliance: { offer: "appliance", price: "$750 – $1,500 per month", time: "Monthly review", text: "A version-locked container that your CI runs on every change. We test each tool upgrade before you get it." }
+      appliance: { offer: "appliance", price: "$750 – $1,500 per month", time: "Monthly review", text: "A version-locked container that your CI runs on every change. We test each tool upgrade before you get it." },
+      enterprise: { offer: "enterprise", price: "$18,000 – $30,000 per year", time: "Annual agreement", text: "The appliance for several projects or sites. Projects, reviews and audits by us are fixed in the agreement." }
     };
     var SIZES = {
       s: "Every fault is graded. At this size nothing needs a sample.",
@@ -396,7 +397,7 @@
       airgap: "No network: run_airgapped.sh packs one file. Carry it across and run it with the network off.",
       gitlab: "GitLab CI: use .gitlab-ci.lemma-gate.yml. JUnit shows in merge requests; the SARIF report widget depends on your GitLab tier and version.",
       jenkins: "Jenkins: use Jenkinsfile.lemma-gate. It publishes JUnit and archives the waveform report.",
-      github: "GitHub Actions: use the action lemma-silicon/lemma-gate@v0.7.0."
+      github: "GitHub Actions: use the action lemma-silicon/lemma-gate@v0.8.0."
     };
     var FLOW = {
       vcs: "vcs_check.sh",

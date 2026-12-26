@@ -120,10 +120,10 @@
           <h3>Background</h3>
           <p>B.Sc. engineering student at BUET, the Bangladesh University of Engineering and Technology, building formal and mutation verification infrastructure. There is no list of tape-outs or past employers here. There is public work that runs on your machine, so judge that.</p>
           <ul class="record-list">
-            <li><span class="status status--pass">Released</span> <strong>lemma-gate:</strong> an open-source gate that grades SystemVerilog assertions, now v0.7.0, with 594 tests of its own passing in CI. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Source</a> and <a href="/evidence.html#lemma-gate">record</a></li>
+            <li><span class="status status--pass">Released</span> <strong>lemma-gate:</strong> an open-source gate that grades SystemVerilog assertions, now v0.8.0, with 715 tests of its own passing in CI. <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Source</a> and <a href="/evidence.html#lemma-gate">record</a></li>
             <li><span class="status status--pass">Merged</span> <strong>Machdyne open hardware:</strong> an RTL fix for a health-test leak in a hardware random number generator, merged by the maintainer. <a href="https://github.com/machdyne/angst/pull/1" rel="noopener">Pull request</a></li>
             <li><span class="status status--pending">Open for review</span> <strong>OpenHW CV32E20:</strong> bind-based formal checks for the decoder and CSRs. It is not merged yet. <a href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">Pull request</a></li>
-            <li><span class="status status--pass">Published</span> <strong>OpenTitan benchmarks:</strong> graded assertion suites for <code>rv_timer</code> and <code>xbar_main</code>, with every input, hash and miss. <a href="/evidence.html">Records</a></li>
+            <li><span class="status status--pass">Published</span> <strong>OpenTitan benchmarks:</strong> graded assertion suites for <code>rv_timer</code> and <code>xbar_main</code>, and a grade of the upstream suite of <code>alert_handler_esc_timer</code>, with every input, hash and miss. <a href="/evidence.html">Records</a></li>
           </ul>
           <p class="small">Contributions are independent. No endorsement by any project, maintainer or institution is implied.</p>
         </div>
@@ -136,7 +136,7 @@
       <div class="section-head" data-reveal>
         <p class="kicker">Limits, stated first</p>
         <h2 id="boundaries-title">What this is good for today</h2>
-        <p>Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells (single-clock / bounded multi-cycle); multi-clock CDC and full-SoC UVM remain inside your commercial flow.</p>
+        <p>Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells, with one clock or with a dual-clock crossing inside. For a crossing we prove and grade its protocol. Its structure, metastability and timing stay with your CDC tool, and full-SoC UVM and sign-off stay in your commercial flow.</p>
       </div>
       <div class="grid grid-3">
         <article class="card commit" data-reveal><h3>Two audits at a time</h3><p>That is the limit of one engineer. When both slots are taken, we say so and give you a date.</p></article>

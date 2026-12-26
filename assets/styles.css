@@ -1311,8 +1311,7 @@ html:not(.js) [data-print] { display: none; }
 .crosses li::before { content: "\2013"; color: var(--amber-text); }
 
 .ladder { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-.rung { grid-column: span 2; display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
-.rung:nth-child(1), .rung:nth-child(2) { grid-column: span 3; }
+.rung { grid-column: span 3; display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
 .rung--main { border-color: var(--accent); background: linear-gradient(160deg, var(--accent-soft), transparent 60%), var(--surface); }
 .rung .svc-badge { align-self: flex-start; margin-bottom: 14px; }
 .rung-price { margin: 0 0 10px; font: 800 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--font-head); }
@@ -1341,7 +1340,7 @@ html:not(.js) [data-print] { display: none; }
 }
 @media (max-width: 959px) {
   .ladder { grid-template-columns: minmax(0, 1fr); }
-  .rung, .rung:nth-child(1), .rung:nth-child(2) { grid-column: auto; }
+  .rung { grid-column: auto; }
   .rung--main { order: -1; }
   .offer { grid-template-columns: minmax(0, 1fr); }
 }

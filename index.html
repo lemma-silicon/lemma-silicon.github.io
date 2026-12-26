@@ -139,11 +139,18 @@
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="kicker">The proof</p>
-        <h2 id="proof-title">Two public blocks that you can check yourself.</h2>
-        <p>Unmodified OpenTitan RTL. The assertions were written by an AI model from the public documents, and the faults below were kept from it until the one final grade.</p>
+        <h2 id="proof-title">Your assertions pass. Here is what escaped.</h2>
+        <p>Four public blocks that you can check yourself, all with unmodified RTL. The first is graded with the suite of its own authors. An AI model wrote the assertions for the next two, and the last one has two unrelated clocks.</p>
       </div>
       <!-- PROOF_STRIP: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
       <div class="grid grid-2">
+        <article class="card proof" data-reveal>
+          <span class="status status--fail">Gate verdict: FAIL</span>
+          <div><h3>OpenTitan <code>alert_handler_esc_timer</code></h3><p class="small">The suite of its own authors. 38 of 40 assertions checked, all proven. We wrote none, and no model did.</p></div>
+          <dl class="rates"><div><dt>Raw kill rate</dt><dd><b>55.1%</b>59 of 107 faults, every survivor counts<br>Every fault, not a sample</dd></div><div><dt>Effective kill rate</dt><dd><b>62.1%</b>59 of 95 faults, without proven equivalent faults<br>Every fault, not a sample</dd></div></dl>
+          <p class="small"><strong>Every assertion passes, and 36 faults escape.</strong> One of them leaves all four escalation signals on all the time. 5 of 28 assertions notice no fault at all, and 8 have a clause that does nothing. The faults are planted, and no bug in OpenTitan is claimed.</p>
+          <div class="btn-row"><a class="btn" href="/demos/opentitan-esc-timer-upstream-executive.html">2-page report</a> <a class="card-link" href="/demos/opentitan-esc-timer-upstream-report.html">Interactive waveforms</a> <a class="card-link" href="/evidence.html#upstream-suite">Record and limits</a></div>
+        </article>
         <article class="card proof" data-reveal>
           <span class="status status--pass">Gate verdict: PASS</span>
           <div><h3>OpenTitan <code>rv_timer</code></h3><p class="small">A timer peripheral. 405 word-level cells, 88 assertions, all proven.</p></div>
@@ -158,9 +165,36 @@
           <p class="small"><strong>On the raw rate the verdict would be FAIL:</strong> 50/60 (83.33%) of the held-out faults is below 85%. The effective rate was registered as the basis before the run. The 95% interval of the effective held-out rate starts at 84.6%, so the sample does not show that the rate over all faults is above 85%. Graded once more with v0.7.0, on every generated CWE and temporal fault: 67 of the 73 that count were caught. A fault that is proven to change no output does not count.</p>
           <div class="btn-row"><a class="btn" href="/demos/opentitan-xbar-main-executive.html">2-page report</a> <a class="card-link" href="/demos/opentitan-xbar-main-report.html">Interactive waveforms</a> <a class="card-link" href="/evidence.html#subsystem">Record and limits</a></div>
         </article>
+        <article class="card proof" data-reveal>
+          <span class="status status--fail">Gate verdict: FAIL</span>
+          <div><h3>pulp-platform <code>cc_cdc_fifo_gray</code></h3><p class="small">A FIFO between two unrelated clocks. 9 assertions of our own checker, all proven for every ratio of the clocks.</p></div>
+          <dl class="rates"><div><dt>Raw kill rate</dt><dd><b>84.4%</b>38 of 45 faults, every survivor counts<br>Every fault, not a sample</dd></div><div><dt>Effective kill rate</dt><dd><b>90.5%</b>38 of 42 faults, without proven equivalent faults<br>Every fault, not a sample</dd></div></dl>
+          <p class="small">4 faults escape, and the held-out half is below the threshold. One of them is a synchronizer with one stage less. It still follows the protocol, so finding it is the work of a structural CDC check.</p>
+          <div class="btn-row"><a class="btn" href="/demos/pulp-cdc-fifo-gray-executive.html">2-page report</a> <a class="card-link" href="/demos/pulp-cdc-fifo-gray-report.html">Interactive waveforms</a> <a class="card-link" href="/evidence.html#multiclock">Record and limits</a></div>
+        </article>
       </div>
-      <p class="small text-2 mt" data-reveal>These are held-out faults: they were chosen and locked by hash before the assertions were written, and graded once. The threshold is 85% on the effective rate, set before the run. OpenTitan is public, so the model may have seen this RTL in training. OpenTitan is a third-party project, and no endorsement is implied.</p>
+      <p class="small text-2 mt" data-reveal>On <code>rv_timer</code> and <code>xbar_main</code>, a model wrote the assertions. The faults shown are held-out ones: they were chosen and locked by hash before the assertions were written, and graded once, against a threshold of 85% that was set before the run. OpenTitan is public, so the model may have seen that RTL in training. On the other two blocks, every fault that can be graded was graded, against the default threshold of 90%. OpenTitan and pulp-platform are third-party projects, and no endorsement is implied.</p>
       <!-- /PROOF_STRIP -->
+    </div>
+  </section>
+
+  <section class="section" id="mirror" aria-labelledby="mirror-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">New in lemma-gate v0.8.0</p>
+        <h2 id="mirror-title">Grade the assertions that you already have, with one command.</h2>
+        <p>It writes no assertion, changes no file of yours and calls no language model. OpenTitan’s escalation timer, with 38 assertions and every one of its 265 faults, took about 4 minutes on a laptop. A larger block takes longer.</p>
+      </div>
+      <div class="snippet" data-reveal>
+        <div class="snippet-head"><span>Python 3.12 and OSS CAD Suite</span><button class="btn btn--sm" type="button" data-copy-from="mirror-sh"><span data-copy-label>Copy commands</span></button></div>
+        <pre id="mirror-sh" tabindex="0" aria-label="Commands that install lemma-gate and grade a block">pip install git+https://github.com/lemma-silicon/lemma-gate@v0.8.0
+lemma-gate mirror rtl/ --sva sva/ --top my_block --out-dir grade/</pre>
+      </div>
+      <div class="grid grid-3 mt">
+        <article class="card" data-reveal><h3>What escaped</h3><p>A 2-page report for the team meeting, and a full report with a waveform for each fault that your suite missed. Also JUnit and SARIF for your CI.</p></article>
+        <article class="card" data-reveal><h3>What your passing assertions are worth</h3><p>Which ones notice no fault at all, which have a clause that does nothing, and which assumptions hide a case. A solver answers each question. <a href="/evidence.html#upstream-suite">See it on a real suite</a>.</p></article>
+        <article class="card" data-reveal><h3>Two clocks in one block</h3><p>With <code>multiclock: true</code>, a proof covers every ratio and phase of the clocks. It checks the protocol of a crossing. Metastability and structure stay with your CDC tool. <a href="/evidence.html#multiclock">See the CDC benchmark</a>.</p></article>
+      </div>
     </div>
   </section>
 
@@ -180,13 +214,14 @@
           <li>A sealed grade with raw and effective kill rates and their 95% intervals</li>
           <li>Every generated CWE and temporal fault, none sampled</li>
           <li>Every surviving fault sorted: proven equivalent, a real gap, or undecided</li>
+          <li>An audit of the assertions that pass: no kill, a dead clause, or an assumption that hides a case</li>
           <li>Interactive waveforms and a 2-page fix list</li>
           <li>Hashes and commands, so that your team can repeat the result</li>
           <li>On your own machines, with no network, if you wish</li>
         </ul>
       </div>
-      <p class="help-line">Prefer to try it alone first? <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.7.0</a> is free and open source, and needs no API key. Several blocks, or every change? See <a href="/engagements.html#pricing">all options and prices</a>.</p>
-      <p class="note mt" data-reveal><strong>Where it fits.</strong> Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells (single-clock / bounded multi-cycle); multi-clock CDC and full-SoC UVM remain inside your commercial flow.</p>
+      <p class="help-line">Prefer to try it alone first? <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.8.0</a> is free and open source, and needs no API key. Several blocks, or every change? See <a href="/engagements.html#pricing">all options and prices</a>.</p>
+      <p class="note mt" data-reveal><strong>Where it fits.</strong> Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells, with one clock or with a dual-clock crossing inside. For a crossing we prove and grade its protocol. Its structure, metastability and timing stay with your CDC tool, and full-SoC UVM and sign-off stay in your commercial flow.</p>
     </div>
   </section>
 
@@ -207,7 +242,7 @@
           <li><a href="/about.html">About</a></li>
         </ul>
         <ul class="provenance-list">
-          <li><span class="status status--pass">Released</span> <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.7.0</a>, the open-source gate behind every audit, with 594 tests of its own passing in CI</li>
+          <li><span class="status status--pass">Released</span> <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">lemma-gate v0.8.0</a>, the open-source gate behind every audit, with 715 tests of its own passing in CI</li>
           <li><span class="status status--pass">Merged</span> <a href="https://github.com/machdyne/angst/pull/1" rel="noopener">Machdyne RTL fix</a>, a health-test leak in a hardware random number generator</li>
           <li><span class="status status--pending">Open for review</span> <a href="https://github.com/openhwfoundation/cv32e20-dv/pull/80" rel="noopener">OpenHW CV32E20</a>, bind-based formal checks for the decoder and CSRs</li>
         </ul>

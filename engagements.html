@@ -119,9 +119,9 @@
         <article class="card rung" id="lemma-gate" data-reveal>
           <p class="rung-price">$0</p>
           <h3>Do it yourself</h3>
-          <p>lemma-gate v0.7.0, open source under the MIT licence. One command finds your RTL, clock, reset and assertions, and writes the config.</p>
+          <p>lemma-gate v0.8.0, open source under the MIT licence. One command finds your RTL, clocks, resets and assertions, grades them and writes the 2-page report.</p>
           <ul class="ticks">
-            <li><code>lemma-gate init</code>, then <code>lemma-gate check</code></li>
+            <li><code>lemma-gate mirror rtl/ --sva sva/ --top my_block --out-dir grade/</code></li>
             <li>GitHub Actions, GitLab CI, Jenkins</li>
             <li>Air-gapped Docker</li>
             <li>No API key and no language model</li>
@@ -138,6 +138,7 @@
             <li>A sealed grade on faults that nobody could tune for</li>
             <li>100% of the generated CWE and temporal faults</li>
             <li>Triage of every survivor</li>
+            <li>An audit of the assertions that pass: dead clauses, assumptions that hide cases, assertions that notice nothing</li>
             <li>Interactive waveforms</li>
             <li>A 2-page Monday fix list</li>
           </ul>
@@ -171,6 +172,19 @@
           <a class="card-link" href="#audit-request" data-preselect="appliance">Ask about the appliance <span aria-hidden="true">→</span></a>
         </article>
 
+        <article class="card rung" id="enterprise" data-reveal>
+          <p class="rung-price">$18,000 – $30,000<span>per year</span></p>
+          <h3>Enterprise Verification Appliance Program</h3>
+          <p>The supported appliance for several projects or sites, under one annual agreement.</p>
+          <ul class="ticks">
+            <li>One pinned image for all your projects, on your machines, with no network</li>
+            <li>Runs by your team without a limit</li>
+            <li>Written <a href="#continuity">air-gap and toolchain commitments</a></li>
+            <li>Projects, reviews and audits by us are fixed in the agreement before you sign</li>
+          </ul>
+          <a class="card-link" href="#audit-request" data-preselect="enterprise">Scope a program <span aria-hidden="true">→</span></a>
+        </article>
+
         <article class="card rung" id="dv-partners" data-reveal>
           <p class="rung-price">Quoted</p>
           <h3>DV Consultancies &amp; EU CRA Evidence</h3>
@@ -182,6 +196,48 @@
           </ul>
           <a class="card-link" href="#audit-request" data-preselect="partner">Become a partner <span aria-hidden="true">→</span></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="value" aria-labelledby="value-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Is it worth it?</p>
+        <h2 id="value-title">Compare it with one engineer-month.</h2>
+        <p>Do this with your own figures. Ours are below, with their sources.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The price of an audit and of the program beside the cost of an engineer-month and of a respin</caption>
+          <thead><tr><th scope="col">What</th><th scope="col">Cost</th><th scope="col">How to read it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Single-Module Audit</th><td data-label="Cost">$1,500, or $0 if nothing is found</td><td data-label="How to read it">About 8% of the engineer-month below</td></tr>
+            <tr><th scope="row">Enterprise program, one year</th><td data-label="Cost">$18,000 – $30,000</td><td data-label="How to read it">About 0.9 to 1.6 engineer-months, for a year of runs on every project</td></tr>
+            <tr><th scope="row">One verification engineer, one month</th><td data-label="Cost">About $19,000 in the US, our estimate</td><td data-label="How to read it">Enough to start a fault grader of your own. We do not think that it is enough to finish one and keep it working</td></tr>
+            <tr><th scope="row">One respin</th><td data-label="Cost">Your own figure: masks, months and the missed window</td><td data-label="How to read it">Only 5% of the IC and ASIC respondents in Siemens’ 2026 study reported first-silicon success</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">Engineer-month: the US median wage of computer hardware engineers, <a href="https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm" rel="noopener">$161,740 a year in May 2025</a>, divided by 12 and by the <a href="https://www.bls.gov/news.release/ecec.nr0.htm" rel="noopener">70% share of wages in employer cost</a>. Your region may cost more or less. First-silicon success: <a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/" rel="noopener">2026 Functional Verification Study</a>. It names no single cause, and we do not claim that an audit prevents a respin. It finds faults that your assertions would let through.</p>
+
+      <div class="grid grid-2 mt" id="continuity">
+        <div class="card" data-reveal>
+          <h3>Air-gap commitment</h3>
+          <ul class="ticks">
+            <li>The image runs with no network, a read-only file system and no capabilities</li>
+            <li>No licence server, no telemetry, no API key and no language model</li>
+            <li>Your RTL stays on your machines, and you decide which report we see</li>
+          </ul>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Toolchain continuity commitment</h3>
+          <ul class="ticks">
+            <li>Every EDA tool and solver is pinned by version and SHA-256, and a self-check compares them offline</li>
+            <li>We test each tool upgrade against the recorded benchmarks before you get it</li>
+            <li>The gate is MIT-licensed and the tools are open source. If we stop, your image keeps running, and you may change it</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -200,6 +256,7 @@
           <li><strong>Undecided faults do not count either.</strong> If the solver stops before it has compared the outputs, or before it has checked every one of your assertions, we say so and it costs you nothing.</li>
         </ul>
       </div>
+      <p class="note mt" id="waiver-terms" data-reveal><strong>The terms in one sentence.</strong> The waiver covers one eligible block for each organization, up to 10,000 word-level cells and with an assertion suite or formal harness that passes today, and a fault that stays undecided or times out is never billed.</p>
       <div class="card mt" id="design-partner" data-reveal>
         <h3>Founding Partner slots, Q1 2027: two open, $600 each</h3>
         <p>One Single-Module Audit at $600 in place of $1,500, with the same waiver. In return, after a successful delivery, you agree to an anonymized case study and to be a private reference under NDA. No commercial case study is published yet, which is why the first two cost less.</p>
@@ -213,7 +270,7 @@
       <div class="section-head" data-reveal>
         <p class="kicker">Before you write to us</p>
         <h2 id="fit-title">Does your block fit?</h2>
-        <p>Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells (single-clock / bounded multi-cycle); multi-clock CDC and full-SoC UVM remain inside your commercial flow.</p>
+        <p>Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells, with one clock or with a dual-clock crossing inside. For a crossing we prove and grade its protocol. Its structure, metastability and timing stay with your CDC tool, and full-SoC UVM and sign-off stay in your commercial flow.</p>
       </div>
       <div class="grid grid-2">
         <div class="card" data-reveal>
@@ -223,12 +280,13 @@
             <li>Register files, locks, access control, alert and reset logic</li>
             <li>Verilog and SystemVerilog RTL with bound SVA</li>
             <li>Assertions from an AI tool that nobody has graded yet</li>
+            <li>FIFOs and handshakes between two clocks, as in <a href="/evidence.html#multiclock">our public CDC benchmark</a></li>
           </ul>
         </div>
         <div class="card" data-reveal>
           <h3>Not a fit today</h3>
           <ul class="crosses">
-            <li>Clock-domain crossings, and blocks that need several clocks at once</li>
+            <li>Structural CDC and RDC checks, metastability and timing constraints</li>
             <li>UVM environments and full-SoC runs</li>
             <li>Encrypted IP, unless you run the gate yourself beside your own tools</li>
             <li>Liveness properties, and SVA operators outside the <a href="https://github.com/lemma-silicon/lemma-gate#which-sva-you-can-write" rel="noopener">supported list</a></li>
@@ -266,9 +324,9 @@
           <thead><tr><th scope="col">Where</th><th scope="col">What is true today</th><th scope="col">What you get</th></tr></thead>
           <tbody>
             <tr><th scope="row">Linux and macOS, GitHub’s x64 CI</th><td data-label="What is true today"><span class="status status--pass">Run by us</span> Verilator, Yosys with Slang, SymbiYosys, Bitwuzla and Z3 run in public CI. The benchmark records are repeated there.</td><td data-label="What you get">The verdict, an attestation, waveforms and the commands to repeat them</td></tr>
-            <tr><th scope="row">Air-gapped Docker</th><td data-label="What is true today"><span class="status status--pass">Run by us</span> CI runs the image with the network switched off, and the appliance check compares each tool with its pinned hash. In your VPC it is the same image. That is supported, and we have no customer VPC to point to yet.</td><td data-label="What you get"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/templates/ci/run_airgapped.sh" rel="noopener">run_airgapped.sh</a>, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/docs/APPLIANCE_SUPPORT.md" rel="noopener">the appliance manual</a></td></tr>
-            <tr><th scope="row">GitLab CI and Jenkins</th><td data-label="What is true today"><span class="status status--gate">Checked</span> The templates pass a schema or a Jenkins server’s linter, and their scripts are tested. We have not run them on a customer’s server.</td><td data-label="What you get"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/templates/ci/.gitlab-ci.lemma-gate.yml" rel="noopener">GitLab template</a>, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/templates/ci/Jenkinsfile.lemma-gate" rel="noopener">Jenkinsfile</a></td></tr>
-            <tr><th scope="row">Synopsys VCS, Cadence Xcelium and JasperGold, Siemens Questa Formal</th><td data-label="What is true today"><span class="status status--gate">You run it</span> Ready for client-hosted verification; statically dual-parser verified. Slang in strict IEEE 1800 mode and Verilator both accept the bound SVA. We have not run these four tools.</td><td data-label="What you get">A validation kit with a script for each tool, and SARIF, JUnit and UCIS-aligned files. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.7.0/docs/COMMERCIAL_BRIDGE.md" rel="noopener">How to read them in your tools</a></td></tr>
+            <tr><th scope="row">Air-gapped Docker</th><td data-label="What is true today"><span class="status status--pass">Run by us</span> CI runs the image with the network switched off, and the appliance check compares each tool with its pinned hash. In your VPC it is the same image. That is supported, and we have no customer VPC to point to yet.</td><td data-label="What you get"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/run_airgapped.sh" rel="noopener">run_airgapped.sh</a>, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/docs/APPLIANCE_SUPPORT.md" rel="noopener">the appliance manual</a></td></tr>
+            <tr><th scope="row">GitLab CI and Jenkins</th><td data-label="What is true today"><span class="status status--gate">Checked</span> The templates pass a schema or a Jenkins server’s linter, and their scripts are tested. We have not run them on a customer’s server.</td><td data-label="What you get"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/.gitlab-ci.lemma-gate.yml" rel="noopener">GitLab template</a>, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/Jenkinsfile.lemma-gate" rel="noopener">Jenkinsfile</a></td></tr>
+            <tr><th scope="row">Synopsys VCS, Cadence Xcelium and JasperGold, Siemens Questa Formal</th><td data-label="What is true today"><span class="status status--gate">You run it</span> Ready for client-hosted verification; statically dual-parser verified. Slang in strict IEEE 1800 mode and Verilator both accept the bound SVA. We have not run these four tools.</td><td data-label="What you get">A validation kit with a script for each tool, and SARIF, JUnit and UCIS-aligned files. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/docs/COMMERCIAL_BRIDGE.md" rel="noopener">How to read them in your tools</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -294,6 +352,7 @@
               <option value="4">Four critical blocks</option>
               <option value="5">Five critical blocks</option>
               <option value="appliance">Every change, on a supported appliance</option>
+              <option value="enterprise">Several projects, on the annual program</option>
             </select></div>
           <div class="field"><label for="e-size">Size of the largest block</label>
             <select id="e-size" name="size">
@@ -366,6 +425,7 @@
               <option value="founding">Single-Module Audit, Founding Partner slot ($600)</option>
               <option value="subsystem">Subsystem Assertion Trust Audit ($4,500 – $8,500)</option>
               <option value="appliance">Supported Verification Appliance ($750 – $1,500 per month)</option>
+              <option value="enterprise">Enterprise Verification Appliance Program ($18,000 – $30,000 per year)</option>
               <option value="partner">DV consultancy partner, or EU CRA evidence pack</option>
               <option value="additional">An additional capability</option>
               <option value="custom">Not sure yet</option>
