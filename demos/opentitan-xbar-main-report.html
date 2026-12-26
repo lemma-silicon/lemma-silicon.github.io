@@ -212,6 +212,26 @@ th small { display: block; color: var(--label); line-height: 1.4; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 </style>
+<style>
+/* Added by lemmasilicon.dev for small screens. The rest is the report as it was released. */
+@media screen and (max-width: 840px) {
+  body > main, main { grid-template-columns: minmax(0, 1fr); }
+  .sheet { justify-self: center; }
+}
+@media screen and (max-width: 700px) {
+  h1 { overflow-wrap: anywhere; max-width: 100%; }
+  .checks { grid-template-columns: minmax(0, 1fr); }
+  .readout ul { grid-template-columns: minmax(0, 1fr); }
+  .readout li b { overflow-wrap: anywhere; min-width: 0; }
+  .sheet { padding: 20px 16px; font-size: 13px; }
+  .sheet header, .sheet small, .sheet .note, .sheet .why, .sheet thead th, .sheet .tiles dt { font-size: 12px; }
+  .sheet .rates th:first-child { width: 30%; }
+  .sheet .actions h2 { font-size: 14px; }
+  .sheet .actions p, .sheet .lead { font-size: 13px; }
+  .sheet .facts div { display: block; }
+  .sheet .facts dd { font-size: 11px; }
+}
+</style>
 </head>
 <body>
 <header><span class="brand">Lemma Silicon <small>lemma-gate report</small></span>

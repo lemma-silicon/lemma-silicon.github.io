@@ -27,7 +27,8 @@ must be a file of the benchmark folder. Its bug hunt must be one of the sealed s
 The report.html of a benchmark is copied to demos/, after a check that it shows the same
 attestation and loads nothing from elsewhere. So is strict/executive_triage.html, the two-page
 report of a second grade: the sealed suite, unchanged, on every security and temporal fault.
-That grade is refused if one of its inputs is not an input of the sealed one.
+That grade is refused if one of its inputs is not an input of the sealed one. Every copy gets one
+style of ours, SMALL_SCREENS, so that it fits a phone.
 
 upstream_suite_* and multiclock_* have slots of their own. No model wrote those suites blind, so
 there is no registration. Every input must be pinned by manifest.json or lie in the benchmark folder,
@@ -77,6 +78,25 @@ DISPOSITIONS = {  # LVEF v1.0 name: (words, chip)
 }
 UPSTREAM = "upstream_suite_alert_handler_esc_timer"
 CLOCKS = "multiclock_cdc_fifo_gray"
+SMALL_SCREENS = """/* Added by lemmasilicon.dev for small screens. The rest is the report as it was released. */
+@media screen and (max-width: 840px) {
+  body > main, main { grid-template-columns: minmax(0, 1fr); }
+  .sheet { justify-self: center; }
+}
+@media screen and (max-width: 700px) {
+  h1 { overflow-wrap: anywhere; max-width: 100%; }
+  .checks { grid-template-columns: minmax(0, 1fr); }
+  .readout ul { grid-template-columns: minmax(0, 1fr); }
+  .readout li b { overflow-wrap: anywhere; min-width: 0; }
+  .sheet { padding: 20px 16px; font-size: 13px; }
+  .sheet header, .sheet small, .sheet .note, .sheet .why, .sheet thead th, .sheet .tiles dt { font-size: 12px; }
+  .sheet .rates th:first-child { width: 30%; }
+  .sheet .actions h2 { font-size: 14px; }
+  .sheet .actions p, .sheet .lead { font-size: 13px; }
+  .sheet .facts div { display: block; }
+  .sheet .facts dd { font-size: 11px; }
+}
+"""
 AUDITS = {  # benchmark: (interactive report, two-page report) in demos/
     UPSTREAM: ("opentitan-esc-timer-upstream-report.html", "opentitan-esc-timer-upstream-executive.html"),
     CLOCKS: ("pulp-cdc-fifo-gray-report.html", "pulp-cdc-fifo-gray-executive.html"),
@@ -840,11 +860,15 @@ def results_table(runs, audits, first):
     for name, project, suite, anchor in ((UPSTREAM, "OpenTitan", "Its own upstream authors", "upstream-suite"),
                                          (CLOCKS, "pulp-platform", "Lemma Silicon", "multiclock")):
         data, total = audits[name]["data"], audits[name]["total"]
-        limit = data["stages"]["mutation"]["held_out"]["threshold"]
+        splits = [data["stages"]["mutation"][split] for split in ("tuning", "held_out")]
+        limit = splits[1]["threshold"]
+        # the verdict is judged on each half, so the overall rate can be above the threshold of a FAIL
+        halves = " and ".join(f"{split['killed'] / (split['total'] - split['proven_equivalent']):.1%}" for split in splits)
         rows += result_row(
             f"{project} <code>{escape(data['top'])}</code>", suite, "Development", f"All {total['total']} faults that can be graded",
             share(total["killed"], total["total"]), share(total["killed"], total["total"] - total["proven_equivalent"]),
-            disposition_chip(disposition(data)), f"{data['verdict']} at {limit:.0%} effective", f"v{data['tools']['lemma-gate']}", replay(name, anchor))
+            disposition_chip(disposition(data)), f"{data['verdict']} at {limit:.0%} effective in each half of the faults ({halves})",
+            f"v{data['tools']['lemma-gate']}", replay(name, anchor))
     held = first["stages"]["mutation"]["held_out"]
     if first["verdict"] != "FAIL" or held["killed"] / held["total"] >= held["threshold"]:
         raise Refused(f"{FIRST}: the first grade of {EARLY} is not the failed one")
@@ -1120,6 +1144,13 @@ def export(repository, folder):
     return folder / "benchmarks"
 
 
+def for_phones(page):
+    """The report with SMALL_SCREENS added. It changes no figure and nothing on paper, so the PDFs stay the same."""
+    if page.count("</head>") != 1 or page.count('id="verdict"') != 1:
+        raise Refused("a report does not have the expected structure for the small-screen style")
+    return page.replace("</head>", f"<style>\n{SMALL_SCREENS}</style>\n</head>")
+
+
 def update(args):
     runs, demos, strict = [], {}, {}
     for name, path in find(args.benchmarks):
@@ -1163,7 +1194,7 @@ def update(args):
             # A function, so that a backslash in the evidence is not read as a group reference.
             updated = pattern.sub(lambda m, body=body: m.group(1) + body + m.group(2), updated)
         pages.append((path, page, updated))
-    pages += [(path, path.read_text(encoding="utf-8") if path.is_file() else "", page) for path, page in demos.items()]
+    pages += [(path, path.read_text(encoding="utf-8") if path.is_file() else "", for_phones(page)) for path, page in demos.items()]
     if args.check:
         current = all(page == updated for _, page, updated in pages)
         print("up to date" if current else "out of date")

@@ -29,7 +29,7 @@ The questions and rules of the eligibility worksheet are in two places that must
 
 ## Benchmark records and demos
 
-The blocks between comments such as `ASSESSMENT_CARD`, `RESULTS_TABLE` and the `…_SLOT` ones in `index.html` and `evidence.html` are written by a script. It reads the attestations at the release tag `RELEASE` of `~/dev/lemma-gate`, whatever the working tree there holds, and copies the reports of the benchmarks to `demos/`:
+The blocks between comments such as `ASSESSMENT_CARD`, `RESULTS_TABLE` and the `…_SLOT` ones in `index.html` and `evidence.html` are written by a script. It reads the attestations at the release tag `RELEASE` of `~/dev/lemma-gate`, whatever the working tree there holds, and copies the reports of the benchmarks to `demos/`, each with one added style that makes it fit a phone (`SMALL_SCREENS` in the script):
 
 ```sh
 python3 scripts/update_opentitan_evidence.py
