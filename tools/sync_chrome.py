@@ -7,8 +7,13 @@ Usage:
 
 The site has no build step, so each page holds its own copy. This file is the one place to
 change them. A page takes part if it has a <header class="site-header"> and a <footer
-class="site-footer">. Standard library only.
+class="site-footer">.
+
+It also stamps the addresses of the stylesheet and the script with a hash of their content. Browsers
+keep both for ten minutes, and without the stamp a returning visitor would see a new page with the
+old styles. Run it after every change to assets/styles.css or assets/app.js. Standard library only.
 """
+import hashlib
 import pathlib
 import re
 import sys
@@ -170,6 +175,13 @@ def replace(text, pattern, body, page):
     return re.sub(pattern, lambda _: body, text, flags=re.S)
 
 
+def stamp(text, page):
+    for name in ("styles.css", "app.js"):
+        version = hashlib.sha256((SITE / "assets" / name).read_bytes()).hexdigest()[:10]
+        text = replace(text, rf'"/assets/{re.escape(name)}(?:\?v=[0-9a-f]+)?"', f'"/assets/{name}?v={version}"', page)
+    return text
+
+
 def synced(path):
     text, page = path.read_text(encoding="utf-8"), path.name
     text = replace(text, r'<header class="site-header">.*?</header>', header(page), page)
@@ -178,7 +190,7 @@ def synced(path):
     text = re.sub(r'\n\n  <div class="dock">.*?</div>', "", text, flags=re.S)
     if page not in NO_DOCK:
         text = text.replace("</footer>", "</footer>\n\n  " + dock(page), 1)
-    return text
+    return stamp(text, page)
 
 
 def main():

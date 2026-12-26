@@ -10,9 +10,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Then open <http://127.0.0.1:8765/>.
 
-## Header, drawer and footer
+## Header, drawer, footer and asset versions
 
-They are repeated in each page, and one script holds them:
+The header, drawer and footer are repeated in each page, and one script holds them. The same script stamps the addresses of the stylesheet and the script with a hash of their content, so that no visitor sees a new page with old styles. Run it after a change to `assets/styles.css` or `assets/app.js` too:
 
 ```sh
 python3 tools/sync_chrome.py          # write them into every page
