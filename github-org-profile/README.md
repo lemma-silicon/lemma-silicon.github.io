@@ -1,84 +1,68 @@
-<a href="https://lemmasilicon.dev/"><img src="https://raw.githubusercontent.com/lemma-silicon/.github/main/profile/banner.png" alt="Lemma Silicon: your assertions pass. Would they catch a bug?" width="100%"></a>
+<a href="https://lemmasilicon.dev/"><img src="https://raw.githubusercontent.com/lemma-silicon/.github/main/profile/banner.png" alt="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?" width="100%"></a>
 
 # Lemma Silicon
 
-**Your assertions pass. Would they catch a bug?**
+**Independent Verification Assurance.** Verification confidence. Independently measured.
 
-We grade RTL assertions, written by people or by AI. We plant faults in the design, prove which of them no test could notice, and show you the ones that your assertions miss, each with a waveform and a fix. It runs inside your network, with no language model and no API key.
+We measure the effectiveness of human- and AI-generated RTL assertions. You get reproducible grading, an engineering action plan and evidence that your team can review, and your RTL stays in your environment.
 
-[**Grade one module**](https://lemmasilicon.dev/engagements.html#audit-request) · [2-page sample report](https://lemmasilicon.dev/demos/opentitan-esc-timer-upstream-executive.html) · [Evidence](https://lemmasilicon.dev/evidence.html) · [Security](https://lemmasilicon.dev/security.html) · [About](https://lemmasilicon.dev/about.html)
+[**Grade One Module**](https://lemmasilicon.dev/engagements.html#request) · [Sample report](https://lemmasilicon.dev/demos/opentitan-rv-timer-executive.html) · [Methodology](https://lemmasilicon.dev/methodology.html) · [Results](https://lemmasilicon.dev/evidence.html) · [Compatibility](https://lemmasilicon.dev/compatibility.html) · [Trust](https://lemmasilicon.dev/security.html)
 
-## Try it on your own assertions
+## The product family
 
-[**lemma-gate v0.8.0**](https://github.com/lemma-silicon/lemma-gate) is open source under the MIT licence.
+| | What it is | Fee (USD) |
+| --- | --- | --- |
+| **[Lemma Gate](https://github.com/lemma-silicon/lemma-gate)** | Free Local Evaluation. The command line tool and engine, MIT-licensed | $0 |
+| **[Lemma Audit](https://lemmasilicon.dev/engagements.html#lemma-audit)** | Independent Module & Multi-Block Assessment | From $2,500 for one module. $6,500 – $12,000 for 3–5 blocks that share one build environment |
+| **[Lemma Assurance](https://lemmasilicon.dev/engagements.html#lemma-assurance)** | Continuous Enterprise Verification Assurance | From $18,000 per year for a team. $36,000 – $50,000 per year for an enterprise |
+
+All three follow **[LVEF v1.0](https://lemmasilicon.dev/methodology.html)**, the Lemma Verification Effectiveness Framework. It is our own documented methodology and not an industry standard. It reports six dimensions separately, gives an engineering disposition in place of a letter grade, and is open for technical review.
+
+**Assessment Delivery Guarantee.** We confirm technical eligibility and agree on scope before kickoff. If Lemma Silicon cannot deliver the agreed assessment package due to an issue within our supported configuration, you are not charged.
+
+**90-Day Evaluation-to-Enterprise Credit.** 100% of your qualifying Lemma Audit fee applies toward an annual Lemma Assurance subscription started within 90 days.
+
+Does your block qualify for a fixed price? The [eligibility worksheet](https://lemmasilicon.dev/engagements.html#eligibility) has six questions and sends nothing.
+
+## Try Lemma Gate on your own assertions
 
 ```sh
 pip install git+https://github.com/lemma-silicon/lemma-gate@v0.8.0
 lemma-gate mirror rtl/ --sva sva/ --top my_block --out-dir grade/
 ```
 
-It proves your assertions, plants faults, audits the assertions that pass, and writes a 2-page report and a full one with waveforms. It writes no assertion, changes no file of yours and calls no model.
+It proves your assertions, plants faults in a copy of the design, reviews the assertions that pass, and writes a 2-page report and a full one with waveforms. It writes no assertion, changes no file of yours and calls no language model.
 
-You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action), in [GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/templates/ci), and as an [offline appliance](https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/docs/APPLIANCE_SUPPORT.md) with no network at all.
-
-New in v0.8.0:
-
-- **`mirror`** grades the suite that you already have, in one command.
-- **An audit of the assertions that pass.** It names the ones that notice no fault, the clauses that do nothing, and the assumptions that hide a case. A solver answers each question.
-- **Several clocks:** with `multiclock: true`, a proof covers every ratio and phase of the clocks. Metastability and the structure of a crossing stay with your CDC tool.
-
-## An upstream suite that passes, and what escaped
-
-OpenTitan's `alert_handler_esc_timer`, unmodified, graded with the assertions of its own authors. We added none.
-
-| | |
-| --- | ---: |
-| Upstream assertions, written / checked / proven | 40 / 38 / 38 |
-| Faults graded, noticed, proven to change nothing | 107, 59, 12 |
-| **Escaped, each with a waveform** | **36** |
-| Assertions that notice no fault | 5 of 28 |
-| Assertions with a clause that does nothing | 8 of 28 |
-
-**The gate verdict is FAIL**, against the default threshold of 90%. One escaped fault leaves all four escalation signals on all the time, and every assertion still passes. The faults are planted, and no bug in OpenTitan is claimed. OpenTitan also has simulation and larger formal testbenches, which may notice many of these.
-
-[2 pages](https://lemmasilicon.dev/demos/opentitan-esc-timer-upstream-executive.html) · [waveforms](https://lemmasilicon.dev/demos/opentitan-esc-timer-upstream-report.html) · [record and limits](https://lemmasilicon.dev/evidence.html#upstream-suite) · [a FIFO between two clocks](https://lemmasilicon.dev/evidence.html#multiclock)
+You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences).
 
 ## Results on third-party RTL
 
-Two unmodified OpenTitan blocks. An AI model wrote the assertions from the public documents and the port list. The faults below were locked by hash before that, and graded once. The threshold was 85% on the effective rate.
+| Block | Assertions from | Mode | Raw | Effective | Disposition | Recorded verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| OpenTitan `rv_timer` | An AI model | Predeclared holdout | 78 of 88, **88.6%** | 78 of 80, **97.5%** | Conditional | PASS at 85% effective |
+| OpenTitan `xbar_main` | An AI model | Predeclared holdout, sampled | 50 of 60, **83.3%** | 50 of 53, **94.3%** | Conditional | PASS at 85% effective |
+| OpenTitan `alert_handler_esc_timer` | Its own upstream authors | Development | 59 of 107, **55.1%** | 59 of 95, **62.1%** | Review required | FAIL at 90% effective |
+| pulp-platform `cc_cdc_fifo_gray`, two clocks | Lemma Silicon | Development | 38 of 45, **84.4%** | 38 of 42, **90.5%** | Review required | FAIL at 90% effective in each half |
 
-| Block | Verdict | Raw kill rate [95% interval] | Effective kill rate [95% interval] | Reports |
-| --- | --- | --- | --- | --- |
-| OpenTitan `rv_timer`, 405 word-level cells | PASS | 78 of 88, **88.6%** [80.3%, 93.7%] | 78 of 80, **97.5%** [91.3%, 99.3%] | [2 pages](https://lemmasilicon.dev/demos/opentitan-rv-timer-executive.html) · [waveforms](https://lemmasilicon.dev/demos/opentitan-rv-timer-report.html) |
-| OpenTitan `xbar_main`, 3,245 word-level cells | PASS | 50 of 60, **83.3%** [72.0%, 90.7%] | 50 of 53, **94.3%** [84.6%, 98.1%] | [2 pages](https://lemmasilicon.dev/demos/opentitan-xbar-main-executive.html) · [waveforms](https://lemmasilicon.dev/demos/opentitan-xbar-main-report.html) |
+Raw counts every fault. Effective leaves out the faults that are proven to change no output. These records predate LVEF v1.0, so the disposition is our reading of each one, and the verdict of that release stands beside it. The rows differ in fault set, threshold and engine version and are not eligible for comparison with one another.
 
-The raw rate counts every survivor. The effective rate leaves out the faults that are proven to change no output. **On the raw rate `xbar_main` would be FAIL, and the lower end of its effective interval is below the threshold too**, so its sample does not show that the rate over all faults is above 85%. OpenTitan is public, so the model may have seen this RTL in training. Read the [records and their limits](https://lemmasilicon.dev/evidence.html).
+On the raw rate `xbar_main` would miss its threshold, and the lower end of its effective interval (84.6%) is below it too. OpenTitan is public, so an AI model may have seen this RTL in training. The faults are planted, and no defect in OpenTitan or pulp-platform is claimed. [All records, with earlier and failed grades](https://lemmasilicon.dev/evidence.html)
 
-**The same suites, graded again on every generated security and temporal fault:** both PASS. The assertions catch 201 of 207 on `rv_timer`, and 67 of 73 on `xbar_main`, without the faults that are proven to change no output. These settings were chosen after the blind results were known, so this is not a second blind run. The 2-page reports show these grades and list every miss that fits.
+## Scope
 
-## The Assertion Trust Audit
+Best suited today for control, bus, register and security-critical blocks up to 10,000 word-level cells, with one clock or with a crossing between two. The structure of a crossing, metastability and timing stay with your CDC and sign-off tools. The files for Synopsys VCS, Cadence Xcelium, Siemens Questa Formal and Cadence JasperGold are a preview: statically dual-parser verified; awaiting licensed partner execution. The [compatibility matrix](https://lemmasilicon.dev/compatibility.html) says what each label rests on.
 
-| | What you get | Fee (USD) |
-| --- | --- | --- |
-| **Do it yourself** | lemma-gate v0.8.0 | $0 |
-| **[Single-Module Audit](https://lemmasilicon.dev/engagements.html#single-module)** | A sealed grade, every generated CWE and temporal fault, survivor triage, waveforms and a 2-page fix list | $1,500, or **$0 if zero non-equivalent surviving faults are found**. Two Founding Partner slots at $600 |
-| **[Subsystem Assertion Trust Audit](https://lemmasilicon.dev/engagements.html#subsystem-audit)** | 3–5 critical blocks, SARIF, JUnit and UCIS-aligned files, a validation kit for VCS and Jasper that you run, a walkthrough | $4,500 – $8,500 |
-| **[Supported Verification Appliance](https://lemmasilicon.dev/engagements.html#appliance)** | A version-locked container, offline or in your VPC, maintained by us, with a monthly survivor review | $750 – $1,500 per month |
-| **[Enterprise Verification Appliance Program](https://lemmasilicon.dev/engagements.html#enterprise)** | One pinned appliance for several projects, with written air-gap and toolchain commitments | $18,000 – $30,000 per year |
-| **[DV partners and EU CRA evidence](https://lemmasilicon.dev/engagements.html#dv-partners)** | White-label grading under your MSA, and evidence packs on locks, access checks and reset values | Quoted |
-
-Best suited today for control, bus, register, and security-critical RTL blocks up to ~5,000–10,000 word-level cells, with one clock or with a dual-clock crossing inside. For a crossing we prove and grade its protocol. Its structure, metastability and timing stay with your CDC tool, and full-SoC UVM and sign-off stay in your commercial flow.
+Do you run a DV or formal consultancy? See the [partner page](https://lemmasilicon.dev/partners.html).
 
 ## Public work
 
-- **lemma-gate:** the gate behind every audit, with its [record](https://lemmasilicon.dev/evidence.html#lemma-gate).
 - **Machdyne open hardware:** [machdyne/angst #1](https://github.com/machdyne/angst/pull/1), a health-test fix in a random number core. Merged.
 - **OpenHW CV32E20:** [cv32e20-dv #80](https://github.com/openhwfoundation/cv32e20-dv/pull/80), bind-based formal checks for the decoder and CSRs. Open and in review.
 
 Contributions are independent. No endorsement by any project or maintainer is implied.
 
-## Terms in one line each
+## Contact
 
-You keep 100% of your IP. Client RTL is never used to train models. AI-assisted steps need your written consent. Nothing confidential moves before an NDA. What we could not prove is in the report.
+Assessments: [engagements@lemmasilicon.dev](mailto:engagements@lemmasilicon.dev) · Founder: [founder@lemmasilicon.dev](mailto:founder@lemmasilicon.dev) · Security: [security@lemmasilicon.dev](mailto:security@lemmasilicon.dev)
 
-Audits: [engagements@lemmasilicon.dev](mailto:engagements@lemmasilicon.dev) · Founder: [founder@lemmasilicon.dev](mailto:founder@lemmasilicon.dev) · Security: [security@lemmasilicon.dev](mailto:security@lemmasilicon.dev)
+You keep 100% of your IP. Client RTL is never used to train models. Nothing confidential moves before an NDA.

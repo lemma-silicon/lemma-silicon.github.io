@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lemma Audit: non-confidential eligibility worksheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=block">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 210mm; height: 296mm; padding: 13mm 15mm 10mm; font: 9.6pt/1.42 Inter, sans-serif; color: #0F172A; position: relative; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5pt solid #0F766E; padding-bottom: 3mm; }
+  header b { font: 800 12pt "Plus Jakarta Sans"; }
+  h1 { font: 800 17pt/1.2 "Plus Jakarta Sans"; margin: 5mm 0 1.5mm; }
+  .lead { color: #475569; margin-bottom: 4mm; }
+  .write { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; margin-bottom: 4mm; }
+  .write div { border-bottom: .6pt solid #94A3B8; height: 8mm; color: #475569; font-size: 8.5pt; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 1.7mm 2mm; border-bottom: .6pt solid #CBD5E1; }
+  thead th { font-size: 8.3pt; color: #475569; background: #F1F5F9; }
+  tbody th { width: 27%; font-weight: 600; }
+  .box::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: .8pt solid #0F172A; margin-right: 2mm; vertical-align: -.4mm; }
+  h2 { font: 700 11pt "Plus Jakarta Sans"; margin: 4.5mm 0 1.5mm; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .rules div { border: .8pt solid #CBD5E1; border-top: 2pt solid #0F766E; border-radius: 1.5mm; padding: 2.5mm 3mm; }
+  .rules div:nth-child(2) { border-top-color: #B45309; }
+  .rules div:nth-child(3) { border-top-color: #B42318; }
+  .rules b { display: block; margin-bottom: .8mm; }
+  footer { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; font-size: 8.2pt; color: #475569; border-top: .6pt solid #CBD5E1; padding-top: 2mm; }
+</style>
+</head>
+<body>
+  <header><b>Lemma Silicon</b><span>Independent Verification Assurance</span></header>
+  <h1>Lemma Audit: eligibility worksheet</h1>
+  <p class="lead">One page, no confidential detail. Please do not write signal names, RTL or specifications on it.</p>
+  <div class="write"><div>Team or company (optional)</div><div>Kind of block, for example a bus adapter</div></div>
+  <table>
+    <thead><tr><th>Question</th><th>A</th><th>B</th><th>C</th></tr></thead>
+    <tbody>
+      <tr><th>1. What should be assessed?</th><td class="box">One module</td><td class="box">3 to 5 blocks that share one build environment</td><td class="box">Blocks that must be assessed together, or another number of blocks <b>(S)</b></td></tr>
+      <tr><th>2. What do you need to know?</th><td class="box">Whether our assertions would catch a fault</td><td class="box">CDC or RDC structure, metastability or timing <b>(X)</b></td><td class="box">A certificate, or full-chip sign-off <b>(X)</b></td></tr>
+      <tr><th>3. In what form is the RTL?</th><td class="box">Readable Verilog or SystemVerilog</td><td class="box">With some vendor cells or encrypted parts <b>(S)</b></td><td class="box">VHDL, or fully encrypted <b>(X)</b></td></tr>
+      <tr><th>4. How large is the largest block?</th><td class="box">Up to 10,000 word-level cells</td><td class="box">More than 10,000 word-level cells <b>(S)</b></td><td class="box">Not sure <b>(S)</b></td></tr>
+      <tr><th>5. How many clocks?</th><td class="box">One</td><td class="box">Two, with a FIFO or handshake between them</td><td class="box">More than two, or not sure <b>(S)</b></td></tr>
+      <tr><th>6. What is the state of its assertions?</th><td class="box">They pass today</td><td class="box">Some fail, or they have not been run <b>(S)</b></td><td class="box">There are none yet <b>(S)</b></td></tr>
+    </tbody>
+  </table>
+  <h2>Read the result</h2>
+  <div class="rules">
+    <div><b>Eligible for Fixed Pricing</b>No answer has a letter. One module: from $2,500. 3 to 5 blocks: $6,500 to $12,000.</div>
+    <div><b>Requires Technical Scoping</b>At least one answer has an S, and none has an X. We agree on the scope first, at no cost.</div>
+    <div><b>Outside Current Scope</b>At least one answer has an X. We tell you so, and name the kind of tool that fits.</div>
+  </div>
+  <h2>What applies in each case</h2>
+  <p><b>Assessment Delivery Guarantee.</b> We confirm technical eligibility and agree on scope before kickoff. If Lemma Silicon cannot deliver the agreed assessment package due to an issue within our supported configuration, you are not charged.</p>
+  <p style="margin-top:1.5mm"><b>90-Day Evaluation-to-Enterprise Credit.</b> 100% of your qualifying Lemma Audit fee applies toward an annual Lemma Assurance subscription started within 90 days.</p>
+  <p style="margin-top:1.5mm">Word-level cells are counted by Yosys after elaboration and are not gates. The free command <b>lemma-gate check</b> prints the number.</p>
+  <footer>Send the page to engagements@lemmasilicon.dev. We confirm eligibility in writing within 2 business days. This is a first indication and not an offer. Version of 26 December 2026 · lemmasilicon.dev/engagements.html</footer>
+</body>
+</html>

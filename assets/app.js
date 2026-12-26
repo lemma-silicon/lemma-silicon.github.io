@@ -1,6 +1,6 @@
 /* Lemma Silicon - site behaviour.
    Loaded synchronously in <head> so the theme is applied before first paint.
-   No dependencies. Scripts make no network requests. The scoping builders
+   No dependencies. Scripts make no network requests. The request builders
    write a brief in the browser; the visitor sends it by their own email. */
 (function () {
   "use strict";
@@ -245,8 +245,13 @@
   /* ---- Audit request -------------------------------------------------- */
 
   /* ?track= in a link. The numbers are those of an older version of this site. */
-  var OFFERS = ["module", "founding", "subsystem", "appliance", "enterprise", "partner", "additional", "custom"];
-  var OLD_TRACKS = { "01": "module", "02": "additional", "03": "additional", "04": "additional", "05": "additional" };
+  var OFFERS = ["module", "multi", "subsystem", "assurance", "founding", "partner", "additional", "custom"];
+  var OLD_TRACKS = {
+    "01": "module", "02": "additional", "03": "additional", "04": "additional", "05": "additional",
+    appliance: "assurance", enterprise: "assurance"
+  };
+
+  var worksheetResult = "";
 
   function requestedOffer() {
     var found = /[?&]track=([a-z0-9]+)(?:&|$)/.exec(window.location.search);
@@ -278,7 +283,7 @@
       var rule = "----------------------------------------";
       var notes = value("notes");
       return [
-        "ASSERTION TRUST AUDIT REQUEST (NON-CONFIDENTIAL)",
+        "ASSESSMENT REQUEST (NON-CONFIDENTIAL)",
         "To: Lemma Silicon <" + ORDERS_EMAIL + ">",
         rule,
         "Service      : " + trackText(),
@@ -288,6 +293,7 @@
         "Assertions   : " + value("origin"),
         "Runs         : " + value("execution"),
         "Timeline     : " + value("timeline"),
+        "Eligibility  : " + (worksheetResult || "Worksheet not used"),
         "",
         "Notes:",
         notes || "(none)",
@@ -299,10 +305,10 @@
     function subject() {
       var block = value("block");
       var short = {
-        module: "Single-Module Audit", founding: "Founding Partner slot", subsystem: "Subsystem Audit",
-        appliance: "Verification Appliance", enterprise: "Enterprise appliance program", partner: "Partner or CRA evidence", additional: "Additional capability"
+        module: "Single-Module Assessment", multi: "Multi-Block Assessment", subsystem: "Integrated Subsystem Assessment",
+        assurance: "Lemma Assurance", founding: "Founding Design Partner", partner: "Consultancy partnership", additional: "Additional capability"
       }[trackSelect.value] || "Not sure yet";
-      return "Audit request: " + short + (block ? " (" + block.slice(0, 80) + ")" : "");
+      return "Request: " + short + (block ? " (" + block.slice(0, 80) + ")" : "");
     }
 
     function update() {
@@ -319,6 +325,7 @@
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
+    document.addEventListener("worksheet-used", update);
     form.addEventListener("submit", function (event) { event.preventDefault(); });
 
     copyButton.addEventListener("click", function () {
@@ -337,10 +344,10 @@
       link.addEventListener("click", function (event) {
         if (!selectTrack(link.getAttribute("data-preselect"))) return;
         event.preventDefault();
-        var target = $("#audit-request");
+        var target = $("#request");
         target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
         trackSelect.focus({ preventScroll: true });
-        if (window.history && window.history.pushState) window.history.pushState(null, "", "#audit-request");
+        if (window.history && window.history.pushState) window.history.pushState(null, "", "#request");
       });
     });
 
@@ -363,84 +370,90 @@
     return "LS-" + day + "-" + Array.prototype.map.call(bytes, function (b) { return alphabet[b % alphabet.length]; }).join("");
   }
 
-  /* Estimator: the prices of the list on the same page, and settings of lemma-gate.
+  /* Eligibility worksheet. The questions and rules are also in tools/worksheet.html, the PDF.
      Nothing is stored and nothing is sent. */
-  function initEstimator() {
-    var form = $("#estimator-form");
+  function initWorksheet() {
+    var form = $("#worksheet-form");
     if (!form) return;
 
-    /* A subsystem of 3 to 5 blocks is $4,500 to $8,500, in even steps. */
-    var SCOPES = {
-      self: { offer: "", price: "$0", time: "Your own pace", text: "Run lemma-gate mirror on your RTL and your assertions. It needs no API key." },
-      module: { offer: "module", price: "$1,500", time: "1–2 weeks", text: "One sealed grade. The fee is $0 if zero non-equivalent surviving faults are found." },
-      founding: { offer: "founding", price: "$600", time: "1–2 weeks", text: "One sealed grade with the same $0 waiver, for an anonymized case study and a private reference. Two slots are open for Q1 2027." },
-      3: { offer: "subsystem", price: "About $4,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
-      4: { offer: "subsystem", price: "About $6,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
-      5: { offer: "subsystem", price: "About $8,500", time: "Fixed in the SOW", text: "Each block gets its own config, sealed grade and report, and there is one executive walkthrough." },
-      appliance: { offer: "appliance", price: "$750 – $1,500 per month", time: "Monthly review", text: "A version-locked container that your CI runs on every change. We test each tool upgrade before you get it." },
-      enterprise: { offer: "enterprise", price: "$18,000 – $30,000 per year", time: "Annual agreement", text: "The appliance for several projects or sites. Projects, reviews and audits by us are fixed in the agreement." }
-    };
-    var SIZES = {
-      s: "Every fault is graded. At this size nothing needs a sample.",
-      m: "Every CWE and temporal fault is graded. The plain operator faults are a sample, and the lower end of its 95% interval has to clear the threshold.",
-      l: "This is above the size that we recommend today. We would first cut the block down to the logic behind its alert, error, lock and privilege outputs, and tell you if it still does not fit."
-    };
-    var CLASSES = "  fault_classes: [operator, temporal, cwe_1262, cwe_1280, cwe_1271]\n";
-    var SAMPLED = "  strict_coverage_classes: [temporal, cwe_1262, cwe_1280, cwe_1271]\n" +
-      "  sampling: stratified\n  max_mutants_per_split: 60\n  strict_ci_gate: true\n";
-    var YAML = {
-      s: "mutation:\n" + CLASSES + "  max_mutants: 1000",
-      m: "mutation:\n" + CLASSES + SAMPLED + "  cone_slicing: true",
-      l: "mutation:\n" + CLASSES + SAMPLED + "  security_coi: true\n  cone_slicing: true"
-    };
-    var CI = {
-      airgap: "No network: run_airgapped.sh packs one file. Carry it across and run it with the network off.",
-      gitlab: "GitLab CI: use .gitlab-ci.lemma-gate.yml. JUnit shows in merge requests; the SARIF report widget depends on your GitLab tier and version.",
-      jenkins: "Jenkins: use Jenkinsfile.lemma-gate. It publishes JUnit and archives the waveform report.",
-      github: "GitHub Actions: use the action lemma-silicon/lemma-gate@v0.8.0."
-    };
-    var FLOW = {
-      vcs: "vcs_check.sh",
-      xcelium: "xcelium_check.sh",
-      questa: "questa_formal.do",
-      jasper: "jasper_check.tcl"
-    };
-    var order = $("#e-order");
-
-    function update() {
-      var scope = SCOPES[form.elements.scope.value];
-      var size = form.elements.size.value;
-      $("#e-price").textContent = scope.price;
-      $("#e-time").textContent = scope.time;
-
-      var lines = [scope.text, SIZES[size], CI[form.elements.ci.value]];
-      var script = FLOW[form.elements.flow.value];
-      if (script) {
-        lines.push("Commercial tool: run " + script + " from the validation kit on your own licence. Ready for client-hosted verification; statically dual-parser verified. We have not run this tool.");
+    var OUT = 2;
+    var SCOPE = 1;
+    var RULES = {
+      scope: {
+        one: [0, "One module has a fixed price."],
+        multi: [0, "3 to 5 blocks with one build environment have a fixed price range."],
+        subsystem: [SCOPE, "Blocks that depend on each other, or another number of blocks, are scoped with you first."]
+      },
+      goal: {
+        effect: [0, "This is the question that Lemma Audit answers."],
+        cdc: [OUT, "The structure of a crossing, metastability and timing stay with your CDC and timing tools."],
+        cert: [OUT, "Lemma Audit is no certification and no sign-off."]
+      },
+      language: {
+        sv: [0, "The front end reads Verilog and SystemVerilog."],
+        mixed: [SCOPE, "Vendor cells and encrypted parts need a model that the front end can read."],
+        no: [OUT, "The front end cannot read VHDL or fully encrypted RTL."]
+      },
+      size: {
+        fit: [0, "The size is within our supported range."],
+        large: [SCOPE, "Above 10,000 word-level cells we first agree which part of the logic is assessed."],
+        unknown: [SCOPE, "We need the size. The free Lemma Gate prints it for you."]
+      },
+      clocks: {
+        one: [0, "One clock is supported."],
+        two: [0, "The protocol of a crossing between two clocks is supported. Its structure is not assessed."],
+        many: [SCOPE, "With more than two clocks, we first look at how they are related."]
+      },
+      suite: {
+        pass: [0, "The assertions pass today, so they can be assessed."],
+        fail: [SCOPE, "Assertions that fail have to be corrected or set aside before an assessment."],
+        none: [SCOPE, "There is nothing to assess yet. We can discuss how to start."]
       }
-      var list = $("#e-posture");
-      list.textContent = "";
-      lines.forEach(function (line) {
-        var item = document.createElement("li");
-        item.textContent = line;
-        list.appendChild(item);
-      });
-      $("#e-yaml").textContent = YAML[size];
-      order.textContent = scope.offer ? "Use this in my request" : "Get lemma-gate";
-      order.href = scope.offer ? "#audit-request" : "https://github.com/lemma-silicon/lemma-gate#grade-your-own-assertions";
-      order.setAttribute("data-offer", scope.offer);
+    };
+    var RESULTS = [
+      ["Eligible for Fixed Pricing", "status--pass"],
+      ["Requires Technical Scoping", "status--gate"],
+      ["Outside Current Scope", "status--fail"]
+    ];
+    var PRICES = { one: "Single-Module Assessment, from $2,500", multi: "Multi-Block Assessment, $6,500 – $12,000" };
+    var use = $("#w-use");
+    var status = $("#w-status");
+
+    function assess() {
+      var found = Object.keys(RULES).map(function (name) { return RULES[name][form.elements[name].value]; });
+      var level = Math.max.apply(null, found.map(function (rule) { return rule[0]; }));
+      return { level: level, reasons: found.filter(function (rule) { return rule[0] === level; }).map(function (rule) { return rule[1]; }) };
     }
 
-    order.addEventListener("click", function () {
+    function update() {
+      var result = assess();
+      var scope = form.elements.scope.value;
+      status.textContent = RESULTS[result.level][0];
+      status.className = "status " + RESULTS[result.level][1];
+      $("#w-price").textContent = result.level === 0 ? PRICES[scope] :
+        result.level === SCOPE ? "Custom scoped. The scoping call costs nothing." : "We would tell you so at no cost.";
+      var list = $("#w-reasons");
+      list.textContent = "";
+      result.reasons.forEach(function (reason) {
+        var item = document.createElement("li");
+        item.textContent = reason;
+        list.appendChild(item);
+      });
+    }
+
+    use.addEventListener("click", function () {
+      var result = assess();
+      var scope = form.elements.scope.value;
+      worksheetResult = RESULTS[result.level][0];
       var select = $("#f-track");
-      if (!select || !order.getAttribute("data-offer")) return;
-      select.value = order.getAttribute("data-offer");
-      select.dispatchEvent(new Event("change", { bubbles: true }));
+      if (select) select.value = result.level === OUT ? "custom" : { one: "module", multi: "multi", subsystem: "subsystem" }[scope];
+      document.dispatchEvent(new Event("worksheet-used"));
     });
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     form.addEventListener("submit", function (event) { event.preventDefault(); });
     update();
+    window.addEventListener("pageshow", update);
   }
 
   function initOrder() {
@@ -543,7 +556,7 @@
     initCopyButtons();
     initPrint();
     initScoping();
-    initEstimator();
+    initWorksheet();
     initOrder();
   }
 

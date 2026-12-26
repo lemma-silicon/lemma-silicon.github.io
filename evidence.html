@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence · OpenTitan benchmarks and records · Lemma Silicon</title>
+  <title>Results on third-party RTL · Lemma Silicon</title>
   <meta name="description" content="Graded assertion suites for OpenTitan rv_timer and xbar_main, with raw and effective kill rates, 95% intervals, waveforms, hashes and limits.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/evidence.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
-  <meta property="og:title" content="Evidence · OpenTitan benchmarks and records · Lemma Silicon">
+  <meta property="og:title" content="Results on third-party RTL · Lemma Silicon">
   <meta property="og:description" content="Graded assertion suites for OpenTitan rv_timer and xbar_main, with raw and effective kill rates, 95% intervals, waveforms, hashes and limits.">
   <meta property="og:url" content="https://lemmasilicon.dev/evidence.html">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lemma Silicon: your assertions pass. Would they catch a bug?">
+  <meta property="og:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Evidence · OpenTitan benchmarks and records · Lemma Silicon">
+  <meta name="twitter:title" content="Results on third-party RTL · Lemma Silicon">
   <meta name="twitter:description" content="Graded assertion suites for OpenTitan rv_timer and xbar_main, with raw and effective kill rates, 95% intervals, waveforms, hashes and limits.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
-  <meta name="twitter:image:alt" content="Lemma Silicon: your assertions pass. Would they catch a bug?">
+  <meta name="twitter:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,11 +47,12 @@
       <span class="wordmark"><b>Lemma</b> Silicon</span></a>
       <nav class="nav-primary" aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="/engagements.html">The Audit</a></li>
-          <li><a href="/evidence.html" aria-current="page">Evidence</a></li>
-          <li><a href="/security.html">Security</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">GitHub</a></li>
+          <li><a href="/index.html#product">Product</a></li>
+          <li><a href="/methodology.html">Methodology</a></li>
+          <li><a href="/evidence.html" aria-current="page">Results</a></li>
+          <li><a href="/compatibility.html">Compatibility</a></li>
+          <li><a href="/engagements.html">Pricing</a></li>
+          <li><a href="/security.html">Trust</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -59,7 +60,7 @@
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#audit-request">Grade One Module</a>
+        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#request">Grade One Module</a>
         <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -84,23 +85,27 @@
     </div>
     <nav aria-label="Mobile">
       <a href="/">Home</a>
-      <a href="/engagements.html">The Audit</a>
-      <a href="/evidence.html" aria-current="page">Evidence</a>
-      <a href="/security.html">Security</a>
+      <a href="/index.html#product">Product</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/evidence.html" aria-current="page">Results</a>
+      <a href="/compatibility.html">Compatibility</a>
+      <a href="/engagements.html">Pricing</a>
+      <a href="/security.html">Trust</a>
       <a href="/about.html">About</a>
+      <a href="/partners.html">For DV partners</a>
       <a href="/legal.html">Legal</a>
-      <a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn btn--primary" href="/engagements.html#audit-request">Grade One Module</a>
+    <a class="btn btn--primary" href="/engagements.html#request">Grade One Module</a>
   </div>
 
   <main id="main">
   <section class="page-head">
     <div class="container">
-      <p class="kicker">Evidence</p>
-      <h1>Records, not claims.</h1>
+      <p class="kicker">Results</p>
+      <h1>Every result comes with its record.</h1>
       <p class="lead">Each result below comes from an attestation that you can repeat with open tools. What did not pass, and where a result stops, is written beside it.</p>
       <ul class="jump" aria-label="On this page">
+        <li><a href="#summary">Summary</a></li>
         <li><a href="#upstream-suite">An upstream suite, graded</a></li>
         <li><a href="#multiclock">Two clocks</a></li>
         <li><a href="#reports">2-page reports</a></li>
@@ -114,10 +119,36 @@
     </div>
   </section>
 
+  <section class="section section--tight" id="summary" aria-labelledby="summary-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="summary-title">All grades of third-party RTL</h2>
+        <p>What passed, what failed, and how each one is read by <a href="/methodology.html">LVEF v1.0</a>.</p>
+      </div>
+      <!-- RESULTS_TABLE: written by scripts/update_opentitan_evidence.py. Do not edit by hand. -->
+      <div class="table-wrap table-wrap--stack" data-reveal>
+        <table class="table-stack results">
+          <caption>Grades of third-party RTL, including the ones that failed. Raw counts every fault. Effective leaves out the faults that are proven to change no output.</caption>
+          <thead><tr><th scope="col">Block</th><th scope="col">Assertions from</th><th scope="col">Mode and scope</th><th scope="col">Raw</th><th scope="col">Effective</th><th scope="col">Outcome</th><th scope="col">Engine</th><th scope="col">Replay</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">OpenTitan <code>rv_timer</code></th><td data-label="Assertions from">An AI model</td><td data-label="Mode and scope">Predeclared holdout<span class="delta">88 held-out faults</span></td><td data-label="Raw"><b>88.6%</b><span class="delta">78 of 88</span></td><td data-label="Effective"><b>97.5%</b><span class="delta">78 of 80</span></td><td data-label="Outcome"><span class="status status--gate">Conditional</span><span class="delta">Recorded verdict: PASS at 85% effective</span></td><td data-label="Engine">v0.4.0</td><td data-label="Replay"><a href="/evidence.html#clean-room">Record</a><br><a href="https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/benchmarks/opentitan_rv_timer" rel="noopener">Replay</a></td></tr>
+            <tr><th scope="row">OpenTitan <code>xbar_main</code></th><td data-label="Assertions from">An AI model</td><td data-label="Mode and scope">Predeclared holdout<span class="delta">60 held-out faults, sampled</span></td><td data-label="Raw"><b>83.3%</b><span class="delta">50 of 60</span></td><td data-label="Effective"><b>94.3%</b><span class="delta">50 of 53</span></td><td data-label="Outcome"><span class="status status--gate">Conditional</span><span class="delta">Recorded verdict: PASS at 85% effective</span></td><td data-label="Engine">v0.6.0</td><td data-label="Replay"><a href="/evidence.html#subsystem">Record</a><br><a href="https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/benchmarks/opentitan_xbar_main" rel="noopener">Replay</a></td></tr>
+            <tr><th scope="row">OpenTitan <code>tlul_adapter_sram</code></th><td data-label="Assertions from">An AI model</td><td data-label="Mode and scope">Development<span class="delta">72 held-out faults. Not a clean blind run</span></td><td data-label="Raw"><b>62.5%</b><span class="delta">45 of 72</span></td><td data-label="Effective"><b>91.8%</b><span class="delta">45 of 49</span></td><td data-label="Outcome"><span class="status status--gate">Conditional</span><span class="delta">Recorded verdict: PASS at 80% effective</span></td><td data-label="Engine">v0.3.0</td><td data-label="Replay"><a href="/evidence.html#opentitan">Record</a><br><a href="https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/benchmarks/opentitan_tlul_adapter_sram" rel="noopener">Replay</a></td></tr>
+            <tr><th scope="row">OpenTitan <code>alert_handler_esc_timer</code></th><td data-label="Assertions from">Its own upstream authors</td><td data-label="Mode and scope">Development<span class="delta">All 107 faults that can be graded</span></td><td data-label="Raw"><b>55.1%</b><span class="delta">59 of 107</span></td><td data-label="Effective"><b>62.1%</b><span class="delta">59 of 95</span></td><td data-label="Outcome"><span class="status status--fail">Review required</span><span class="delta">Recorded verdict: FAIL at 90% effective</span></td><td data-label="Engine">v0.8.0</td><td data-label="Replay"><a href="/evidence.html#upstream-suite">Record</a><br><a href="https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/benchmarks/upstream_suite_alert_handler_esc_timer" rel="noopener">Replay</a></td></tr>
+            <tr><th scope="row">pulp-platform <code>cc_cdc_fifo_gray</code></th><td data-label="Assertions from">Lemma Silicon</td><td data-label="Mode and scope">Development<span class="delta">All 45 faults that can be graded</span></td><td data-label="Raw"><b>84.4%</b><span class="delta">38 of 45</span></td><td data-label="Effective"><b>90.5%</b><span class="delta">38 of 42</span></td><td data-label="Outcome"><span class="status status--fail">Review required</span><span class="delta">Recorded verdict: FAIL at 90% effective</span></td><td data-label="Engine">v0.8.0</td><td data-label="Replay"><a href="/evidence.html#multiclock">Record</a><br><a href="https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/benchmarks/multiclock_cdc_fifo_gray" rel="noopener">Replay</a></td></tr>
+            <tr><th scope="row">OpenTitan <code>tlul_adapter_sram</code>, first grade</th><td data-label="Assertions from">An AI model</td><td data-label="Mode and scope">Development<span class="delta">72 held-out faults. Not a clean blind run</span></td><td data-label="Raw"><b>56.9%</b><span class="delta">41 of 72</span></td><td data-label="Effective">Not measured<span class="delta">No equivalence proofs yet</span></td><td data-label="Outcome"><span class="status status--fail">Review required</span><span class="delta">Recorded verdict: FAIL at 80% raw</span></td><td data-label="Engine">v0.2.0</td><td data-label="Replay"><a href="/evidence.html#opentitan">Record</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt" data-reveal>All rows were recorded before LVEF v1.0. The outcome is our reading of each record by the <a href="/methodology.html#dispositions">LVEF v1.0 dispositions</a>, and the verdict of that release stands below it. Two later development grades are in the <a href="/evidence.html#reports">2-page reports</a>. The rows differ in fault set, threshold and engine version, so they are <a href="/methodology.html#comparison">not eligible for comparison</a> with one another. OpenTitan is public, so an AI model may have seen this RTL in training. The faults are planted, and no defect in OpenTitan or pulp-platform is claimed.</p>
+      <!-- /RESULTS_TABLE -->
+    </div>
+  </section>
+
   <section class="section section--tight" id="upstream-suite" aria-labelledby="upstream-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Start here · no assertion written by us</p>
+        <p class="kicker">No assertion written by us</p>
         <h2 id="upstream-title">Your assertions pass. Here is what escaped.</h2>
         <p>OpenTitan’s escalation timer, graded with the assertions that its own authors wrote for it. OpenTitan is a third-party open-source project, and no endorsement is implied.</p>
       </div>
@@ -696,8 +727,8 @@ jobs:
       </div>
       <div class="card case-status" data-reveal>
         <span class="status status--pending">None published yet</span>
-        <p>Public evidence covers open-source RTL only. Commercial client engagements operate under strict NDA; anonymized case studies will follow as Founding Partner audits close.</p>
-        <p><a class="btn" href="/engagements.html#design-partner">See the Founding Partner slots</a></p>
+        <p>Public evidence covers open-source RTL only. Client assessments run under NDA. Anonymized case studies will follow as Founding Design Partner assessments close.</p>
+        <p><a class="btn" href="/engagements.html#design-partner">Ask about Founding Design Partner places</a></p>
       </div>
     </div>
   </section>
@@ -707,7 +738,7 @@ jobs:
       <div class="section-head" data-reveal>
         <p class="kicker">Earlier research and development</p>
         <h2 id="archive-title">Engineering Archive</h2>
-        <p>Records from before the Assertion Trust Audit: layout runs on an open process with OpenROAD, a repair oracle, tests of our own models, and our first public sample. None of it is part of the audit. It stays here because the records are public and include what failed. The names FIELD, Gate G3 and Doctrine are our internal labels from that time.</p>
+        <p>Records from before our present offer: layout runs on an open process with OpenROAD, a repair oracle, tests of our own models, and our first public sample. None of it is part of an assessment. It stays here because the records are public and include what failed. The names FIELD, Gate G3 and Doctrine are our internal labels from that time.</p>
       </div>
       <figure class="die die--archive" data-reveal>
         <div class="die-frame"><img loading="lazy" src="/assets/img/neorv32-layout-800.webp" width="800" height="800" alt="Physical layout of a NEORV32 RISC-V system-on-chip on the SKY130 process"></div>
@@ -940,8 +971,8 @@ jobs:
     <div class="container">
       <div class="banner">
         <h2 id="evidence-cta-title">Want this record for your own block?</h2>
-        <p>One module, $1,500, and $0 if zero non-equivalent surviving faults are found.</p>
-        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/engagements.html#audit-request">Grade One Module</a></div>
+        <p>A Single-Module Assessment starts at $2,500, with a delivery guarantee.</p>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/engagements.html#request">Grade One Module</a></div>
       </div>
     </div>
   </section>
@@ -959,45 +990,57 @@ jobs:
   <path fill="url(#lg-foot)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
 </svg>
           <span class="wordmark"><b>Lemma</b> Silicon</span></a>
-          <p>Independent grading of RTL assertions, with proofs and waveforms that you can repeat.</p>
+          <p><strong>Independent Verification Assurance.</strong> Verification confidence. Independently measured.</p>
           <p>Dhaka &amp; Global Remote</p>
         </div>
         <div>
-          <h2>Site</h2>
+          <h2>Product</h2>
           <ul>
-            <li><a href="/engagements.html">The Audit</a></li>
-            <li><a href="/evidence.html">Evidence</a></li>
-            <li><a href="/security.html">Security</a></li>
-            <li><a href="/about.html">About</a></li>
-            <li><a href="/engagements.html#audit-request">Request an audit</a></li>
-            <li><a href="/legal.html">Legal</a></li>
+            <li><a href="/engagements.html#lemma-gate">Lemma Gate</a></li>
+            <li><a href="/engagements.html#lemma-audit">Lemma Audit</a></li>
+            <li><a href="/engagements.html#lemma-assurance">Lemma Assurance</a></li>
+            <li><a href="/methodology.html">LVEF v1.0</a></li>
+            <li><a href="/demos/opentitan-rv-timer-executive.html">Sample report</a></li>
           </ul>
         </div>
         <div>
-          <h2>Elsewhere</h2>
+          <h2>Resources</h2>
           <ul>
-            <li><a href="https://github.com/lemma-silicon" rel="noopener">GitHub Org</a></li>
+            <li><a href="/evidence.html">Results</a></li>
+            <li><a href="/compatibility.html">Compatibility</a></li>
+            <li><a href="/engagements.html#eligibility">Eligibility worksheet</a></li>
+            <li><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Lemma Gate on GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/security.html">Trust center</a></li>
+            <li><a href="/partners.html">DV and formal partners</a></li>
+            <li><a href="/engagements.html#additional">Additional services</a></li>
+            <li><a href="/legal.html">Legal</a></li>
             <li><a href="https://www.linkedin.com/company/lemma-silicon" rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
         <div>
           <h2>Contact</h2>
           <ul>
-            <li><span class="email-role">Audits</span><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Assessments</span><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></li>
             <li><span class="email-role">Founder</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
             <li><span class="email-role">Security and disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-base">
-        <span>© 2026 Lemma Silicon</span>
+        <span>© 2026 Lemma Silicon. Third-party names belong to their owners, and no endorsement is implied.</span>
         <span>No cookies, analytics or tracking scripts. Requests are built on your device and sent from your own email.</span>
       </div>
     </div>
   </footer>
 
   <div class="dock">
-    <a class="btn btn--primary" href="/engagements.html#audit-request">Grade One Module</a>
+    <a class="btn btn--primary" href="/engagements.html#request">Grade One Module</a>
     <span>No RTL needed to start</span>
   </div>
 

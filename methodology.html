@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LVEF v1.0 methodology · Lemma Silicon</title>
+  <meta name="description" content="The Lemma Verification Effectiveness Framework, version 1.0: six dimensions, engineering dispositions, assessment modes, comparison eligibility and limitations.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0C1017">
+  <link rel="canonical" href="https://lemmasilicon.dev/methodology.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lemma Silicon">
+  <meta property="og:title" content="LVEF v1.0 methodology · Lemma Silicon">
+  <meta property="og:description" content="The Lemma Verification Effectiveness Framework, version 1.0: six dimensions, engineering dispositions, assessment modes, comparison eligibility and limitations.">
+  <meta property="og:url" content="https://lemmasilicon.dev/methodology.html">
+  <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LVEF v1.0 methodology · Lemma Silicon">
+  <meta name="twitter:description" content="The Lemma Verification Effectiveness Framework, version 1.0: six dimensions, engineering dispositions, assessment modes, comparison eligibility and limitations.">
+  <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js"></script>
+</head>
+<body class="is-document">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-head)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-head)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
+</svg>
+      <span class="wordmark"><b>Lemma</b> Silicon</span></a>
+      <nav class="nav-primary" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/index.html#product">Product</a></li>
+          <li><a href="/methodology.html" aria-current="page">Methodology</a></li>
+          <li><a href="/evidence.html">Results</a></li>
+          <li><a href="/compatibility.html">Compatibility</a></li>
+          <li><a href="/engagements.html">Pricing</a></li>
+          <li><a href="/security.html">Trust</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#request">Grade One Module</a>
+        <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" aria-hidden="true"></div>
+  <div class="drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="drawer-head">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-drawer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-drawer)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-drawer)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
+</svg>
+      <span class="wordmark"><b>Lemma</b> Silicon</span></a>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/index.html#product">Product</a>
+      <a href="/methodology.html" aria-current="page">Methodology</a>
+      <a href="/evidence.html">Results</a>
+      <a href="/compatibility.html">Compatibility</a>
+      <a href="/engagements.html">Pricing</a>
+      <a href="/security.html">Trust</a>
+      <a href="/about.html">About</a>
+      <a href="/partners.html">For DV partners</a>
+      <a href="/legal.html">Legal</a>
+    </nav>
+    <a class="btn btn--primary" href="/engagements.html#request">Grade One Module</a>
+  </div>
+
+  <main id="main">
+  <section class="page-head">
+    <div class="container">
+      <p class="kicker">Methodology</p>
+      <h1>LVEF v1.0</h1>
+      <p class="lead"><strong>The Lemma Verification Effectiveness Framework.</strong> How we measure whether a set of RTL assertions would notice a fault, how the result is stated, and where the method stops.</p>
+      <dl class="doc-meta">
+        <div><dt>Version</dt><dd>1.0, 26 December 2026</dd></div>
+        <div><dt>Author</dt><dd>S. B. Mahafuj Bondhon, Lemma Silicon</dd></div>
+        <div><dt>Status</dt><dd>Proprietary, documented and open for technical review. It is not an industry standard</dd></div>
+      </dl>
+      <div class="btn-row mt">
+        <button class="btn btn--primary" type="button" data-print>Print or save as PDF</button>
+        <a class="btn" href="#review">Send a technical review</a>
+      </div>
+      <ul class="jump" aria-label="On this page">
+        <li><a href="#purpose">Purpose</a></li>
+        <li><a href="#dimensions">Dimensions</a></li>
+        <li><a href="#dispositions">Dispositions</a></li>
+        <li><a href="#modes">Development and holdout</a></li>
+        <li><a href="#comparison">Comparison eligibility</a></li>
+        <li><a href="#limits">Limitations</a></li>
+        <li><a href="#status">Implementation status</a></li>
+        <li><a href="#review">Technical review</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="purpose" aria-labelledby="purpose-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="purpose-title">1. Purpose</h2>
+        <p>A passing assertion says that no violation was found. LVEF asks the next question: if the design contained this fault, would an assertion fail?</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>What is assessed</h3>
+          <p>A set of SystemVerilog assertions or a formal harness, together with the RTL that it checks. The origin of the assertions does not matter: engineers, an AI tool or both.</p>
+          <p>The result supports a review by the engineers who own the block. It takes no decision for them.</p>
+        </div>
+        <div class="card">
+          <h3>How one assessment runs</h3>
+          <ol>
+            <li>Every input and every tool version is recorded, the inputs by SHA-256.</li>
+            <li>The assertions are proven on the unchanged design, and each trigger is shown to be reachable.</li>
+            <li>A catalogue of small faults is declared, with what it includes and what it leaves out.</li>
+            <li>For each fault, a solver finds an assertion that fails, or proves that the fault changes no output, or shows a waveform of what escaped.</li>
+            <li>A versioned record is written. Another machine can repeat it and compare.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="dimensions" aria-labelledby="dimensions-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="dimensions-title">2. Six dimensions, reported separately</h2>
+        <p>There is no combined score and no letter grade. One number would hide the reason for a result.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The six dimensions of LVEF v1.0</caption>
+          <thead><tr><th scope="col">Dimension</th><th scope="col">What it states</th><th scope="col">How it is calculated</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assertion effectiveness</th><td data-label="States">The share of faults that made an assertion fail. It is always given twice, raw and effective, and each with its 95% Wilson interval.</td><td data-label="Calculated"><strong>Raw:</strong> noticed ÷ graded.<br><strong>Effective:</strong> noticed ÷ (graded − proven equivalent). An equivalent fault changes no output, so no assertion could notice it.</td></tr>
+            <tr><th scope="row">Assessment completeness</th><td data-label="States">How much of the declared catalogue ran to the end, without a time limit or a tool error.</td><td data-label="Calculated">Completed ÷ declared, in percent</td></tr>
+            <tr><th scope="row">Classification certainty</th><td data-label="States">How many of the graded faults have a conclusive class.</td><td data-label="Calculated">Conclusive ÷ graded. The undecided ones are listed by name.</td></tr>
+            <tr><th scope="row">Catalogue scope</th><td data-label="States">What was in the catalogue and what was not.</td><td data-label="Calculated">Counts of completed, excluded, unsupported and inconclusive items, with the reason for each</td></tr>
+            <tr><th scope="row">Reproducibility status</th><td data-label="States">Whether the record was repeated, and what came out.</td><td data-label="Calculated">Not replayed, replayed with an identical result, or replayed with a different result</td></tr>
+            <tr><th scope="row">Assessment mode</th><td data-label="States">Whether the assertions could have been adapted to the faults.</td><td data-label="Calculated">Development or predeclared holdout, see <a href="#modes">section 4</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <h3>A worked example from a public record</h3>
+        <p>The holdout grade of OpenTitan <code>rv_timer</code> has 88 faults. 78 made an assertion fail, 8 are proven equivalent, 1 escaped, and on 1 the solver stopped without an answer.</p>
+        <ul>
+          <li>Raw effectiveness: 78 ÷ 88 = 88.6%, interval 80.3% to 93.7%.</li>
+          <li>Effective: 78 ÷ (88 − 8) = 97.5%, interval 91.3% to 99.3%. The undecided fault stays in the denominator, so it counts against the suite.</li>
+          <li>Completeness and certainty: 87 ÷ 88 = 98.9%.</li>
+        </ul>
+        <p><a class="card-link" href="/evidence.html#clean-room">Open the record <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="dispositions" aria-labelledby="dispositions-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="dispositions-title">3. Engineering dispositions</h2>
+        <p>The disposition says what an engineer should do with the result. The criteria come from the policy of the customer and are written down before the assessment. The rules are read from the top, and the first one that fits applies.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The seven engineering dispositions</caption>
+          <thead><tr><th scope="col">Disposition</th><th scope="col">When it applies</th><th scope="col">What to do next</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="status status--na">Not assessed</span></th><td data-label="Applies">There is no record, or there is no assertion to assess.</td><td data-label="Next">Provide a suite, or remove the block from the scope.</td></tr>
+            <tr><th scope="row"><span class="status status--na">Unsupported</span></th><td data-label="Applies">The front end or the engine cannot read the design or a property.</td><td data-label="Next">Check the <a href="/compatibility.html">compatibility matrix</a>, or change the configuration.</td></tr>
+            <tr><th scope="row"><span class="status status--fail">Review required</span></th><td data-label="Applies">A criterion is not met, and no unfinished or undecided item could change that.</td><td data-label="Next">Work through the action plan, then assess again.</td></tr>
+            <tr><th scope="row"><span class="status status--pending">Incomplete</span></th><td data-label="Applies">A time limit, a memory limit or a tool error kept a required check from ending.</td><td data-label="Next">Raise the limit or reduce the scope, then run the open items.</td></tr>
+            <tr><th scope="row"><span class="status status--pending">Inconclusive</span></th><td data-label="Applies">The checks ended, but undecided faults are too many or could change the answer.</td><td data-label="Next">Decide the named faults by hand or with another engine.</td></tr>
+            <tr><th scope="row"><span class="status status--gate">Conditional</span></th><td data-label="Applies">Every criterion is met, and named points stay open.</td><td data-label="Next">A responsible engineer accepts or closes each point.</td></tr>
+            <tr><th scope="row"><span class="status status--pass">Criteria met</span></th><td data-label="Applies">Every criterion of the policy is met, and no point is open.</td><td data-label="Next">Keep the record as the baseline.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note mt">A disposition supports an engineering decision. It is never a statement that a design is ready for release or for silicon.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="modes" aria-labelledby="modes-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="modes-title">4. Development assessment and predeclared independent holdout</h2>
+        <p>The two modes answer different questions. Each record names its mode, and a result of one is never shown as a result of the other.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The two assessment modes</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Development assessment</th><th scope="col">Predeclared independent holdout</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Purpose</th><td data-label="Development">Find gaps and close them</td><td data-label="Holdout">Measure a finished suite once, on faults that it was not tuned for</td></tr>
+            <tr><th scope="row">Who sees the faults</th><td data-label="Development">The team, at any time</td><td data-label="Holdout">Nobody who works on the assertions, until the suite is frozen</td></tr>
+            <tr><th scope="row">What is fixed before</th><td data-label="Development">The configuration</td><td data-label="Holdout">The configuration, a secret salt, and the SHA-256 of the fault set</td></tr>
+            <tr><th scope="row">What it supports</th><td data-label="Development">Daily engineering work and the action plan</td><td data-label="Holdout">A statement about faults of the same catalogue that the suite had not seen</td></tr>
+            <tr><th scope="row">What it does not show</th><td data-label="Development">How the suite does on unseen faults, because it may have been adapted</td><td data-label="Holdout">That no assertion copies the RTL. Such an assertion notices faults in both sets</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <h3>What the commitment proves on a machine that you administer</h3>
+        <p>The published hash shows that the fault set was fixed before the grade and is the one that was graded. It does not keep a person with access to the machine from looking at the faults earlier. On an offline run that the customer administers, that separation is a matter of procedure, and no hardware enforces it. Where it matters, a second person holds the salt until the suite is frozen, and the report says who had access to it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="comparison" aria-labelledby="comparison-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="comparison-title">5. Comparison eligibility</h2>
+        <p>Two rates may be put side by side only after a check of what changed between the records: the methodology version, the tool versions, the hashes of RTL and assertions, the catalogue and its sampling, and the policy.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The four results of the comparison check</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Directly comparable</th><td data-label="Meaning">Nothing that affects the measurement changed. A difference comes from the design or from its assertions.</td></tr>
+            <tr><th scope="row">Conditionally comparable</th><td data-label="Meaning">Something changed that may affect the measurement. The rates may be compared only with the listed changes beside them.</td></tr>
+            <tr><th scope="row">Baseline reset required</th><td data-label="Meaning">The change is too large for the old record to serve as a baseline. The new record starts a new one.</td></tr>
+            <tr><th scope="row">Insufficient information</th><td data-label="Meaning">A record lacks a hash, a version or a setting that the check needs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">Rates of two different blocks or of two suppliers are never ranked by this method. Their catalogues differ.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="catalogue" aria-labelledby="catalogue-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="catalogue-title">6. The fault catalogue</h2>
+        <p>Declared catalogue completion with explicit scope, exclusions, and inconclusive counts—separating general assertion effectiveness from specialized hardware security certification.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">Fault classes of the catalogue</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">Examples of what is changed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Operator</th><td data-label="Examples">A comparison, a logic operator, an arithmetic operator or a constant</td></tr>
+            <tr><th scope="row">Temporal</th><td data-label="Examples">An output that comes one cycle late, or a pulse that is cut short</td></tr>
+            <tr><th scope="row">CWE-1262, register lock</th><td data-label="Examples">A lock or a write enable that no longer holds</td></tr>
+            <tr><th scope="row">CWE-1280, access check</th><td data-label="Examples">An error, privilege or address check that is weaker or acts too late</td></tr>
+            <tr><th scope="row">CWE-1271, reset value</th><td data-label="Examples">A register with a wrong value after reset</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">The three CWE classes hold examples of each weakness that can be made automatically. They are no full test for a CWE entry. Faults that do not elaborate, that change nothing in the netlist, or that repeat another fault are excluded and counted.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="limits" aria-labelledby="limits-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="limits-title">7. Limitations</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Of the measurement</h3>
+          <ul>
+            <li>Planted faults are a model of real defects. A high rate does not show that a design is free of defects.</li>
+            <li>A rate depends on the catalogue and on its settings. It has no meaning without them.</li>
+            <li>Assertions are checked against each fault up to a bounded number of cycles, which the record states. A failure that needs more cycles counts as an escape.</li>
+            <li>An assertion that states a wrong requirement can still notice faults. Whether the requirement is right stays with the engineers.</li>
+            <li>A small number of faults gives a wide interval. Read the interval before the rate.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Of the scope</h3>
+          <ul>
+            <li>Metastability, the structure of clock and reset crossings, timing and power are outside of the method.</li>
+            <li>It does not assess UVM testbenches, functional coverage or a complete system on chip.</li>
+            <li>It is no certification, neither for functional safety nor for hardware security.</li>
+          </ul>
+          <h3 class="mt">What “independent” means here</h3>
+          <p>The measurement is independent of the team or the tool that wrote the assertions. Lemma Silicon wrote the methodology and the engine, and also sells assessments. That is why the engine is open source and why the public records can be replayed without us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="status" aria-labelledby="status-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="status-title">8. Implementation status</h2>
+        <p>LVEF v1.0 is a document. This is what the released engine records for it today, and what is still to come.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">Which parts of LVEF v1.0 the engine records</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">Lemma Gate v0.8.0, released</th><th scope="col">Lemma Gate v0.9.0, planned</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Effectiveness and intervals</th><td data-label="v0.8.0">In every record and report</td><td data-label="v0.9.0">Under the LVEF name and schema version</td></tr>
+            <tr><th scope="row">Completeness, certainty, scope</th><td data-label="v0.8.0">The counts are in the record. The percentages are worked out by us</td><td data-label="v0.9.0">Fields of their own</td></tr>
+            <tr><th scope="row">Holdout commitment</th><td data-label="v0.8.0">Salt and SHA-256 of the fault set</td><td data-label="v0.9.0">The mode is checked and named by the engine</td></tr>
+            <tr><th scope="row">Disposition</th><td data-label="v0.8.0">PASS or FAIL against a threshold. We assign the disposition from the record</td><td data-label="v0.9.0">Assigned by the engine from the policy of the customer</td></tr>
+            <tr><th scope="row">Comparison eligibility</th><td data-label="v0.8.0">Checked by us from the two records</td><td data-label="v0.9.0">A command that lists what changed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">All public records on this site were made before LVEF v1.0. Where we show a disposition for one, it is our reading of its figures, and the verdict of that release stands beside it.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="review" aria-labelledby="review-title">
+    <div class="container">
+      <div class="partner">
+        <div>
+          <p class="kicker">Open technical review</p>
+          <h2 id="review-title">Tell us where this is wrong.</h2>
+          <p>LVEF v1.0 has had no external review yet. We invite verification engineers, formal specialists and researchers to challenge a definition, a rule or a limit that is missing. We answer each review in writing, and a correction that we accept is published in the next version, with your name if you agree.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="mailto:founder@lemmasilicon.dev?subject=LVEF%20v1.0%20technical%20review">Send a review</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/issues" rel="noopener">Open a public issue</a></div>
+        </div>
+        <ul>
+          <li><strong>Definitions.</strong> Is a dimension ambiguous, or can it be gamed?</li>
+          <li><strong>Dispositions.</strong> Is there a case that no rule covers, or that the wrong rule catches?</li>
+          <li><strong>Catalogue.</strong> Which class of fault matters in your designs and is absent?</li>
+          <li><strong>Comparison.</strong> Which change should reset a baseline?</li>
+        </ul>
+      </div>
+      <p class="small text-2 mt"><strong>Version history.</strong> 1.0, 26 December 2026: first publication. © 2026 Lemma Silicon. You may read, print, quote and cite this document with its version.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-foot)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-foot)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
+</svg>
+          <span class="wordmark"><b>Lemma</b> Silicon</span></a>
+          <p><strong>Independent Verification Assurance.</strong> Verification confidence. Independently measured.</p>
+          <p>Dhaka &amp; Global Remote</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/engagements.html#lemma-gate">Lemma Gate</a></li>
+            <li><a href="/engagements.html#lemma-audit">Lemma Audit</a></li>
+            <li><a href="/engagements.html#lemma-assurance">Lemma Assurance</a></li>
+            <li><a href="/methodology.html">LVEF v1.0</a></li>
+            <li><a href="/demos/opentitan-rv-timer-executive.html">Sample report</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/evidence.html">Results</a></li>
+            <li><a href="/compatibility.html">Compatibility</a></li>
+            <li><a href="/engagements.html#eligibility">Eligibility worksheet</a></li>
+            <li><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Lemma Gate on GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/security.html">Trust center</a></li>
+            <li><a href="/partners.html">DV and formal partners</a></li>
+            <li><a href="/engagements.html#additional">Additional services</a></li>
+            <li><a href="/legal.html">Legal</a></li>
+            <li><a href="https://www.linkedin.com/company/lemma-silicon" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><span class="email-role">Assessments</span><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Founder</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Security and disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Lemma Silicon. Third-party names belong to their owners, and no endorsement is implied.</span>
+        <span>No cookies, analytics or tracking scripts. Requests are built on your device and sent from your own email.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn--primary" href="/engagements.html#request">Grade One Module</a>
+    <span>No RTL needed to start</span>
+  </div>
+
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

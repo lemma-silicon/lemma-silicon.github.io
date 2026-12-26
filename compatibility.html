@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility matrix · Lemma Silicon</title>
+  <meta name="description" content="Which engines, platforms, CI systems, formats and commercial tools Lemma Gate works with, under six fixed support labels, and what each label rests on.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0C1017">
+  <link rel="canonical" href="https://lemmasilicon.dev/compatibility.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lemma Silicon">
+  <meta property="og:title" content="Compatibility matrix · Lemma Silicon">
+  <meta property="og:description" content="Which engines, platforms, CI systems, formats and commercial tools Lemma Gate works with, under six fixed support labels, and what each label rests on.">
+  <meta property="og:url" content="https://lemmasilicon.dev/compatibility.html">
+  <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compatibility matrix · Lemma Silicon">
+  <meta name="twitter:description" content="Which engines, platforms, CI systems, formats and commercial tools Lemma Gate works with, under six fixed support labels, and what each label rests on.">
+  <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-head)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-head)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
+</svg>
+      <span class="wordmark"><b>Lemma</b> Silicon</span></a>
+      <nav class="nav-primary" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/index.html#product">Product</a></li>
+          <li><a href="/methodology.html">Methodology</a></li>
+          <li><a href="/evidence.html">Results</a></li>
+          <li><a href="/compatibility.html" aria-current="page">Compatibility</a></li>
+          <li><a href="/engagements.html">Pricing</a></li>
+          <li><a href="/security.html">Trust</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm nav-cta" href="/engagements.html#request">Grade One Module</a>
+        <button class="icon-btn menu-btn" type="button" data-drawer-open aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" aria-hidden="true"></div>
+  <div class="drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="drawer-head">
+      <a class="brand" href="/">
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-drawer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-drawer)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-drawer)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
+</svg>
+      <span class="wordmark"><b>Lemma</b> Silicon</span></a>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/index.html#product">Product</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/evidence.html">Results</a>
+      <a href="/compatibility.html" aria-current="page">Compatibility</a>
+      <a href="/engagements.html">Pricing</a>
+      <a href="/security.html">Trust</a>
+      <a href="/about.html">About</a>
+      <a href="/partners.html">For DV partners</a>
+      <a href="/legal.html">Legal</a>
+    </nav>
+    <a class="btn btn--primary" href="/engagements.html#request">Grade One Module</a>
+  </div>
+
+  <main id="main">
+  <section class="page-head">
+    <div class="container">
+      <p class="kicker">Compatibility</p>
+      <h1>What runs today, and what that rests on.</h1>
+      <p class="lead">Every row has one of six labels, and each label has a fixed meaning. If we have not run something, the row says so. The matrix is for Lemma Gate v0.8.0, as of 26 December 2026.</p>
+      <ul class="jump" aria-label="On this page">
+        <li><a href="#labels">Labels</a></li>
+        <li><a href="#engines">Engines and front ends</a></li>
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#ci">CI systems</a></li>
+        <li><a href="#formats">Report formats</a></li>
+        <li><a href="#commercial">Commercial simulators and formal tools</a></li>
+        <li><a href="#design">Design features</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="labels" aria-labelledby="labels-title">
+    <div class="container">
+      <div class="section-head"><h2 id="labels-title">The six labels</h2></div>
+      <dl class="labels">
+        <div><dt><span class="status status--pass">Validated</span></dt><dd>We run it end to end ourselves, and the result is in public CI or in a public record.</dd></div>
+        <div><dt><span class="status status--info">Supported</span></dt><dd>We maintain it and check it in our CI against a schema, a linter or tests. We have not run it inside the third-party product.</dd></div>
+        <div><dt><span class="status status--gate">Preview</span></dt><dd>Built and checked in part. It has not run in its target yet, so no release decision should depend on it.</dd></div>
+        <div><dt><span class="status status--na">Community</span></dt><dd>It may work, and others may use it. We make no commitment.</dd></div>
+        <div><dt><span class="status status--pending">Planned</span></dt><dd>Not available yet.</dd></div>
+        <div><dt><span class="status status--fail">Unsupported</span></dt><dd>It does not work, or we do not offer it.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="engines" aria-labelledby="engines-title">
+    <div class="container">
+      <div class="section-head"><h2 id="engines-title">Engines and front ends</h2><p>These do the work. Each release of Lemma Gate pins them by version and SHA-256.</p></div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose matrix-table">
+          <caption class="visually-hidden">Engines and front ends</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Yosys</th><td data-label="Version">0.71+220</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Runs in public CI on every change and in every benchmark record</td></tr>
+            <tr><th scope="row">Slang</th><td data-label="Version">yosys-slang plugin of the same tool release</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Reads the RTL of the OpenTitan benchmarks. The Slang command line also checks the exported assertions in strict IEEE 1800-2017 mode</td></tr>
+            <tr><th scope="row">Verilator</th><td data-label="Version">5.055 development build, pinned</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Lint in every run. It is also the second parser of the validation kit</td></tr>
+            <tr><th scope="row">SymbiYosys</th><td data-label="Version">0.71-7</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Drives each proof and each fault check</td></tr>
+            <tr><th scope="row">Bitwuzla</th><td data-label="Version">0.9.1</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Default solver for bounded checks</td></tr>
+            <tr><th scope="row">Z3</th><td data-label="Version">4.15.5</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Default solver for reachability</td></tr>
+            <tr><th scope="row">Other releases of these tools</th><td data-label="Version">Any other</td><td data-label="Support"><span class="status status--na">Community</span></td><td data-label="Basis">They may work. An assessment by us uses the pinned set only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="platforms" aria-labelledby="platforms-title">
+    <div class="container">
+      <div class="section-head"><h2 id="platforms-title">Platforms</h2></div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose matrix-table">
+          <caption class="visually-hidden">Platforms</caption>
+          <thead><tr><th scope="col">Platform</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Linux x64, container</th><td data-label="Version">Ubuntu 24.04 base, pinned by digest</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Public CI, also with the network switched off</td></tr>
+            <tr><th scope="row">macOS, without a container</th><td data-label="Version">OSS CAD Suite 2026-12-09</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The main benchmark records were made here, and CI replays them on Linux with the same result. macOS itself is not part of the CI</td></tr>
+            <tr><th scope="row">Linux arm64, container</th><td data-label="Version">Same Dockerfile</td><td data-label="Support"><span class="status status--gate">Preview</span></td><td data-label="Basis">Built from a pinned archive. It is not part of the CI</td></tr>
+            <tr><th scope="row">Windows, native</th><td data-label="Version">Any</td><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">Not tested by us</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="ci" aria-labelledby="ci-title">
+    <div class="container">
+      <div class="section-head"><h2 id="ci-title">CI systems</h2></div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose matrix-table">
+          <caption class="visually-hidden">CI systems</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GitHub Actions</th><td data-label="Version">Ubuntu 24.04 runner</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The action runs in our own CI on every change. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/action.yml" rel="noopener">action.yml</a></td></tr>
+            <tr><th scope="row">GitLab CI</th><td data-label="Version">Template</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the CI schema of GitLab, and its scripts run in our tests. We have not run it on a GitLab server. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/.gitlab-ci.lemma-gate.yml" rel="noopener">Template</a></td></tr>
+            <tr><th scope="row">Jenkins</th><td data-label="Version">Declarative pipeline</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Accepted by the linter of a Jenkins server in our CI, and its scripts run in our tests. We have not run the pipeline as a whole. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/Jenkinsfile.lemma-gate" rel="noopener">Jenkinsfile</a></td></tr>
+            <tr><th scope="row">Offline container run</th><td data-label="Version">Docker</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Packed, loaded and run in our CI with no network and a read-only file system. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/run_airgapped.sh" rel="noopener">run_airgapped.sh</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="formats" aria-labelledby="formats-title">
+    <div class="container">
+      <div class="section-head"><h2 id="formats-title">Report formats</h2></div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose matrix-table">
+          <caption class="visually-hidden">Report formats</caption>
+          <thead><tr><th scope="col">Format</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">JSON attestation</th><td data-label="Version">Schema v2</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The versioned record behind each public result. Its digest is recomputed before we publish a figure</td></tr>
+            <tr><th scope="row">SARIF</th><td data-label="Version">2.1.0</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the published schema, checked in CI. How each server displays it was not tested</td></tr>
+            <tr><th scope="row">JUnit XML</th><td data-label="Version">Jenkins xUnit schema</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the schema, checked in CI. Import into Xray or Polarion was not tested</td></tr>
+            <tr><th scope="row">UCIS Bridge</th><td data-label="Version">UCIS 1.0 XML and JSON</td><td data-label="Support"><span class="status status--gate">Preview</span></td><td data-label="Basis">Valid for the UCIS schema and read back with PyUCIS. We have not imported it into any commercial coverage tool</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="commercial" aria-labelledby="commercial-title">
+    <div class="container">
+      <div class="section-head"><h2 id="commercial-title">Commercial simulators and formal tools</h2><p>Lemma Gate works beside these tools and replaces none of them. We hold no licence for them, so nobody at Lemma Silicon has run them on our files.</p></div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose matrix-table">
+          <caption class="visually-hidden">Commercial tools</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Synopsys VCS</th><td data-label="Version">Yours</td><td data-label="Support"><span class="status status--gate">Preview</span><span class="delta">Statically dual-parser verified; awaiting licensed partner execution</span></td><td data-label="Basis">A script that compiles and elaborates the RTL with the exported assertions</td></tr>
+            <tr><th scope="row">Cadence Xcelium</th><td data-label="Version">Yours</td><td data-label="Support"><span class="status status--gate">Preview</span><span class="delta">Statically dual-parser verified; awaiting licensed partner execution</span></td><td data-label="Basis">A script that compiles and elaborates the RTL with the exported assertions</td></tr>
+            <tr><th scope="row">Siemens Questa Formal</th><td data-label="Version">Yours</td><td data-label="Support"><span class="status status--gate">Preview</span><span class="delta">Statically dual-parser verified; awaiting licensed partner execution</span></td><td data-label="Basis">A script that reads both and starts the proofs</td></tr>
+            <tr><th scope="row">Cadence JasperGold</th><td data-label="Version">Yours</td><td data-label="Support"><span class="status status--gate">Preview</span><span class="delta">Statically dual-parser verified; awaiting licensed partner execution</span></td><td data-label="Basis">A script that reads both and starts the proofs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note mt"><strong>What would change the label.</strong> A partner or customer with a licence runs the kit on a public example and returns a small receipt without RTL. After that we name the tool version here and move the row up. <a href="/partners.html#kit">Run the validation kit</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="design" aria-labelledby="design-title">
+    <div class="container">
+      <div class="section-head"><h2 id="design-title">Design features</h2></div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose matrix-table matrix-table--plain">
+          <caption class="visually-hidden">Design features</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Synthesizable Verilog and SystemVerilog</th><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The public benchmarks</td></tr>
+            <tr><th scope="row">Bound or inline SVA</th><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">The <a href="https://github.com/lemma-silicon/lemma-gate#which-sva-you-can-write" rel="noopener">supported subset</a> is covered by the test suite. A property outside of it is named in the report and left out of the grade</td></tr>
+            <tr><th scope="row">One clock</th><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The OpenTitan benchmarks</td></tr>
+            <tr><th scope="row">Several unrelated clocks</th><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Since v0.8.0: the protocol of a crossing, shown on one public dual-clock FIFO. Its structure stays with your CDC tool</td></tr>
+            <tr><th scope="row">Blocks up to 10,000 word-level cells</th><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">The largest public record has 3,245 word-level cells. Larger blocks need technical scoping</td></tr>
+            <tr><th scope="row">LVEF dimension fields, policy and comparison command</th><td data-label="Support"><span class="status status--pending">Planned</span></td><td data-label="Basis">For v0.9.0. See the <a href="/methodology.html#status">implementation status</a></td></tr>
+            <tr><th scope="row">Liveness properties</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">Left out of the grade by name</td></tr>
+            <tr><th scope="row">VHDL and encrypted IP</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">The front end cannot read them</td></tr>
+            <tr><th scope="row">UVM testbenches, full-chip runs</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">Outside of the method</td></tr>
+            <tr><th scope="row">Metastability, CDC and RDC structure, timing</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">These stay with your CDC and sign-off tools</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compat-cta">
+    <div class="container">
+      <div class="banner">
+        <h2 id="compat-cta">Not sure whether your block fits?</h2>
+        <p>The eligibility worksheet gives an answer in one minute. It runs in your browser and sends nothing.</p>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href="/engagements.html#eligibility">Open the worksheet</a></div>
+      </div>
+      <p class="small text-2 mt">Product names are trademarks of their owners. They are used here to name the tools only. No affiliation, certification or endorsement is implied.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+<svg class="mark" viewBox="5 5 54 54" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0DF"/><stop offset=".55" stop-color="#2EC4B6"/><stop offset="1" stop-color="#1C8FA8"/></linearGradient></defs>
+  <path fill="url(#lg-foot)" d="M8 11a3 3 0 0 1 3-3h7v38h22v10H11a3 3 0 0 1-3-3z"/>
+  <path fill="currentColor" d="M56 53a3 3 0 0 1-3 3h-7V18H24V8h29a3 3 0 0 1 3 3z"/>
+  <path fill="url(#lg-foot)" d="M32 23.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>
+</svg>
+          <span class="wordmark"><b>Lemma</b> Silicon</span></a>
+          <p><strong>Independent Verification Assurance.</strong> Verification confidence. Independently measured.</p>
+          <p>Dhaka &amp; Global Remote</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/engagements.html#lemma-gate">Lemma Gate</a></li>
+            <li><a href="/engagements.html#lemma-audit">Lemma Audit</a></li>
+            <li><a href="/engagements.html#lemma-assurance">Lemma Assurance</a></li>
+            <li><a href="/methodology.html">LVEF v1.0</a></li>
+            <li><a href="/demos/opentitan-rv-timer-executive.html">Sample report</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/evidence.html">Results</a></li>
+            <li><a href="/compatibility.html">Compatibility</a></li>
+            <li><a href="/engagements.html#eligibility">Eligibility worksheet</a></li>
+            <li><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Lemma Gate on GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/security.html">Trust center</a></li>
+            <li><a href="/partners.html">DV and formal partners</a></li>
+            <li><a href="/engagements.html#additional">Additional services</a></li>
+            <li><a href="/legal.html">Legal</a></li>
+            <li><a href="https://www.linkedin.com/company/lemma-silicon" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><span class="email-role">Assessments</span><a href="mailto:engagements@lemmasilicon.dev">engagements@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Founder</span><a href="mailto:founder@lemmasilicon.dev">founder@lemmasilicon.dev</a></li>
+            <li><span class="email-role">Security and disclosure</span><a href="mailto:security@lemmasilicon.dev">security@lemmasilicon.dev</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Lemma Silicon. Third-party names belong to their owners, and no endorsement is implied.</span>
+        <span>No cookies, analytics or tracking scripts. Requests are built on your device and sent from your own email.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn--primary" href="/engagements.html#request">Grade One Module</a>
+    <span>No RTL needed to start</span>
+  </div>
+
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

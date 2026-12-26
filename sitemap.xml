@@ -2,19 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lemmasilicon.dev/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
-    <loc>https://lemmasilicon.dev/engagements.html</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://lemmasilicon.dev/order.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://lemmasilicon.dev/methodology.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/evidence.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/compatibility.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/engagements.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/security.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/partners.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/order.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/about.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://lemmasilicon.dev/legal.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://lemmasilicon.dev/demos/opentitan-esc-timer-upstream-executive.html</loc>
@@ -51,17 +75,5 @@
   <url>
     <loc>https://lemmasilicon.dev/demos/opentitan-rv-timer-report.html</loc>
     <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://lemmasilicon.dev/security.html</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://lemmasilicon.dev/about.html</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://lemmasilicon.dev/legal.html</loc>
-    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
