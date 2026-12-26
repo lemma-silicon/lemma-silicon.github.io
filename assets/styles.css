@@ -1363,6 +1363,8 @@ html:not(.js) [data-print] { display: none; }
 .results { font-size: 0.84rem; }
 .results tbody th { min-width: 176px; }
 .results tbody th code { font-size: 0.76rem; white-space: nowrap; }
+.results .half { display: block; }
+.results .half + .half { margin-top: 6px; }
 .results td b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .results .status { white-space: nowrap; }
 .results td:nth-child(4) { white-space: nowrap; }

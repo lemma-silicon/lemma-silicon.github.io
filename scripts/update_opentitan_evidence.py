@@ -53,7 +53,7 @@ DIGEST = "attestation_sha256"
 GATE = pathlib.Path.home() / "dev" / "lemma-gate"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v0.8.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v0.9.0"  # the tag that the links go to; it holds every record on these pages
 DEMOS = {
     "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",
     "opentitan_rv_timer": "opentitan-rv-timer-report.html",
@@ -95,6 +95,29 @@ SMALL_SCREENS = """/* Added by lemmasilicon.dev for small screens. The rest is t
   .sheet .actions p, .sheet .lead { font-size: 13px; }
   .sheet .facts div { display: block; }
   .sheet .facts dd { font-size: 11px; }
+  /* the audit of the classes: the name, then its six figures with their names */
+  .sheet .audit, .sheet .audit tbody, .sheet .plan, .sheet .plan tbody, .sheet .plan tr, .sheet .plan th, .sheet .plan td { display: block; width: auto; min-width: 0; }
+  .sheet .audit thead, .sheet .plan thead { display: none; }
+  .sheet .audit tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .sheet .audit th { grid-column: 1 / -1; padding: 0; border: 0; }
+  .sheet .audit td { padding: 0; border: 0; text-align: left; }
+  .sheet .audit td.none { grid-column: 1 / -1; }
+  .sheet .audit td:not(.none)::before, .sheet .plan td:nth-child(n+3)::before { display: block; font: 400 12px/1.4 var(--body); color: var(--label); }
+  .sheet .audit td:nth-child(2)::before { content: "Made"; }
+  .sheet .audit td:nth-child(3)::before { content: "Graded"; }
+  .sheet .audit td:nth-child(4)::before { content: "Noticed"; }
+  .sheet .audit td:nth-child(5)::before { content: "No effect"; }
+  .sheet .audit td:nth-child(6)::before { content: "Open"; }
+  .sheet .audit td:nth-child(7)::before { content: "Coverage"; }
+  /* the action plan: one fault below the other, each part with its name */
+  .sheet .plan th, .sheet .plan td { padding: 0 0 8px; border: 0; }
+  .sheet .plan tr:not(.drawn) { padding-top: 12px; border-top: 1px solid var(--line); }
+  .sheet .plan td, .sheet .plan td p { font-size: 13px; }
+  .sheet .plan td h2 { font-size: 14px; }
+  .sheet .plan td:nth-child(3)::before { content: "Recommended Action"; }
+  .sheet .plan td:nth-child(4)::before { content: "Owner Role"; }
+  .sheet .plan td:nth-child(5)::before { content: "Closure Evidence"; }
+  .sheet .plan .wave { max-width: 340px; }
 }
 """
 AUDITS = {  # benchmark: (interactive report, two-page report) in demos/
@@ -760,13 +783,24 @@ def meter(name, killed, total, limit):
             f'<rect class="meter-limit" x="{100 * limit - 0.3:.2f}" y="0" width="0.6" height="10"/></svg>')
 
 
+def percent(part, whole):
+    """As LVEF v1.0 has it: 100 only if nothing is missing."""
+    return "100%" if part == whole else f"{min(99.9, 100 * part / whole):.1f}%"
+
+
 def assessment_panel(number, name, data, strict):
-    """One block on the summary card of the home page: the blind held-out grade, dimension by dimension."""
+    """One block on the summary card of the home page. The rates are those of the blind held-out half.
+
+    Completeness and certainty are over both halves, by chapters 8 and 9 of docs/LVEF_v1_0.md.
+    """
     mutation = data["stages"]["mutation"]
     held = mutation["held_out"]
     total, killed, counted = held["total"], held["killed"], held["total"] - held["proven_equivalent"]
-    stopped = sum(row["outcome"] == "unresolved" for row in held["mutants"])
-    unsure = held["equiv_undecided"]
+    graded = [row for split in ("tuning", "held_out") for row in mutation[split]["mutants"]]
+    stopped = [row["outcome"] == "unresolved" for row in graded]
+    ended = len(graded) - sum(stopped)
+    clear = len(graded) - sum(row["class"] == "EQUIV_UNDECIDED" or (late and row["class"] == "SURVIVED_REAL")
+                              for row, late in zip(graded, stopped, strict=True))
     escaped, undecided = open_points(data)
     if not mutation["salted"]:
         raise Refused(f"{name}: the card says predeclared holdout, and the split has no salt")
@@ -779,8 +813,8 @@ def assessment_panel(number, name, data, strict):
     scale = strict["data"]["design_scale"]
     proven = len(data["stages"]["soundness"]["assertions"])
     rows = [
-        ("Assessment completeness", f"{(total - stopped) / total:.1%}", f"{total - stopped} of {total} faults ran to the end"),
-        ("Classification certainty", f"{(total - unsure) / total:.1%}", f"{total - unsure} of {total} conclusive, {unsure} undecided"),
+        ("Assessment completeness", percent(ended, len(graded)), f"{ended} of {len(graded)} faults ran to the end"),
+        ("Classification certainty", percent(clear, len(graded)), f"{clear} of {len(graded)} conclusive, {len(graded) - clear} undecided"),
         ("Reproducibility status", "Replayed, identical", "macOS and x64 Linux CI"),
         ("Assessment mode", "Predeclared holdout", scope),
     ]
@@ -792,9 +826,9 @@ def assessment_panel(number, name, data, strict):
     return f"""            <div class="assess-panel" id="assess-{number}" role="tabpanel" aria-labelledby="assess-tab-{number}">
               <div class="assess-top">
                 <p><b>OpenTitan <code>{escape(data["top"])}</code></b><span>{KIND[name]}. {scale["yosys_cell_count"]:,} cells, {proven} assertions, all proven</span></p>
-                <p class="assess-disposition"><span>Disposition</span>{disposition_chip(disposition(data))}</p>
+                <p class="assess-disposition"><span>Disposition, our reading</span>{disposition_chip(disposition(data))}</p>
               </div>
-              <p class="assess-points">Threshold of {held["threshold"]:.0%} met on the effective rate. Open for a reviewer: {", ".join(points)}.</p>
+              <p class="assess-points">Recorded verdict: {data["verdict"]} at {held["threshold"]:.0%} effective. Open for a reviewer: {", ".join(points)}.</p>
               <dl class="assess-rates">{rates}</dl>
               <dl class="assess-dims">{cells}</dl>
               <div class="btn-row"><a class="btn btn--sm" href="/evidence.html#{ANCHOR[name]}">View Evidence</a> <a class="btn btn--sm" href="/demos/{EXECUTIVE[name].replace(".html", ".pdf")}" download>Download 2-Page Report</a></div>
@@ -809,7 +843,7 @@ def assessment_card(cards):
     versions = " and ".join(f"v{card[1]['tools']['lemma-gate']}" for card in cards)
     return f"""          <div class="assess" data-tabs>
             <div class="assess-head"><p>LVEF v1.0 Assessment Summary</p><div class="assess-tabs" role="tablist" aria-label="Assessed block">{tabs}</div></div>
-{panels}            <p class="assess-foot">Third-party open-source RTL, measured by Lemma Gate {versions}. Both records hold the verdict PASS and predate LVEF v1.0, so the disposition is our reading of them. The 2-page report covers a later development assessment of the same assertions.</p>
+{panels}            <p class="assess-foot"><strong>Records from before v0.9.0.</strong> These attestations of third-party open-source RTL, by Lemma Gate {versions}, hold no LVEF disposition. The disposition and the mode are <a href="/methodology.html#status">our reading</a> of them, and the recorded verdict of both is PASS. The 2-page report covers a later development assessment of the same assertions.</p>
           </div>
 """
 
@@ -839,6 +873,16 @@ def share(killed, base):
     return f'<b>{killed / base:.1%}</b><span class="delta">{killed} of {base}</span>'
 
 
+def by_half(splits, effective=False):
+    """The rate of each half on its own. LVEF v1.0, chapter 7: the two must not be added up."""
+    cells = ""
+    for words, key in (("Held-out", "held_out"), ("Tuning", "tuning")):
+        split = splits[key]
+        base = split["total"] - (split["proven_equivalent"] if effective else 0)
+        cells += f'<span class="half"><b>{split["killed"] / base:.1%}</b><span class="delta">{words}, {split["killed"]} of {base}</span></span>'
+    return cells
+
+
 def replay(name, anchor, tag=RELEASE):
     return (f'<a href="/evidence.html#{anchor}">Record</a><br><a href="{REPOSITORY}/tree/{tag}/benchmarks/{name}" rel="noopener">Replay</a>')
 
@@ -861,14 +905,12 @@ def results_table(runs, audits, first):
     for name, project, suite, anchor in ((UPSTREAM, "OpenTitan", "Its own upstream authors", "upstream-suite"),
                                          (CLOCKS, "pulp-platform", "Lemma Silicon", "multiclock")):
         data, total = audits[name]["data"], audits[name]["total"]
-        splits = [data["stages"]["mutation"][split] for split in ("tuning", "held_out")]
-        limit = splits[1]["threshold"]
-        # the verdict is judged on each half, so the overall rate can be above the threshold of a FAIL
-        halves = " and ".join(f"{split['killed'] / (split['total'] - split['proven_equivalent']):.1%}" for split in splits)
+        splits = data["stages"]["mutation"]
+        limit = splits["held_out"]["threshold"]
         rows += result_row(
-            f"{project} <code>{escape(data['top'])}</code>", suite, "Development", f"All {total['total']} faults that can be graded",
-            share(total["killed"], total["total"]), share(total["killed"], total["total"] - total["proven_equivalent"]),
-            disposition_chip(disposition(data)), f"{data['verdict']} at {limit:.0%} effective in each half of the faults ({halves})",
+            f"{project} <code>{escape(data['top'])}</code>", suite, "Development", f"All {total['total']} faults that can be graded, in two halves",
+            by_half(splits), by_half(splits, effective=True),
+            disposition_chip(disposition(data)), f"{data['verdict']} at {limit:.0%} effective, required in each half",
             f"v{data['tools']['lemma-gate']}", replay(name, anchor))
     held = first["stages"]["mutation"]["held_out"]
     if first["verdict"] != "FAIL" or held["killed"] / held["total"] >= held["threshold"]:
@@ -881,13 +923,14 @@ def results_table(runs, audits, first):
     head = "".join(f'<th scope="col">{label}</th>' for label in heads)
     return f"""      <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack results">
-          <caption>Grades of third-party RTL, including the ones that failed. Raw counts every fault. Effective leaves out the faults that are proven to change no output.</caption>
+          <caption>Grades of third-party RTL, including the ones that failed. Raw counts every fault. Effective leaves out the faults that are proven to change no output. The two halves of a fault set are never added up.</caption>
           <thead><tr>{head}</tr></thead>
           <tbody>
 {rows}          </tbody>
         </table>
       </div>
-      <p class="small text-2 mt" data-reveal>All rows were recorded before LVEF v1.0. The outcome is our reading of each record by the <a href="/methodology.html#dispositions">LVEF v1.0 dispositions</a>, and the verdict of that release stands below it. Two later development grades are in the <a href="/evidence.html#reports">2-page reports</a>. The rows differ in fault set, threshold and engine version, so they are <a href="/methodology.html#comparison">not eligible for comparison</a> with one another. OpenTitan is public, so an AI model may have seen this RTL in training. The faults are planted, and no defect in OpenTitan or pulp-platform is claimed.</p>
+      <p class="note mt" data-reveal><strong>These records hold no LVEF disposition.</strong> Every row comes from an attestation of a release before v0.9.0. The outcome is our reading of it by the <a href="/methodology.html#dispositions">LVEF v1.0 dispositions</a>, the mode is <a href="/methodology.html#status">our reading</a> too, and the verdict that the record does hold stands below the outcome.</p>
+      <p class="small text-2 mt" data-reveal>Two later development grades are in the <a href="/evidence.html#reports">2-page reports</a>. The rows differ in fault set, threshold and engine version, so they are <a href="/methodology.html#comparison">not eligible for comparison</a> with one another. OpenTitan is public, so an AI model may have seen this RTL in training. The faults are planted, and no defect in OpenTitan or pulp-platform is claimed.</p>
 """
 
 
@@ -967,16 +1010,20 @@ def grade_rows(found):
     mutation = data["stages"]["mutation"]
     idle, audited, dead, limiting, made = weak(data[ASSURANCE])
     clauses = data[ASSURANCE]["clauses"]
-    base = total["total"] - total["proven_equivalent"]
+    noticed = ". ".join(
+        f"{words} half: {split['killed']} of {split['total']} raw ({split['killed'] / split['total']:.2%}), "
+        f"{split['killed']} of {split['total'] - split['proven_equivalent']} effective ({split['effective_kill_rate']:.2%})"
+        for words, split in (("Held-out", mutation["held_out"]), ("Tuning", mutation["tuning"])))
+    missed = [words for words, key in (("held-out", "held_out"), ("tuning", "tuning")) if not met(mutation[key], mutation["threshold_basis"])]
+    outcome = {0: "Both halves reach it", 1: f"The {missed[0] if missed else ''} half misses it", 2: "Both halves miss it"}[len(missed)]
     left_out = [f"{len(mutation[key])} {words}" for key, words in (
         ("inactive", "in a branch that this configuration does not build, or without effect on the netlist"),
         ("stillborn", "did not elaborate"), ("duplicates", "the same circuit as another")) if mutation[key]]
     return [
         ("Faults made", f"{mutation['generated']}: {total['total']} graded, {', '.join(left_out)}"),
-        ("Noticed", f"{total['killed']} of {total['total']} raw ({total['killed'] / total['total']:.2%}), {total['killed']} of {base} effective ({total['killed'] / base:.2%})"),
+        ("Noticed", noticed),
         ("Not noticed", f"{total['survived_real']} real, {total['proven_equivalent']} proven equivalent, {total['equiv_undecided']} undecided"),
-        ("Threshold", f"{mutation['held_out']['threshold']:.0%} on the {mutation['threshold_basis']} rate, in each half. The halves are at "
-                      f"{mutation['tuning']['effective_kill_rate']:.2%} and {mutation['held_out']['effective_kill_rate']:.2%}"),
+        ("Threshold", f"{mutation['held_out']['threshold']:.0%} on the {mutation['threshold_basis']} rate, required in each half. {outcome}"),
         ("Assertions that notice no fault", f"{idle} of {audited}"),
         ("Assertions with a dead clause", f"{dead} of {audited}; {len(clauses['dead'])} of {clauses['checked']} clauses"),
         ("Assumptions that hide a case", f"{limiting} of {made}"),

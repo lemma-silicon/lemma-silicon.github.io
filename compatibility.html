@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/styles.css?v=3c37bec95a">
+  <link rel="stylesheet" href="/assets/styles.css?v=1f0877af26">
   <script src="/assets/app.js?v=4513cccbf6"></script>
 </head>
 <body>
@@ -103,7 +103,7 @@
     <div class="container">
       <p class="kicker">Compatibility</p>
       <h1>What runs today, and what that rests on.</h1>
-      <p class="lead">Every row has one of six labels, and each label has a fixed meaning. If we have not run something, the row says so. The matrix is for Lemma Gate v0.8.0, as of 26 December 2026.</p>
+      <p class="lead">Every row has one of six labels, and each label has a fixed meaning. If we have not run something, the row says so. The matrix is for Lemma Gate v0.9.0, as of 26 December 2026.</p>
       <ul class="jump" aria-label="On this page">
         <li><a href="#labels">Labels</a></li>
         <li><a href="#engines">Engines and front ends</a></li>
@@ -161,7 +161,7 @@
           <tbody>
             <tr><th scope="row">Linux x64, container</th><td data-label="Version">Ubuntu 24.04 base, pinned by digest</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Public CI, also with the network switched off</td></tr>
             <tr><th scope="row">macOS, without a container</th><td data-label="Version">OSS CAD Suite 2026-12-09</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The main benchmark records were made here, and CI replays them on Linux with the same result. macOS itself is not part of the CI</td></tr>
-            <tr><th scope="row">Linux arm64, container</th><td data-label="Version">Same Dockerfile</td><td data-label="Support"><span class="status status--gate">Preview</span></td><td data-label="Basis">Built from a pinned archive. It is not part of the CI</td></tr>
+            <tr><th scope="row">Linux arm64, container</th><td data-label="Version">Same Dockerfile</td><td data-label="Support"><span class="status status--gate">Preview</span></td><td data-label="Basis">Built from a pinned archive. It is not part of the CI. One offline run of v0.9.0 passed on a laptop. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/OFFLINE_VALIDATION_RECORD.md" rel="noopener">Record</a></td></tr>
             <tr><th scope="row">Windows, native</th><td data-label="Version">Any</td><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">Not tested by us</td></tr>
           </tbody>
         </table>
@@ -177,10 +177,10 @@
           <caption class="visually-hidden">CI systems</caption>
           <thead><tr><th scope="col">System</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
           <tbody>
-            <tr><th scope="row">GitHub Actions</th><td data-label="Version">Ubuntu 24.04 runner</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The action runs in our own CI on every change. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/action.yml" rel="noopener">action.yml</a></td></tr>
-            <tr><th scope="row">GitLab CI</th><td data-label="Version">Template</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the CI schema of GitLab, and its scripts run in our tests. We have not run it on a GitLab server. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/.gitlab-ci.lemma-gate.yml" rel="noopener">Template</a></td></tr>
-            <tr><th scope="row">Jenkins</th><td data-label="Version">Declarative pipeline</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Accepted by the linter of a Jenkins server in our CI, and its scripts run in our tests. We have not run the pipeline as a whole. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/Jenkinsfile.lemma-gate" rel="noopener">Jenkinsfile</a></td></tr>
-            <tr><th scope="row">Offline container run</th><td data-label="Version">Docker</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Packed, loaded and run in our CI with no network and a read-only file system. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/templates/ci/run_airgapped.sh" rel="noopener">run_airgapped.sh</a></td></tr>
+            <tr><th scope="row">GitHub Actions</th><td data-label="Version">Ubuntu 24.04 runner</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The action runs in our own CI on every change. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/action.yml" rel="noopener">action.yml</a></td></tr>
+            <tr><th scope="row">GitLab CI</th><td data-label="Version">Template</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the CI schema of GitLab, and its scripts run in our tests. We have not run it on a GitLab server. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/templates/ci/.gitlab-ci.lemma-gate.yml" rel="noopener">Template</a></td></tr>
+            <tr><th scope="row">Jenkins</th><td data-label="Version">Declarative pipeline</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Accepted by the linter of a Jenkins server in our CI, and its scripts run in our tests. We have not run the pipeline as a whole. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/templates/ci/Jenkinsfile.lemma-gate" rel="noopener">Jenkinsfile</a></td></tr>
+            <tr><th scope="row">Offline container run</th><td data-label="Version">Docker</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Our CI installs it with no network and a read-only file system, grades the reference project, upgrades from v0.8.0 and rolls back. 27 checks hold for v0.9.0, and the first report took 83 seconds there. <a href="https://github.com/lemma-silicon/lemma-gate/releases/tag/v0.9.0" rel="noopener">Record in the release</a>, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/templates/ci/run_airgapped.sh" rel="noopener">run_airgapped.sh</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -195,9 +195,9 @@
           <caption class="visually-hidden">Report formats</caption>
           <thead><tr><th scope="col">Format</th><th scope="col">Version</th><th scope="col">Support</th><th scope="col">What this rests on</th></tr></thead>
           <tbody>
-            <tr><th scope="row">JSON attestation</th><td data-label="Version">Schema v2</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The versioned record behind each public result. Its digest is recomputed before we publish a figure</td></tr>
+            <tr><th scope="row">JSON attestation</th><td data-label="Version">Schema v2, with LVEF 1.0 fields</td><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The versioned record behind each public result. Its digest is recomputed before we publish a figure. The LVEF fields came with v0.9.0 and have a <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/schemas/lvef_1_0.schema.json" rel="noopener">public schema</a></td></tr>
             <tr><th scope="row">SARIF</th><td data-label="Version">2.1.0</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the published schema, checked in CI. How each server displays it was not tested</td></tr>
-            <tr><th scope="row">JUnit XML</th><td data-label="Version">Jenkins xUnit schema</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the schema, checked in CI. Import into Xray or Polarion was not tested</td></tr>
+            <tr><th scope="row">JUnit XML</th><td data-label="Version">Jenkins xUnit schema</td><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Valid for the schema, checked in CI. A check that ran out of time or memory is an error there and never a failure (<a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/docs/CI_FORMATS.md" rel="noopener">mapping</a>). Import into Xray or Polarion was not tested</td></tr>
             <tr><th scope="row">UCIS Bridge</th><td data-label="Version">UCIS 1.0 XML and JSON</td><td data-label="Support"><span class="status status--gate">Preview</span></td><td data-label="Basis">Valid for the UCIS schema and read back with PyUCIS. We have not imported it into any commercial coverage tool</td></tr>
           </tbody>
         </table>
@@ -237,7 +237,7 @@
             <tr><th scope="row">One clock</th><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">The OpenTitan benchmarks</td></tr>
             <tr><th scope="row">Several unrelated clocks</th><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">Since v0.8.0: the protocol of a crossing, shown on one public dual-clock FIFO. Its structure stays with your CDC tool</td></tr>
             <tr><th scope="row">Blocks up to 10,000 word-level cells</th><td data-label="Support"><span class="status status--info">Supported</span></td><td data-label="Basis">The largest public record has 3,245 word-level cells. Larger blocks need technical scoping</td></tr>
-            <tr><th scope="row">LVEF dimension fields, policy and comparison command</th><td data-label="Support"><span class="status status--pending">Planned</span></td><td data-label="Basis">For v0.9.0. See the <a href="/methodology.html#status">implementation status</a></td></tr>
+            <tr><th scope="row">LVEF record, policy, comparison and portfolio</th><td data-label="Support"><span class="status status--pass">Validated</span></td><td data-label="Basis">Since v0.9.0. The offline test in our CI runs each of them. See the <a href="/methodology.html#status">implementation status</a></td></tr>
             <tr><th scope="row">Liveness properties</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">Left out of the grade by name</td></tr>
             <tr><th scope="row">VHDL and encrypted IP</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">The front end cannot read them</td></tr>
             <tr><th scope="row">UVM testbenches, full-chip runs</th><td data-label="Support"><span class="status status--fail">Unsupported</span></td><td data-label="Basis">Outside of the method</td></tr>

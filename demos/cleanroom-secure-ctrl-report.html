@@ -229,6 +229,29 @@ th small { display: block; color: var(--label); line-height: 1.4; }
   .sheet .actions p, .sheet .lead { font-size: 13px; }
   .sheet .facts div { display: block; }
   .sheet .facts dd { font-size: 11px; }
+  /* the audit of the classes: the name, then its six figures with their names */
+  .sheet .audit, .sheet .audit tbody, .sheet .plan, .sheet .plan tbody, .sheet .plan tr, .sheet .plan th, .sheet .plan td { display: block; width: auto; min-width: 0; }
+  .sheet .audit thead, .sheet .plan thead { display: none; }
+  .sheet .audit tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .sheet .audit th { grid-column: 1 / -1; padding: 0; border: 0; }
+  .sheet .audit td { padding: 0; border: 0; text-align: left; }
+  .sheet .audit td.none { grid-column: 1 / -1; }
+  .sheet .audit td:not(.none)::before, .sheet .plan td:nth-child(n+3)::before { display: block; font: 400 12px/1.4 var(--body); color: var(--label); }
+  .sheet .audit td:nth-child(2)::before { content: "Made"; }
+  .sheet .audit td:nth-child(3)::before { content: "Graded"; }
+  .sheet .audit td:nth-child(4)::before { content: "Noticed"; }
+  .sheet .audit td:nth-child(5)::before { content: "No effect"; }
+  .sheet .audit td:nth-child(6)::before { content: "Open"; }
+  .sheet .audit td:nth-child(7)::before { content: "Coverage"; }
+  /* the action plan: one fault below the other, each part with its name */
+  .sheet .plan th, .sheet .plan td { padding: 0 0 8px; border: 0; }
+  .sheet .plan tr:not(.drawn) { padding-top: 12px; border-top: 1px solid var(--line); }
+  .sheet .plan td, .sheet .plan td p { font-size: 13px; }
+  .sheet .plan td h2 { font-size: 14px; }
+  .sheet .plan td:nth-child(3)::before { content: "Recommended Action"; }
+  .sheet .plan td:nth-child(4)::before { content: "Owner Role"; }
+  .sheet .plan td:nth-child(5)::before { content: "Closure Evidence"; }
+  .sheet .plan .wave { max-width: 340px; }
 }
 </style>
 </head>

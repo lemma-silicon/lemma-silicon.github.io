@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/styles.css?v=3c37bec95a">
+  <link rel="stylesheet" href="/assets/styles.css?v=1f0877af26">
   <script src="/assets/app.js?v=4513cccbf6"></script>
 </head>
 <body class="is-document">
@@ -111,6 +111,7 @@
       </dl>
       <div class="btn-row mt">
         <button class="btn btn--primary" type="button" data-print>Print or save as PDF</button>
+        <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/docs/LVEF_v1_0.md" rel="noopener">Full specification</a>
         <a class="btn" href="#review">Send a technical review</a>
       </div>
       <ul class="jump" aria-label="On this page">
@@ -163,7 +164,7 @@
           <caption class="visually-hidden">The six dimensions of LVEF v1.0</caption>
           <thead><tr><th scope="col">Dimension</th><th scope="col">What it states</th><th scope="col">How it is calculated</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Assertion effectiveness</th><td data-label="States">The share of faults that made an assertion fail. It is always given twice, raw and effective, and each with its 95% Wilson interval.</td><td data-label="Calculated"><strong>Raw:</strong> noticed ÷ graded.<br><strong>Effective:</strong> noticed ÷ (graded − proven equivalent). An equivalent fault changes no output, so no assertion could notice it.</td></tr>
+            <tr><th scope="row">Assertion effectiveness</th><td data-label="States">The share of faults that made an assertion fail. It is always given twice, raw and effective, and each with its 95% Wilson interval. Each half of the faults, tuning and held-out, has rates of its own, and the two are never added up.</td><td data-label="Calculated"><strong>Raw:</strong> noticed ÷ graded.<br><strong>Effective:</strong> noticed ÷ (graded − proven equivalent). An equivalent fault changes no output, so no assertion could notice it.</td></tr>
             <tr><th scope="row">Assessment completeness</th><td data-label="States">How much of the declared catalogue ran to the end, without a time limit or a tool error.</td><td data-label="Calculated">Completed ÷ declared, in percent</td></tr>
             <tr><th scope="row">Classification certainty</th><td data-label="States">How many of the graded faults have a conclusive class.</td><td data-label="Calculated">Conclusive ÷ graded. The undecided ones are listed by name.</td></tr>
             <tr><th scope="row">Catalogue scope</th><td data-label="States">What was in the catalogue and what was not.</td><td data-label="Calculated">Counts of completed, excluded, unsupported and inconclusive items, with the reason for each</td></tr>
@@ -178,7 +179,7 @@
         <ul>
           <li>Raw effectiveness: 78 ÷ 88 = 88.6%, interval 80.3% to 93.7%.</li>
           <li>Effective: 78 ÷ (88 − 8) = 97.5%, interval 91.3% to 99.3%. The undecided fault stays in the denominator, so it counts against the suite.</li>
-          <li>Completeness and certainty: 87 ÷ 88 = 98.9%.</li>
+          <li>Completeness and certainty count both halves: 220 ÷ 221 = 99.5%.</li>
         </ul>
         <p><a class="card-link" href="/evidence.html#clean-room">Open the record <span aria-hidden="true">→</span></a></p>
       </div>
@@ -197,7 +198,7 @@
           <thead><tr><th scope="col">Disposition</th><th scope="col">When it applies</th><th scope="col">What to do next</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="status status--na">Unsupported</span></th><td data-label="Applies">The front end or the engine cannot read the design or a property.</td><td data-label="Next">Check the <a href="/compatibility.html">compatibility matrix</a>, or change the configuration.</td></tr>
-            <tr><th scope="row"><span class="status status--na">Not assessed</span></th><td data-label="Applies">There is no record, or there is no assertion to assess.</td><td data-label="Next">Provide a suite, or remove the block from the scope.</td></tr>
+            <tr><th scope="row"><span class="status status--na">Not assessed</span></th><td data-label="Applies">There is no record, or there is no assertion to assess. It also applies if a criterion was never evaluated and none of the next three rows fits.</td><td data-label="Next">Provide a suite, or remove the block from the scope.</td></tr>
             <tr><th scope="row"><span class="status status--fail">Review required</span></th><td data-label="Applies">A criterion is not met, and no unfinished or undecided item could change that.</td><td data-label="Next">Work through the action plan, then assess again.</td></tr>
             <tr><th scope="row"><span class="status status--pending">Incomplete</span></th><td data-label="Applies">A time limit, a memory limit or a tool error kept a required check from ending.</td><td data-label="Next">Raise the limit or reduce the scope, then run the open items.</td></tr>
             <tr><th scope="row"><span class="status status--pending">Inconclusive</span></th><td data-label="Applies">The checks ended, but undecided faults are too many or could change the answer.</td><td data-label="Next">Decide the named faults by hand or with another engine.</td></tr>
@@ -315,22 +316,25 @@
     <div class="container">
       <div class="section-head">
         <h2 id="status-title">8. Implementation status</h2>
-        <p>LVEF v1.0 is a document. This is what the released engine records for it today, and what is still to come.</p>
+        <p>LVEF v1.0 is a document. This is what the released engine records for it, and what older records hold.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
         <table class="table-stack table-prose">
           <caption class="visually-hidden">Which parts of LVEF v1.0 the engine records</caption>
-          <thead><tr><th scope="col">Part</th><th scope="col">Lemma Gate v0.8.0, released</th><th scope="col">Lemma Gate v0.9.0, planned</th></tr></thead>
+          <thead><tr><th scope="col">Part</th><th scope="col">Lemma Gate v0.9.0, released</th><th scope="col">Records up to v0.8.0</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Effectiveness and intervals</th><td data-label="v0.8.0">In every record and report</td><td data-label="v0.9.0">Under the LVEF name and schema version</td></tr>
-            <tr><th scope="row">Completeness, certainty, scope</th><td data-label="v0.8.0">The counts are in the record. The percentages are worked out by us</td><td data-label="v0.9.0">Fields of their own</td></tr>
-            <tr><th scope="row">Holdout commitment</th><td data-label="v0.8.0">Salt and SHA-256 of the fault set</td><td data-label="v0.9.0">The mode is checked and named by the engine</td></tr>
-            <tr><th scope="row">Disposition</th><td data-label="v0.8.0">PASS or FAIL against a threshold. We assign the disposition from the record</td><td data-label="v0.9.0">Assigned by the engine from the policy of the customer</td></tr>
-            <tr><th scope="row">Comparison eligibility</th><td data-label="v0.8.0">Checked by us from the two records</td><td data-label="v0.9.0">A command that lists what changed</td></tr>
+            <tr><th scope="row">Effectiveness and intervals</th><td data-label="Since v0.9.0">Fields of the record, for each half on its own</td><td data-label="Up to v0.8.0">The rates are in the record, the intervals in the reports</td></tr>
+            <tr><th scope="row">Completeness, certainty, scope</th><td data-label="Since v0.9.0">Fields of the record</td><td data-label="Up to v0.8.0">Counts only. The percentages on this site are worked out by us</td></tr>
+            <tr><th scope="row">Holdout commitment</th><td data-label="Since v0.9.0">The engine names the mode. It says predeclared holdout only if the hash of the faults stands in the policy before the run</td><td data-label="Up to v0.8.0">Salt and SHA-256 of the fault set. There is no field for a declaration</td></tr>
+            <tr><th scope="row">Disposition</th><td data-label="Since v0.9.0">Assigned by the engine from the policy of the customer, with every criterion and open point</td><td data-label="Up to v0.8.0">None. The record holds PASS or FAIL against a threshold</td></tr>
+            <tr><th scope="row">Comparison eligibility</th><td data-label="Since v0.9.0"><code>lemma-gate compare</code> gives the result and lists what changed</td><td data-label="Up to v0.8.0">The command answers “insufficient information”</td></tr>
+            <tr><th scope="row">Portfolio</th><td data-label="Since v0.9.0"><code>lemma-gate portfolio</code> puts every module on one page, also those without a record</td><td data-label="Up to v0.8.0">The module is listed, without a disposition</td></tr>
+            <tr><th scope="row">Use in CI</th><td data-label="Since v0.9.0"><code>--mode</code> observe, advisory or enforce</td><td data-label="Up to v0.8.0">PASS or FAIL sets the exit code</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small text-2 mt">All public records on this site were made before LVEF v1.0. Where we show a disposition for one, it is our reading of its figures, and the verdict of that release stands beside it.</p>
+      <p class="note mt"><strong>The public records of third-party RTL on this site hold no LVEF disposition.</strong> They were made by releases before v0.9.0. Where we show a disposition or a mode for one, it is our reading of its figures, and the recorded verdict stands beside it.</p>
+      <p class="small text-2 mt">Our reading differs from the defaults of the engine in two places. We count every escaped fault as an open point, and the default policy does so only for the three CWE classes. We call <code>rv_timer</code> and <code>xbar_main</code> a predeclared holdout because the hashes of their faults were committed to the public repository before the first prompt. Their records have no field for that, so the engine alone would call them development assessments.</p>
     </div>
   </section>
 

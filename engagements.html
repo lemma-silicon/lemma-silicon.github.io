@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/styles.css?v=3c37bec95a">
+  <link rel="stylesheet" href="/assets/styles.css?v=1f0877af26">
   <script src="/assets/app.js?v=4513cccbf6"></script>
 </head>
 <body>
@@ -278,7 +278,7 @@
       <div class="section-head" data-reveal>
         <p class="kicker">Lemma Assurance</p>
         <h2 id="support-title">What we operate for you.</h2>
-        <p>The subscription covers the operation of the measurement. Your engineers keep every decision about the design.</p>
+        <p>The subscription covers the operation of the measurement. Your engineers keep every decision about the design. The commands named below are part of the free engine.</p>
       </div>
       <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack table-prose">
@@ -286,10 +286,10 @@
           <thead><tr><th scope="col">Part</th><th scope="col">What it covers</th><th scope="col">Available</th></tr></thead>
           <tbody>
             <tr><th scope="row">Maintained releases</th><td data-label="Covers">Each tool upgrade is tested against the public benchmarks before you get it. If a verdict changes, the notes say why</td><td data-label="Available"><span class="status status--pass">Now</span></td></tr>
-            <tr><th scope="row">Observe → Advisory → Enforce</th><td data-label="Covers">First the CI only records. Then it comments on a change. Then it can stop a merge. You decide when to move on, for each project</td><td data-label="Available"><span class="status status--pass">Now</span>, set up in your CI</td></tr>
-            <tr><th scope="row">Policy engine</th><td data-label="Covers">Your criteria in one versioned file, which the engine applies to reach the <a href="/methodology.html#dispositions">disposition</a></td><td data-label="Available"><span class="status status--pending">Planned</span> for v0.9.0</td></tr>
-            <tr><th scope="row">Comparison eligibility</th><td data-label="Covers">A check that says whether <a href="/methodology.html#comparison">two results may be compared</a>, and what changed</td><td data-label="Available">By our engineer now. <span class="status status--pending">Planned</span> as a command for v0.9.0</td></tr>
-            <tr><th scope="row">Portfolio rollup</th><td data-label="Covers">One view of the current disposition and open points of every block</td><td data-label="Available">Prepared by us from your approved records. <span class="status status--pending">Planned</span> as a tool</td></tr>
+            <tr><th scope="row">Observe → Advisory → Enforce</th><td data-label="Covers">First the CI only records. Then it comments on a change. Then it can stop a merge. You decide when to move on, for each project</td><td data-label="Available"><span class="status status--pass">Now</span>, as <code>--mode</code>, set up in your CI</td></tr>
+            <tr><th scope="row">Policy engine</th><td data-label="Covers">Your criteria in one versioned file, which the engine applies to reach the <a href="/methodology.html#dispositions">disposition</a></td><td data-label="Available"><span class="status status--pass">Now</span>, since v0.9.0</td></tr>
+            <tr><th scope="row">Comparison eligibility</th><td data-label="Covers">A check that says whether <a href="/methodology.html#comparison">two results may be compared</a>, and what changed</td><td data-label="Available"><span class="status status--pass">Now</span>, as <code>lemma-gate compare</code></td></tr>
+            <tr><th scope="row">Portfolio rollup</th><td data-label="Covers">One offline page with the disposition, the review and the comparison result of every block, also of those that nobody has assessed yet</td><td data-label="Available"><span class="status status--pass">Now</span>, as <code>lemma-gate portfolio</code></td></tr>
             <tr><th scope="row">Quarterly Engineering Review</th><td data-label="Covers">An optional retainer with a fixed cap of hours: open faults, policy and the next blocks</td><td data-label="Available"><span class="status status--pass">Now</span>, quoted separately</td></tr>
           </tbody>
         </table>

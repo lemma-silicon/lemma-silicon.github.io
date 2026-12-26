@@ -27,24 +27,28 @@ Does your block qualify for a fixed price? The [eligibility worksheet](https://l
 ## Try Lemma Gate on your own assertions
 
 ```sh
-pip install git+https://github.com/lemma-silicon/lemma-gate@v0.8.0
+pip install git+https://github.com/lemma-silicon/lemma-gate@v0.9.0
 lemma-gate mirror rtl/ --sva sva/ --top my_block --out-dir grade/
 ```
 
 It proves your assertions, plants faults in a copy of the design, reviews the assertions that pass, and writes a 2-page report and a full one with waveforms. It writes no assertion, changes no file of yours and calls no language model.
 
-You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v0.8.0/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v0.8.0/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences).
+Since v0.9.0 each record states its LVEF 1.0 disposition with every criterion behind it, `lemma-gate compare` says whether two results may be compared, and `lemma-gate portfolio` puts all modules on one page.
+
+You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v0.9.0/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences), some of them GPL. A [CycloneDX 1.6 SBOM](https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/sbom.cdx.json) and a [licence inventory](https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/THIRD_PARTY_LICENSES.md) describe the x64 image.
 
 ## Results on third-party RTL
 
-| Block | Assertions from | Mode | Raw | Effective | Disposition | Recorded verdict |
+| Block | Assertions from | Mode | Raw | Effective | Disposition, our reading | Recorded verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | OpenTitan `rv_timer` | An AI model | Predeclared holdout | 78 of 88, **88.6%** | 78 of 80, **97.5%** | Conditional | PASS at 85% effective |
 | OpenTitan `xbar_main` | An AI model | Predeclared holdout, sampled | 50 of 60, **83.3%** | 50 of 53, **94.3%** | Conditional | PASS at 85% effective |
-| OpenTitan `alert_handler_esc_timer` | Its own upstream authors | Development | 59 of 107, **55.1%** | 59 of 95, **62.1%** | Review required | FAIL at 90% effective |
-| pulp-platform `cc_cdc_fifo_gray`, two clocks | Lemma Silicon | Development | 38 of 45, **84.4%** | 38 of 42, **90.5%** | Review required | FAIL at 90% effective in each half |
+| OpenTitan `alert_handler_esc_timer` | Its own upstream authors | Development | Held-out 24 of 42, **57.1%**<br>Tuning 35 of 65, **53.8%** | Held-out 24 of 39, **61.5%**<br>Tuning 35 of 56, **62.5%** | Review required | FAIL at 90% effective, required in each half |
+| pulp-platform `cc_cdc_fifo_gray`, two clocks | Lemma Silicon | Development | Held-out 14 of 17, **82.4%**<br>Tuning 24 of 28, **85.7%** | Held-out 14 of 17, **82.4%**<br>Tuning 24 of 25, **96.0%** | Review required | FAIL at 90% effective, required in each half |
 
-Raw counts every fault. Effective leaves out the faults that are proven to change no output. These records predate LVEF v1.0, so the disposition is our reading of each one, and the verdict of that release stands beside it. The rows differ in fault set, threshold and engine version and are not eligible for comparison with one another.
+Raw counts every fault. Effective leaves out the faults that are proven to change no output. The two halves of a fault set are never added up.
+
+**These records hold no LVEF disposition.** They come from releases before v0.9.0. The disposition and the mode are [our reading](https://lemmasilicon.dev/methodology.html#status) of each one, and the recorded verdict stands beside it. The rows differ in fault set, threshold and engine version and are not eligible for comparison with one another.
 
 On the raw rate `xbar_main` would miss its threshold, and the lower end of its effective interval (84.6%) is below it too. OpenTitan is public, so an AI model may have seen this RTL in training. The faults are planted, and no defect in OpenTitan or pulp-platform is claimed. [All records, with earlier and failed grades](https://lemmasilicon.dev/evidence.html)
 
