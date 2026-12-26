@@ -827,9 +827,10 @@ def first_grade(repository):
 
 
 def result_row(block, suite, mode, scope, raw_cell, effective_cell, chip, verdict, version, links):
-    labels = ("Assertions from", "Mode and scope", "Raw", "Effective", "Outcome", "Engine", "Replay")
+    labels = ("Assertions from", "Mode and scope", "Raw", "Effective", "Outcome", "Method version", "Replay")
     outcome = f'{chip}<span class="delta">Recorded verdict: {verdict}</span>'
-    cells = (suite, f'{mode}<span class="delta">{scope}</span>', raw_cell, effective_cell, outcome, version, links)
+    cells = (suite, f'{mode}<span class="delta">{scope}</span>', raw_cell, effective_cell, outcome,
+             f'Lemma Gate {version}<span class="delta">Before LVEF v1.0</span>', links)
     return (f'            <tr><th scope="row">{block}</th>'
             + "".join(f'<td data-label="{label}">{cell}</td>' for label, cell in zip(labels, cells, strict=True)) + "</tr>\n")
 
@@ -838,8 +839,8 @@ def share(killed, base):
     return f'<b>{killed / base:.1%}</b><span class="delta">{killed} of {base}</span>'
 
 
-def replay(name, anchor):
-    return (f'<a href="/evidence.html#{anchor}">Record</a><br><a href="{REPOSITORY}/tree/{RELEASE}/benchmarks/{name}" rel="noopener">Replay</a>')
+def replay(name, anchor, tag=RELEASE):
+    return (f'<a href="/evidence.html#{anchor}">Record</a><br><a href="{REPOSITORY}/tree/{tag}/benchmarks/{name}" rel="noopener">Replay</a>')
 
 
 def results_table(runs, audits, first):
@@ -875,8 +876,8 @@ def results_table(runs, audits, first):
     rows += result_row(
         f"OpenTitan <code>{escape(first['top'])}</code>, first grade", "An AI model", "Development", f"{held['total']} held-out faults. Not a clean blind run",
         share(held["killed"], held["total"]), 'Not measured<span class="delta">No equivalence proofs yet</span>', disposition_chip("REVIEW_REQUIRED"),
-        f"FAIL at {held['threshold']:.0%} raw", f"v{first['tools']['lemma-gate']}", '<a href="/evidence.html#opentitan">Record</a>')
-    heads = ("Block", "Assertions from", "Mode and scope", "Raw", "Effective", "Outcome", "Engine", "Replay")
+        f"FAIL at {held['threshold']:.0%} raw", f"v{first['tools']['lemma-gate']}", replay(EARLY, ANCHOR[EARLY], FIRST))
+    heads = ("Block", "Assertions from", "Mode and scope", "Raw", "Effective", "Outcome", "Method version", "Replay")
     head = "".join(f'<th scope="col">{label}</th>' for label in heads)
     return f"""      <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack results">

@@ -1318,11 +1318,21 @@ html:not(.js) [data-print] { display: none; }
 .meter-fill { fill: var(--accent); }
 .meter-range { fill: var(--surface); opacity: 0.75; }
 .meter-limit { fill: var(--text); }
-.assess-dims { margin: 16px 0 18px; border-top: 1px solid var(--border); }
-.assess-dims > div { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.assess-dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 14px 0 16px; border-top: 1px solid var(--border); }
+.assess-dims > div { padding: 9px 0 10px; border-bottom: 1px solid var(--border); }
 .assess-dims b { font-size: 0.88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .assess-dims dd span { display: block; }
 .assess .assess-foot { margin: 0; padding: 12px 22px 14px; border-top: 1px solid var(--border); background: var(--surface-2); font-size: 0.76rem; line-height: 1.6; color: var(--text-2); max-width: none; }
+
+/* A laptop window: both buttons, the trust row and the links of the card stay above the fold. */
+@media (min-width: 1081px) and (max-height: 880px) {
+  .hero--split { padding-top: 32px; }
+  .hero-grid--card { align-items: start; }
+  .hero-grid--card .hero-copy { padding-top: 28px; }
+  .hero--split h1 { margin-bottom: 18px; }
+  .hero-grid--card .hero-sub { margin-bottom: 24px; line-height: 1.6; }
+  .hero-grid--card .trust-row { margin-top: 24px; }
+}
 
 .versus th, .versus td { width: 50%; }
 .versus tbody th { font-weight: 500; color: var(--text-2); }
