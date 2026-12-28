@@ -37,7 +37,9 @@ python3 scripts/update_opentitan_evidence.py
 
 It recomputes each attestation's digest and matches every input to the benchmark's `manifest.json` or its own files first, and writes nothing if one does not match, or if the x64 Linux attestation gives another result. `--check` reports a page that is out of date. After a release of Lemma Gate, set `RELEASE` to its tag.
 
-The records predate LVEF v1.0. The script works out their disposition by the rules on `methodology.html`, prints the recorded verdict beside it, and stops if the two contradict each other. If a rule changes there, change `disposition` in the script too.
+The records in `benchmarks/*/certified/` hold their own LVEF v2.0 disposition, and `scripts/certified_evidence.py` writes their cards, tables and demos. It also checks the salt and the hash of each hidden half against the commitment that was public before the run.
+
+The other records were made before LVEF v1.0. For those the script works out the disposition by the rules of LVEF v1.0, prints the recorded verdict beside it, and stops if the two contradict each other. The pages show them folded, under "Earlier records".
 
 ## PDFs
 
@@ -56,7 +58,7 @@ It prints the two-page reports in `demos/` and the worksheet in `assets/docs/`, 
 | `*.html` | Pages |
 | `assets/` | Styles, script, mark, social card, images and documents |
 | `demos/` | Reports of Lemma Gate, one self-contained file each, and the PDFs of two |
-| `scripts/` | `update_opentitan_evidence.py`, which fills the benchmark records and `demos/` |
+| `scripts/` | `update_opentitan_evidence.py`, which fills the benchmark records and `demos/`, and `certified_evidence.py`, its part for LVEF v2.0 |
 | `tools/` | Header and footer, PDFs, social card and the chip layout image |
 | `github-org-profile/` | Text of the organization profile |
 

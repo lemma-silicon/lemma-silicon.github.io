@@ -11,8 +11,10 @@ RELEASE, or the same file in a lemma-out/ folder below it. The tag is read, and 
 tree, so work in progress there cannot reach the site. --benchmarks names another folder. No number
 is typed by hand: each one is taken from an attestation whose own SHA-256 has been recomputed first.
 
-The records were made before LVEF v1.0. The disposition beside each one is computed here from its
-figures, by the rules on methodology.html, and is always shown with the verdict that was recorded.
+The records in benchmarks/*/certified/ are of LVEF v2.0 and hold their own disposition. They lead both
+pages, see certified_evidence.py. The others were made before LVEF v1.0. The disposition beside each of
+those is computed here from its figures, by the rules of LVEF v1.0, and is always shown with the verdict
+that was recorded.
 
 Nothing is written if any attestation has the wrong digest or schema, if its inputs
 cannot be traced, or if the x64 Linux attestation gives another result than the sealed one.
@@ -48,12 +50,14 @@ import tarfile
 import tempfile
 from html import escape
 
+import certified_evidence
+
 SCHEMA = "lemma-gate/attestation/v2"
 DIGEST = "attestation_sha256"
 GATE = pathlib.Path.home() / "dev" / "lemma-gate"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v0.9.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v1.0.0"  # the tag that the links go to; it holds every record on these pages
 DEMOS = {
     "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",
     "opentitan_rv_timer": "opentitan-rv-timer-report.html",
@@ -63,18 +67,15 @@ EXECUTIVE = {
     "opentitan_rv_timer": "opentitan-rv-timer-executive.html",
     "opentitan_xbar_main": "opentitan-xbar-main-executive.html",
 }
-KIND = {
-    "opentitan_rv_timer": "Timer peripheral",
-    "opentitan_xbar_main": "Main crossbar, 4 hosts and 31 devices",
-}
 EARLY = "opentitan_tlul_adapter_sram"
 FIRST = "v0.2.0"  # the release whose grade of EARLY failed; it had another schema and no equivalence proofs
 ANCHOR = {"opentitan_rv_timer": "clean-room", "opentitan_xbar_main": "subsystem", EARLY: "opentitan"}
-DISPOSITIONS = {  # LVEF v1.0 name: (words, chip)
+DISPOSITIONS = {  # name in LVEF v1.0 and v2.0: (words, chip)
     "CRITERIA_MET": ("Criteria met", "pass"),
     "CONDITIONAL": ("Conditional", "gate"),
     "REVIEW_REQUIRED": ("Review required", "fail"),
     "INCONCLUSIVE": ("Inconclusive", "pending"),
+    "INCOMPLETE": ("Incomplete", "pending"),
 }
 UPSTREAM = "upstream_suite_alert_handler_esc_timer"
 CLOCKS = "multiclock_cdc_fifo_gray"
@@ -771,83 +772,6 @@ def disposition_chip(name, lead=""):
     return f'<span class="status status--{chip}">{lead}{words}</span>'
 
 
-def meter(name, killed, total, limit):
-    """One rate as a bar on 0 to 100 %, with its 95% interval and the threshold."""
-    low, high = (100 * end for end in wilson(killed, total))
-    rate = 100 * killed / total
-    return (f'<svg class="meter" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="{name}: {rate:.1f} percent, '
-            f'95 percent interval {low:.1f} to {high:.1f}, threshold {100 * limit:.0f}">'
-            f'<title>{name}: {rate:.1f}%, 95% interval {low:.1f}% to {high:.1f}%, threshold {100 * limit:.0f}%</title>'
-            f'<rect class="meter-track" x="0" y="3" width="100" height="4"/><rect class="meter-fill" x="0" y="3" width="{rate:.2f}" height="4"/>'
-            f'<rect class="meter-range" x="{low:.2f}" y="4.4" width="{high - low:.2f}" height="1.2"/>'
-            f'<rect class="meter-limit" x="{100 * limit - 0.3:.2f}" y="0" width="0.6" height="10"/></svg>')
-
-
-def percent(part, whole):
-    """As LVEF v1.0 has it: 100 only if nothing is missing."""
-    return "100%" if part == whole else f"{min(99.9, 100 * part / whole):.1f}%"
-
-
-def assessment_panel(number, name, data, strict):
-    """One block on the summary card of the home page. The rates are those of the blind held-out half.
-
-    Completeness and certainty are over both halves, by chapters 8 and 9 of docs/LVEF_v1_0.md.
-    """
-    mutation = data["stages"]["mutation"]
-    held = mutation["held_out"]
-    total, killed, counted = held["total"], held["killed"], held["total"] - held["proven_equivalent"]
-    graded = [row for split in ("tuning", "held_out") for row in mutation[split]["mutants"]]
-    stopped = [row["outcome"] == "unresolved" for row in graded]
-    ended = len(graded) - sum(stopped)
-    clear = len(graded) - sum(row["class"] == "EQUIV_UNDECIDED" or (late and row["class"] == "SURVIVED_REAL")
-                              for row, late in zip(graded, stopped, strict=True))
-    escaped, undecided = open_points(data)
-    if not mutation["salted"]:
-        raise Refused(f"{name}: the card says predeclared holdout, and the split has no salt")
-    points = [f"{escaped} fault{'s' * (escaped != 1)} escaped"] * bool(escaped) + [f"{undecided} undecided"] * bool(undecided)
-    if held["raw_kill_rate"] < held["threshold"]:
-        points.append("the raw rate is below the threshold")
-    sample = mutation.get("sampling")
-    scope = (f"{sample['sampled_size']:,} of {sample['population_size']:,} faults, a stratified sample" if sample
-             else f"{mutation['generated']:,} faults generated, {sum(mutation[s]['total'] for s in ('tuning', 'held_out')):,} graded")
-    scale = strict["data"]["design_scale"]
-    proven = len(data["stages"]["soundness"]["assertions"])
-    rows = [
-        ("Assessment completeness", percent(ended, len(graded)), f"{ended} of {len(graded)} faults ran to the end"),
-        ("Classification certainty", percent(clear, len(graded)), f"{clear} of {len(graded)} conclusive, {len(graded) - clear} undecided"),
-        ("Reproducibility status", "Replayed, identical", "macOS and x64 Linux CI"),
-        ("Assessment mode", "Predeclared holdout", scope),
-    ]
-    cells = "".join(f'<div><dt>{label}</dt><dd><b>{value}</b> <span>{note}</span></dd></div>' for label, value, note in rows)
-    rates = "".join(
-        f'<div><dt>{label}</dt><dd><b>{killed / base:.1%}</b><span>{killed} of {base}, 95% interval {between(killed, base)}</span>'
-        f'{meter(label, killed, base, held["threshold"])}</dd></div>'
-        for label, base in (("Assertion effectiveness, raw", total), ("Assertion effectiveness, effective", counted)))
-    return f"""            <div class="assess-panel" id="assess-{number}" role="tabpanel" aria-labelledby="assess-tab-{number}">
-              <div class="assess-top">
-                <p><b>OpenTitan <code>{escape(data["top"])}</code></b><span>{KIND[name]}. {scale["yosys_cell_count"]:,} cells, {proven} assertions, all proven</span></p>
-                <p class="assess-disposition"><span>Disposition, our reading</span>{disposition_chip(disposition(data))}</p>
-              </div>
-              <p class="assess-points">Recorded verdict: {data["verdict"]} at {held["threshold"]:.0%} effective. Open for a reviewer: {", ".join(points)}.</p>
-              <dl class="assess-rates">{rates}</dl>
-              <dl class="assess-dims">{cells}</dl>
-              <div class="btn-row"><a class="btn btn--sm" href="/evidence.html#{ANCHOR[name]}">View Evidence</a> <a class="btn btn--sm" href="/demos/{EXECUTIVE[name].replace(".html", ".pdf")}" download>Download 2-Page Report</a></div>
-            </div>
-"""
-
-
-def assessment_card(cards):
-    tabs = "".join(f'<button class="assess-tab" type="button" role="tab" id="assess-tab-{n}" aria-controls="assess-{n}">{escape(card[1]["top"])}</button>'
-                   for n, card in enumerate(cards, 1))
-    panels = "".join(assessment_panel(n, name, data, strict) for n, (name, data, _, _, strict) in enumerate(cards, 1))
-    versions = " and ".join(f"v{card[1]['tools']['lemma-gate']}" for card in cards)
-    return f"""          <div class="assess" data-tabs>
-            <div class="assess-head"><p>LVEF v1.0 Assessment Summary</p><div class="assess-tabs" role="tablist" aria-label="Assessed block">{tabs}</div></div>
-{panels}            <p class="assess-foot"><strong>Records from before v0.9.0.</strong> These attestations of third-party open-source RTL, by Lemma Gate {versions}, hold no LVEF disposition. The disposition and the mode are <a href="/methodology.html#status">our reading</a> of them, and the recorded verdict of both is PASS. The 2-page report covers a later development assessment of the same assertions.</p>
-          </div>
-"""
-
-
 def first_grade(repository):
     """The figures of the grade of EARLY that failed. The file is older than schema v2."""
     path = f"{FIRST}:benchmarks/{EARLY}/attestation.json"
@@ -888,7 +812,7 @@ def replay(name, anchor, tag=RELEASE):
 
 
 def results_table(runs, audits, first):
-    """Every grade of third-party RTL, with those that failed. Home page and top of evidence.html."""
+    """The grades of the releases before v0.9.0, with those that failed. For evidence.html."""
     rows = ""
     for name, data, *_ in runs:
         mutation = data["stages"]["mutation"]
@@ -923,7 +847,7 @@ def results_table(runs, audits, first):
     head = "".join(f'<th scope="col">{label}</th>' for label in heads)
     return f"""      <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack results">
-          <caption>Grades of third-party RTL, including the ones that failed. Raw counts every fault. Effective leaves out the faults that are proven to change no output. The two halves of a fault set are never added up.</caption>
+          <caption>Grades of third-party RTL by releases before v0.9.0, including the ones that failed. Raw counts every fault. Effective leaves out the faults that are proven to change no output. The two halves of a fault set are never added up.</caption>
           <thead><tr>{head}</tr></thead>
           <tbody>
 {rows}          </tbody>
@@ -1184,7 +1108,7 @@ def main():
 
 def export(repository, folder):
     """The benchmarks as they are at the tag RELEASE."""
-    found = subprocess.run(["git", "-C", str(repository), "archive", RELEASE, "benchmarks"], capture_output=True, check=False)
+    found = subprocess.run(["git", "-C", str(repository), "archive", RELEASE, "benchmarks", "tests/data/lvef_2_0"], capture_output=True, check=False)
     if found.returncode:
         raise Refused(f"{repository} has no tag {RELEASE}")
     with tarfile.open(fileobj=io.BytesIO(found.stdout)) as archive:
@@ -1218,6 +1142,16 @@ def update(args):
     if args.values:
         print("\n\n".join(values(*run) for run in runs))
         return 0
+    this = sys.modules[__name__]
+    certified = {name: certified_evidence.read(args.benchmarks / name, this) for name in certified_evidence.BENCHMARKS}
+    for one in certified.values():
+        for kind, page in zip(("report", "executive"), one["pages"], strict=True):
+            demos[args.site / "demos" / f"{one['demo']}-{kind}.html"] = page
+    if any(one["data"]["tools"]["lemma-gate"] != RELEASE.removeprefix("v") for one in certified.values()):
+        raise Refused(f"a certified record was not graded by {RELEASE}")
+    example = {"data": load(args.benchmarks.parent / "tests" / "data" / "lvef_2_0" / "axil_regs.json")}
+    table = certified_evidence.table(certified, this)
+    leads = {"CERTIFIED_UPSTREAM": UPSTREAM, "CERTIFIED_CLOCKS": CLOCKS, "CERTIFIED_TIMER": "opentitan_rv_timer", "CERTIFIED_CROSSBAR": "opentitan_xbar_main"}
     pages = []
     own = [run for run in runs if run[2]["own"]]
     registered = [run for run in runs if run[2]["run"] and not run[2]["own"] and "design_scale" not in run[1]]
@@ -1226,12 +1160,15 @@ def update(args):
     cards = [(*run, strict[run[0]]) for run in (*registered, *large)]
     results = results_table((*registered, *large, *others), audits, first_grade(args.gate))
     for file, slots in (
-        ("evidence.html", (("RESULTS_TABLE", results), ("EXECUTIVE_SLOT", "".join(executive_card(*card) for card in cards)),
+        ("evidence.html", (("CERTIFIED_TABLE", table), ("PERFORMANCE_SLOT", certified_evidence.performance(certified, example, this)),
+                           ("REAL_DEFECTS", certified_evidence.real_defects(args.benchmarks, this)),
+                           *((name, certified_evidence.block(certified[folder], this)) for name, folder in leads.items()),
+                           ("RESULTS_TABLE", results), ("EXECUTIVE_SLOT", "".join(executive_card(*card) for card in cards)),
                            ("UPSTREAM_SLOT", upstream_block(audits[UPSTREAM])), ("MULTICLOCK_SLOT", clocks_block(audits[CLOCKS])),
                            *((name, "".join(block(*run) for run in chosen)) for name, block, chosen in (
                                ("SUBSYSTEM_SLOT", render_clean, large), ("ZERO_SLOT", render_clean, own),
                                ("CLEAN_ROOM_SLOT", render_clean, registered), ("OPENTITAN_SLOT", render, others))))),
-        ("index.html", (("ASSESSMENT_CARD", assessment_card(cards)), ("RESULTS_TABLE", results))),
+        ("index.html", (("ASSESSMENT_CARD", certified_evidence.card(certified, this)), ("CERTIFIED_TABLE", table))),
     ):
         path = args.site / file
         page = updated = path.read_text(encoding="utf-8")
@@ -1250,7 +1187,8 @@ def update(args):
     (args.site / "demos").mkdir(exist_ok=True)
     for path, _, updated in pages:
         path.write_text(updated, encoding="utf-8")
-    for name, data in [*((name, data) for name, data, *_ in runs), *((name, a["data"]) for name, a in audits.items())]:
+    for name, data in [*((name, data) for name, data, *_ in runs), *((name, a["data"]) for name, a in audits.items()),
+                       *((f"{name}/certified", one["data"]) for name, one in certified.items())]:
         print(f"{name}: {data['verdict']} {data[DIGEST]}")
     return 0
 

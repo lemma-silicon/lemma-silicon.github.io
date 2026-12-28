@@ -37,7 +37,7 @@ FOOTER = (
         ("Lemma Gate", "/engagements.html#lemma-gate"),
         ("Lemma Audit", "/engagements.html#lemma-audit"),
         ("Lemma Assurance", "/engagements.html#lemma-assurance"),
-        ("LVEF v1.0", "/methodology.html"),
+        ("LVEF v2.0", "/methodology.html"),
         ("Sample report", "/demos/opentitan-rv-timer-executive.html"),
     )),
     ("Resources", (

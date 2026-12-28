@@ -1,0 +1,8 @@
+{
+  "what": "The CI job 'speed (xbar_main, one machine)' of lemma-gate at the commit of v1.0.0",
+  "faults": 951,
+  "grading_s": 13544.989035396,
+  "workers": 3,
+  "peak_rss_mb": 1710.796875,
+  "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52345882096/job/161911850481"
+}

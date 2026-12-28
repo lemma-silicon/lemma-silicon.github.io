@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LVEF v1.0 methodology · Lemma Silicon</title>
-  <meta name="description" content="The Lemma Verification Effectiveness Framework, version 1.0: six dimensions, engineering dispositions, assessment modes, comparison eligibility and limitations.">
+  <title>LVEF v2.0 methodology · Lemma Silicon</title>
+  <meta name="description" content="The Lemma Verification Effectiveness Framework, version 2.0: certified rates, proven escapes, engineering dispositions, comparison rules, a mapping to industry standards and limitations.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0C1017">
   <link rel="canonical" href="https://lemmasilicon.dev/methodology.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lemma Silicon">
-  <meta property="og:title" content="LVEF v1.0 methodology · Lemma Silicon">
-  <meta property="og:description" content="The Lemma Verification Effectiveness Framework, version 1.0: six dimensions, engineering dispositions, assessment modes, comparison eligibility and limitations.">
+  <meta property="og:title" content="LVEF v2.0 methodology · Lemma Silicon">
+  <meta property="og:description" content="The Lemma Verification Effectiveness Framework, version 2.0: certified rates, proven escapes, engineering dispositions, comparison rules, a mapping to industry standards and limitations.">
   <meta property="og:url" content="https://lemmasilicon.dev/methodology.html">
   <meta property="og:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta property="og:image:type" content="image/png">
@@ -20,8 +20,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LVEF v1.0 methodology · Lemma Silicon">
-  <meta name="twitter:description" content="The Lemma Verification Effectiveness Framework, version 1.0: six dimensions, engineering dispositions, assessment modes, comparison eligibility and limitations.">
+  <meta name="twitter:title" content="LVEF v2.0 methodology · Lemma Silicon">
+  <meta name="twitter:description" content="The Lemma Verification Effectiveness Framework, version 2.0: certified rates, proven escapes, engineering dispositions, comparison rules, a mapping to industry standards and limitations.">
   <meta name="twitter:image" content="https://lemmasilicon.dev/assets/og-card.png">
   <meta name="twitter:image:alt" content="Lemma Silicon, Independent Verification Assurance: your assertions pass. Would they catch a bug?">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/styles.css?v=1f0877af26">
+  <link rel="stylesheet" href="/assets/styles.css?v=b066b5a113">
   <script src="/assets/app.js?v=4513cccbf6"></script>
 </head>
 <body class="is-document">
@@ -102,26 +102,29 @@
   <section class="page-head">
     <div class="container">
       <p class="kicker">Methodology</p>
-      <h1>LVEF v1.0</h1>
+      <h1>LVEF v2.0</h1>
       <p class="lead"><strong>The Lemma Verification Effectiveness Framework.</strong> How we measure whether a set of RTL assertions would notice a fault, how the result is stated, and where the method stops.</p>
       <dl class="doc-meta">
-        <div><dt>Version</dt><dd>1.0, 26 December 2026</dd></div>
+        <div><dt>Version</dt><dd>2.0, December 2026</dd></div>
         <div><dt>Author</dt><dd>S. B. Mahafuj Bondhon, Lemma Silicon</dd></div>
-        <div><dt>Status</dt><dd>Proprietary, documented and open for technical review. It is not an industry standard</dd></div>
+        <div><dt>Status</dt><dd>Our own methodology, documented and open for technical review. It is not an industry standard</dd></div>
       </dl>
       <div class="btn-row mt">
         <button class="btn btn--primary" type="button" data-print>Print or save as PDF</button>
-        <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/docs/LVEF_v1_0.md" rel="noopener">Full specification</a>
+        <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/docs/LVEF_v2_0.md" rel="noopener">Full specification</a>
+        <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/tree/v1.0.0/conformance" rel="noopener">Conformance suite</a>
         <a class="btn" href="#review">Send a technical review</a>
       </div>
       <ul class="jump" aria-label="On this page">
         <li><a href="#purpose">Purpose</a></li>
+        <li><a href="#classes">What becomes of a fault</a></li>
         <li><a href="#dimensions">Dimensions</a></li>
         <li><a href="#dispositions">Dispositions</a></li>
         <li><a href="#modes">Development and holdout</a></li>
         <li><a href="#comparison">Comparison eligibility</a></li>
+        <li><a href="#standards">Industry standards</a></li>
         <li><a href="#limits">Limitations</a></li>
-        <li><a href="#status">Implementation status</a></li>
+        <li><a href="#status">What changed since 1.0</a></li>
         <li><a href="#review">Technical review</a></li>
       </ul>
     </div>
@@ -143,9 +146,9 @@
           <h3>How one assessment runs</h3>
           <ol>
             <li>Every input and every tool version is recorded, the inputs by SHA-256.</li>
-            <li>The assertions are proven on the unchanged design, and each trigger is shown to be reachable.</li>
+            <li>The assertions are proven on the unchanged design for unbounded time, and each trigger is shown to be reachable.</li>
             <li>A catalogue of small faults is declared, with what it includes and what it leaves out.</li>
-            <li>For each fault, a solver finds an assertion that fails, or proves that the fault changes no output, or shows a waveform of what escaped.</li>
+            <li>A simulation of all faults in one netlist finds the easy ones. Solvers take each fault that is left, until it has a class.</li>
             <li>A versioned record is written. Another machine can repeat it and compare.</li>
           </ol>
         </div>
@@ -153,35 +156,61 @@
     </div>
   </section>
 
+  <section class="section section--tight" id="classes" aria-labelledby="classes-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="classes-title">2. What becomes of a fault</h2>
+        <p>Each graded fault gets exactly one class. Only a trace on which an assertion fails counts as noticed, and only an unbounded proof counts as an escape or as equivalent.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The classes of a graded fault</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">What was shown</th><th scope="col">In the certified rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Killed</th><td data-label="Shown">An assertion fails: in the simulation, within the bounded depth, or later. The record names the assertion and the cycle.</td><td data-label="Certified rate">Counts as noticed</td></tr>
+            <tr><th scope="row">Certified escape</th><td data-label="Shown">An output can differ, and it is proven that no assertion fails at any depth.</td><td data-label="Certified rate">Counts against the suite</td></tr>
+            <tr><th scope="row">Masked by an assumption</th><td data-label="Shown">An output can differ, but not while the assumptions of the suite hold. The record names the <code>assume</code> that hides the fault.</td><td data-label="Certified rate">Counts against the suite</td></tr>
+            <tr><th scope="row">Equivalent under protocol</th><td data-label="Shown">An output can differ only where a declared rule says that it has no meaning, for example data while <code>valid</code> is low.</td><td data-label="Certified rate">Counts against the suite, and is listed apart</td></tr>
+            <tr><th scope="row">Equivalent to the design</th><td data-label="Shown">No output ever differs. The proof uses no assumption of the suite.</td><td data-label="Certified rate">Left out. No assertion could notice it</td></tr>
+            <tr><th scope="row">Undecided</th><td data-label="Shown">The counted budget of the solvers ended first.</td><td data-label="Certified rate">Counts against the suite until it is decided</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-2 mt">The budget counts frames and conflicts and not seconds, so a slow machine comes to the same class as a fast one.</p>
+    </div>
+  </section>
+
   <section class="section section--tight" id="dimensions" aria-labelledby="dimensions-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="dimensions-title">2. Six dimensions, reported separately</h2>
+        <h2 id="dimensions-title">3. Dimensions, reported separately</h2>
         <p>There is no combined score and no letter grade. One number would hide the reason for a result.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
         <table class="table-stack table-prose">
-          <caption class="visually-hidden">The six dimensions of LVEF v1.0</caption>
+          <caption class="visually-hidden">The dimensions of LVEF v2.0</caption>
           <thead><tr><th scope="col">Dimension</th><th scope="col">What it states</th><th scope="col">How it is calculated</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Assertion effectiveness</th><td data-label="States">The share of faults that made an assertion fail. It is always given twice, raw and effective, and each with its 95% Wilson interval. Each half of the faults, tuning and held-out, has rates of its own, and the two are never added up.</td><td data-label="Calculated"><strong>Raw:</strong> noticed ÷ graded.<br><strong>Effective:</strong> noticed ÷ (graded − proven equivalent). An equivalent fault changes no output, so no assertion could notice it.</td></tr>
-            <tr><th scope="row">Assessment completeness</th><td data-label="States">How much of the declared catalogue ran to the end, without a time limit or a tool error.</td><td data-label="Calculated">Completed ÷ declared, in percent</td></tr>
-            <tr><th scope="row">Classification certainty</th><td data-label="States">How many of the graded faults have a conclusive class.</td><td data-label="Calculated">Conclusive ÷ graded. The undecided ones are listed by name.</td></tr>
+            <tr><th scope="row">Assertion effectiveness</th><td data-label="States">The share of faults that made an assertion fail. Each half of the faults, tuning and held-out, has rates of its own, and the two are never added up.</td><td data-label="Calculated"><strong>Raw:</strong> noticed ÷ graded.<br><strong>Certified:</strong> noticed ÷ (graded − equivalent to the design).<br><strong>Minimal set:</strong> the same question after every fault is dropped that a harder one implies.</td></tr>
+            <tr><th scope="row">State and output coverage</th><td data-label="States">Which registers and outputs of the design the suite can notice at all. It needs no fault operator.</td><td data-label="Calculated">Each one is inverted on its own in the simulation. Those that make an assertion fail ÷ all of them</td></tr>
+            <tr><th scope="row">Requirement traceability</th><td data-label="States">Which declared requirement has an assertion, and whether that assertion is proven.</td><td data-label="Calculated">Proven, bounded, unknown or missing, for each requirement</td></tr>
+            <tr><th scope="row">Assessment completeness</th><td data-label="States">How much of the declared catalogue ran to the end.</td><td data-label="Calculated">Finished ÷ declared, in percent</td></tr>
+            <tr><th scope="row">Classification certainty</th><td data-label="States">How many of the graded faults have a class that no further run can change.</td><td data-label="Calculated">Conclusive ÷ graded. The undecided ones are listed by name</td></tr>
             <tr><th scope="row">Catalogue scope</th><td data-label="States">What was in the catalogue and what was not.</td><td data-label="Calculated">Counts of completed, excluded, unsupported and inconclusive items, with the reason for each</td></tr>
             <tr><th scope="row">Reproducibility status</th><td data-label="States">Whether the record was repeated, and what came out.</td><td data-label="Calculated">Not replayed, replayed with an identical result, or replayed with a different result</td></tr>
-            <tr><th scope="row">Assessment mode</th><td data-label="States">Whether the assertions could have been adapted to the faults.</td><td data-label="Calculated">Development or predeclared holdout, see <a href="#modes">section 4</a></td></tr>
+            <tr><th scope="row">Assessment mode</th><td data-label="States">Whether the assertions could have been adapted to the faults.</td><td data-label="Calculated">Development or predeclared holdout, see <a href="#modes">section 5</a></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="card mt">
-        <h3>A worked example from a public record</h3>
-        <p>The holdout grade of OpenTitan <code>rv_timer</code> has 88 faults. 78 made an assertion fail, 8 are proven equivalent, 1 escaped, and on 1 the solver stopped without an answer.</p>
-        <ul>
-          <li>Raw effectiveness: 78 ÷ 88 = 88.6%, interval 80.3% to 93.7%.</li>
-          <li>Effective: 78 ÷ (88 − 8) = 97.5%, interval 91.3% to 99.3%. The undecided fault stays in the denominator, so it counts against the suite.</li>
-          <li>Completeness and certainty count both halves: 220 ÷ 221 = 99.5%.</li>
-        </ul>
-        <p><a class="card-link" href="/evidence.html#clean-room">Open the record <span aria-hidden="true">→</span></a></p>
+      <div class="grid grid-2 mt">
+        <div class="card">
+          <h3>A full census has no interval</h3>
+          <p>If every fault of the catalogue was graded, the rate is a count. There is no larger set that it was drawn from, so an interval would claim knowledge about faults that nobody made. LVEF v1.0 gave one, and v2.0 does not.</p>
+        </div>
+        <div class="card">
+          <h3>A sample has to pass with its lower end</h3>
+          <p>The policy checks the exact one-sided lower bound of a sample and not its rate. One error level of 5% covers both halves together. Beside it stand an exact interval and one that draws whole statements again, because faults of one statement are often noticed together.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -189,21 +218,36 @@
   <section class="section section--tight" id="dispositions" aria-labelledby="dispositions-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="dispositions-title">3. Engineering dispositions</h2>
+        <h2 id="dispositions-title">4. Engineering dispositions</h2>
         <p>The disposition says what an engineer should do with the result. The criteria come from the policy of the customer and are written down before the assessment. The rules are read from the top, and the first one that fits applies.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
         <table class="table-stack table-prose">
-          <caption class="visually-hidden">The seven engineering dispositions</caption>
+          <caption class="visually-hidden">The engineering dispositions</caption>
           <thead><tr><th scope="col">Disposition</th><th scope="col">When it applies</th><th scope="col">What to do next</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="status status--na">Unsupported</span></th><td data-label="Applies">The front end or the engine cannot read the design or a property.</td><td data-label="Next">Check the <a href="/compatibility.html">compatibility matrix</a>, or change the configuration.</td></tr>
             <tr><th scope="row"><span class="status status--na">Not assessed</span></th><td data-label="Applies">There is no record, or there is no assertion to assess. It also applies if a criterion was never evaluated and none of the next three rows fits.</td><td data-label="Next">Provide a suite, or remove the block from the scope.</td></tr>
-            <tr><th scope="row"><span class="status status--fail">Review required</span></th><td data-label="Applies">A criterion is not met, and no unfinished or undecided item could change that.</td><td data-label="Next">Work through the action plan, then assess again.</td></tr>
-            <tr><th scope="row"><span class="status status--pending">Incomplete</span></th><td data-label="Applies">A time limit, a memory limit or a tool error kept a required check from ending.</td><td data-label="Next">Raise the limit or reduce the scope, then run the open items.</td></tr>
+            <tr><th scope="row"><span class="status status--fail">Review required</span></th><td data-label="Applies">A criterion is not met, and no open question could change that.</td><td data-label="Next">Work through the action plan, then assess again.</td></tr>
+            <tr><th scope="row"><span class="status status--pending">Incomplete</span></th><td data-label="Applies">A budget, a time limit, a memory limit or a tool error kept a required check from ending.</td><td data-label="Next">Raise the budget or reduce the scope, then run the open items.</td></tr>
             <tr><th scope="row"><span class="status status--pending">Inconclusive</span></th><td data-label="Applies">The checks ended, but undecided faults are too many or could change the answer.</td><td data-label="Next">Decide the named faults by hand or with another engine.</td></tr>
-            <tr><th scope="row"><span class="status status--gate">Conditional</span></th><td data-label="Applies">Every criterion is met, and named points stay open.</td><td data-label="Next">A responsible engineer accepts or closes each point.</td></tr>
+            <tr><th scope="row"><span class="status status--gate">Conditional</span></th><td data-label="Applies">Every criterion is met, and named points stay open. Each point is blocking or advisory, and both numbers stand beside the word: Conditional (1 blocking, 3 advisory).</td><td data-label="Next">A responsible engineer closes or accepts each point, the blocking ones first.</td></tr>
             <tr><th scope="row"><span class="status status--pass">Criteria met</span></th><td data-label="Applies">Every criterion of the policy is met, and no point is open.</td><td data-label="Next">Keep the record as the baseline.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-lg">Three policy profiles</h3>
+      <p>A profile is a named set of criteria with a version, so that two teams who say “milestone” mean the same thing. Your own values win over it, and the record lists each one. They are places to start and no recommendation for a product.</p>
+      <div class="table-wrap table-wrap--stack mt">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">The three policy profiles</caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Exploration</th><th scope="col">Milestone</th><th scope="col">Release review</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Certified rate, each half</th><td data-label="Exploration">50%</td><td data-label="Milestone">90%</td><td data-label="Release review">95%</td></tr>
+            <tr><th scope="row">Completeness and certainty</th><td data-label="Exploration">80%</td><td data-label="Milestone">95%</td><td data-label="Release review">100%</td></tr>
+            <tr><th scope="row">Faults</th><td data-label="Exploration">At most 60</td><td data-label="Milestone">Every one</td><td data-label="Release review">Every one</td></tr>
+            <tr><th scope="row">Open faults to review</th><td data-label="Exploration">None</td><td data-label="Milestone">The three security classes</td><td data-label="Release review">Every class</td></tr>
+            <tr><th scope="row">Predeclared holdout and replay</th><td data-label="Exploration">No</td><td data-label="Milestone">No</td><td data-label="Release review">Both</td></tr>
           </tbody>
         </table>
       </div>
@@ -214,7 +258,7 @@
   <section class="section section--tight" id="modes" aria-labelledby="modes-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="modes-title">4. Development assessment and predeclared independent holdout</h2>
+        <h2 id="modes-title">5. Development assessment and predeclared independent holdout</h2>
         <p>The two modes answer different questions. Each record names its mode, and a result of one is never shown as a result of the other.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
@@ -224,9 +268,9 @@
           <tbody>
             <tr><th scope="row">Purpose</th><td data-label="Development">Find gaps and close them</td><td data-label="Holdout">Measure a finished suite once, on faults that it was not tuned for</td></tr>
             <tr><th scope="row">Who sees the faults</th><td data-label="Development">The team, at any time</td><td data-label="Holdout">Nobody who works on the assertions, until the suite is frozen</td></tr>
-            <tr><th scope="row">What is fixed before</th><td data-label="Development">The configuration</td><td data-label="Holdout">The configuration, a secret salt, and the SHA-256 of the fault set</td></tr>
+            <tr><th scope="row">What is fixed before</th><td data-label="Development">The configuration</td><td data-label="Holdout">The configuration, the hash of a secret salt that you hold, and the SHA-256 of the fault set. <code>lemma-gate commit-hash</code> writes all three</td></tr>
             <tr><th scope="row">What it supports</th><td data-label="Development">Daily engineering work and the action plan</td><td data-label="Holdout">A statement about faults of the same catalogue that the suite had not seen</td></tr>
-            <tr><th scope="row">What it does not show</th><td data-label="Development">How the suite does on unseen faults, because it may have been adapted</td><td data-label="Holdout">That no assertion copies the RTL. Such an assertion notices faults in both sets</td></tr>
+            <tr><th scope="row">What it does not show</th><td data-label="Development">How the suite does on unseen faults, because it may have been adapted</td><td data-label="Holdout">That no assertion copies the RTL. Such an assertion notices faults in both sets, so the engine looks for copies on its own</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,52 +284,80 @@
   <section class="section section--tight" id="comparison" aria-labelledby="comparison-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="comparison-title">5. Comparison eligibility</h2>
+        <h2 id="comparison-title">6. Comparison eligibility</h2>
         <p>Two rates may be put side by side only after a check of what changed between the records: the methodology version, the tool versions, the hashes of RTL and assertions, the catalogue and its sampling, and the policy.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
         <table class="table-stack table-prose">
-          <caption class="visually-hidden">The four results of the comparison check</caption>
+          <caption class="visually-hidden">The results of the comparison check</caption>
           <thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Directly comparable</th><td data-label="Meaning">Nothing that affects the measurement changed. A difference comes from the design or from its assertions.</td></tr>
+            <tr><th scope="row">Directly comparable</th><td data-label="Meaning">Nothing that affects the measurement changed. A difference comes from the assertions.</td></tr>
             <tr><th scope="row">Conditionally comparable</th><td data-label="Meaning">Something changed that may affect the measurement. The rates may be compared only with the listed changes beside them.</td></tr>
-            <tr><th scope="row">Baseline reset required</th><td data-label="Meaning">The change is too large for the old record to serve as a baseline. The new record starts a new one.</td></tr>
+            <tr><th scope="row">Profile comparable</th><td data-label="Meaning">Two blocks whose faults were made by the same standard catalogue. The rates may stand in one table. They are no trend and no ranking, because some blocks are easier to check than others.</td></tr>
+            <tr><th scope="row">Baseline reset required</th><td data-label="Meaning">The change is too large for the old record to serve as a baseline. A change from LVEF v1.0 to v2.0 is one of these.</td></tr>
             <tr><th scope="row">Insufficient information</th><td data-label="Meaning">A record lacks a hash, a version or a setting that the check needs.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small text-2 mt">Rates of two different blocks or of two suppliers are never ranked by this method. Their catalogues differ.</p>
     </div>
   </section>
 
   <section class="section section--tight" id="catalogue" aria-labelledby="catalogue-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="catalogue-title">6. The fault catalogue</h2>
-        <p>Declared catalogue completion with explicit scope, exclusions, and inconclusive counts—separating general assertion effectiveness from specialized hardware security certification.</p>
+        <h2 id="catalogue-title">7. The fault catalogue</h2>
+        <p>Every fault that is made is counted: graded, or excluded with the reason. No catalogue holds all faults that a design can have.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
         <table class="table-stack table-prose">
           <caption class="visually-hidden">Fault classes of the catalogue</caption>
-          <thead><tr><th scope="col">Class</th><th scope="col">Examples of what is changed</th></tr></thead>
+          <thead><tr><th scope="col">Group</th><th scope="col">Examples of what is changed</th></tr></thead>
           <tbody>
             <tr><th scope="row">Operator</th><td data-label="Examples">A comparison, a logic operator, an arithmetic operator or a constant</td></tr>
             <tr><th scope="row">Temporal</th><td data-label="Examples">An output that comes one cycle late, or a pulse that is cut short</td></tr>
-            <tr><th scope="row">CWE-1262, register lock</th><td data-label="Examples">A lock or a write enable that no longer holds</td></tr>
-            <tr><th scope="row">CWE-1280, access check</th><td data-label="Examples">An error, privilege or address check that is weaker or acts too late</td></tr>
+            <tr><th scope="row">RTL bugs, seven classes</th><td data-label="Examples">A wrong part-select, a wrong shift, swapped arms of a <code>?:</code>, a missing <code>case</code> item, a state machine that goes to another state, a limit that is off by one, a concatenation in the wrong order</td></tr>
+            <tr><th scope="row">CWE-1262, register lock</th><td data-label="Examples">A lock or a write enable that no longer holds, also inside the block</td></tr>
+            <tr><th scope="row">CWE-1280, access check</th><td data-label="Examples">An error, privilege or address check, or an alert path, that is weaker or acts too late</td></tr>
             <tr><th scope="row">CWE-1271, reset value</th><td data-label="Examples">A register with a wrong value after reset</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small text-2 mt">The three CWE classes hold examples of each weakness that can be made automatically. They are no full test for a CWE entry. Faults that do not elaborate, that change nothing in the netlist, or that repeat another fault are excluded and counted.</p>
+      <p class="small text-2 mt">The faults are made on the syntax tree of the design. What makes a signal a lock, a check or an alert is read from the data flow of the elaborated netlist, so the names inside the block do not matter. The three CWE classes hold examples of each weakness that can be made automatically. They are no full test for a CWE entry.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="standards" aria-labelledby="standards-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="standards-title">8. LVEF v2.0 to industry standards</h2>
+        <p>Which words of other documents mean the same as a word of LVEF, and which only sound like it. <strong>This is no claim of compliance.</strong> An LVEF record is no functional safety certification, no security certification and no part of one.</p>
+      </div>
+      <div class="table-wrap table-wrap--stack">
+        <table class="table-stack table-prose">
+          <caption class="visually-hidden">Mapping of LVEF v2.0 to industry standards</caption>
+          <thead><tr><th scope="col">Document</th><th scope="col">Its term</th><th scope="col">Nearest term of LVEF</th><th scope="col">How they relate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IEEE 1800-2023, SystemVerilog</th><td data-label="Its term"><code>assert property</code>, <code>assume property</code></td><td data-label="LVEF">Assertion, assumption</td><td data-label="Relation">The same. A subset of the language is read, and a statement outside of it is set aside by name</td></tr>
+            <tr><th scope="row">IEEE 1800-2023, SystemVerilog</th><td data-label="Its term">Nonvacuous success</td><td data-label="LVEF"><code>assertions_exercised</code></td><td data-label="Relation">The same question, asked of the design and not of one simulation</td></tr>
+            <tr><th scope="row">CWE-1262</th><td data-label="Its term">Improper access control for register interface</td><td data-label="LVEF"><code>cwe_1262_lock_bypass</code></td><td data-label="Relation">Shows whether the suite notices a lock that no longer holds. Not that every register has the right access rights</td></tr>
+            <tr><th scope="row">CWE-1280</th><td data-label="Its term">Access control check implemented after asset is accessed</td><td data-label="LVEF"><code>cwe_1280_access_guard</code></td><td data-label="Relation">Shows whether it notices a weakened or late check. Not that a check exists for every asset</td></tr>
+            <tr><th scope="row">CWE-1271</th><td data-label="Its term">Uninitialized value on reset for registers holding security settings</td><td data-label="LVEF"><code>cwe_1271_reset_leak</code></td><td data-label="Relation">Shows whether it notices a wrong value after reset. Not that the specified value is the right one</td></tr>
+            <tr><th scope="row">ISO 26262, parts 5 and 11</th><td data-label="Its term">Safe fault</td><td data-label="LVEF">Equivalent to the design</td><td data-label="Relation">“Safe” is about a safety goal. LVEF asks only whether an output ever differs</td></tr>
+            <tr><th scope="row">ISO 26262, parts 5 and 11</th><td data-label="Its term">Residual or undetected fault</td><td data-label="LVEF">Certified escape</td><td data-label="Relation">Proven that no assertion sees it. Whether it can violate a safety goal is not asked</td></tr>
+            <tr><th scope="row">ISO 26262, parts 5 and 11</th><td data-label="Its term">Diagnostic coverage</td><td data-label="LVEF">None. Not the certified rate</td><td data-label="Relation">Diagnostic coverage is about a safety mechanism in the product and is weighted with failure rates. It must not be computed from a record</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note mt"><strong>Not a safety certification.</strong> A record can support an argument about the quality of the verification of a block. It must not be used as evidence for a hardware architectural metric, and it neither gives nor supports an ASIL. The <a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/docs/LVEF_v2_0.md#17-mapping-to-industry-standards" rel="noopener">full mapping</a> is chapter 17 of the specification.</p>
+      <p class="small text-2 mt">The <a href="https://github.com/lemma-silicon/lemma-gate/tree/v1.0.0/conformance" rel="noopener">conformance suite</a> holds input records and the assessment that must come out of each one, byte for byte. Another implementation can test its arithmetic and its decisions against it. It does not test how the evidence was found.</p>
     </div>
   </section>
 
   <section class="section section--tight" id="limits" aria-labelledby="limits-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="limits-title">7. Limitations</h2>
+        <h2 id="limits-title">9. Limitations</h2>
       </div>
       <div class="grid grid-2">
         <div class="card">
@@ -293,9 +365,9 @@
           <ul>
             <li>Planted faults are a model of real defects. A high rate does not show that a design is free of defects.</li>
             <li>A rate depends on the catalogue and on its settings. It has no meaning without them.</li>
-            <li>Assertions are checked against each fault up to a bounded number of cycles, which the record states. A failure that needs more cycles counts as an escape.</li>
+            <li>The faults are small and stand at one place each. A misunderstanding of the specification that runs through the whole design is no such fault.</li>
+            <li>A certified escape says that this suite cannot see this fault. It does not say that the fault matters.</li>
             <li>An assertion that states a wrong requirement can still notice faults. Whether the requirement is right stays with the engineers.</li>
-            <li>A small number of faults gives a wide interval. Read the interval before the rate.</li>
           </ul>
         </div>
         <div class="card">
@@ -315,26 +387,24 @@
   <section class="section section--tight" id="status" aria-labelledby="status-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="status-title">8. Implementation status</h2>
-        <p>LVEF v1.0 is a document. This is what the released engine records for it, and what older records hold.</p>
+        <h2 id="status-title">10. What changed since LVEF v1.0</h2>
+        <p>Lemma Gate v1.0.0 writes records of LVEF v2.0. It still reads and replays the older ones, and it never turns one into the other.</p>
       </div>
       <div class="table-wrap table-wrap--stack">
         <table class="table-stack table-prose">
-          <caption class="visually-hidden">Which parts of LVEF v1.0 the engine records</caption>
-          <thead><tr><th scope="col">Part</th><th scope="col">Lemma Gate v0.9.0, released</th><th scope="col">Records up to v0.8.0</th></tr></thead>
+          <caption class="visually-hidden">Differences between LVEF v1.0 and v2.0</caption>
+          <thead><tr><th scope="col">Subject</th><th scope="col">LVEF v2.0, Lemma Gate v1.0.0</th><th scope="col">LVEF v1.0, Lemma Gate v0.9.0</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Effectiveness and intervals</th><td data-label="Since v0.9.0">Fields of the record, for each half on its own</td><td data-label="Up to v0.8.0">The rates are in the record, the intervals in the reports</td></tr>
-            <tr><th scope="row">Completeness, certainty, scope</th><td data-label="Since v0.9.0">Fields of the record</td><td data-label="Up to v0.8.0">Counts only. The percentages on this site are worked out by us</td></tr>
-            <tr><th scope="row">Holdout commitment</th><td data-label="Since v0.9.0">The engine names the mode. It says predeclared holdout only if the hash of the faults stands in the policy before the run</td><td data-label="Up to v0.8.0">Salt and SHA-256 of the fault set. There is no field for a declaration</td></tr>
-            <tr><th scope="row">Disposition</th><td data-label="Since v0.9.0">Assigned by the engine from the policy of the customer, with every criterion and open point</td><td data-label="Up to v0.8.0">None. The record holds PASS or FAIL against a threshold</td></tr>
-            <tr><th scope="row">Comparison eligibility</th><td data-label="Since v0.9.0"><code>lemma-gate compare</code> gives the result and lists what changed</td><td data-label="Up to v0.8.0">The command answers “insufficient information”</td></tr>
-            <tr><th scope="row">Portfolio</th><td data-label="Since v0.9.0"><code>lemma-gate portfolio</code> puts every module on one page, also those without a record</td><td data-label="Up to v0.8.0">The module is listed, without a disposition</td></tr>
-            <tr><th scope="row">Use in CI</th><td data-label="Since v0.9.0"><code>--mode</code> observe, advisory or enforce</td><td data-label="Up to v0.8.0">PASS or FAIL sets the exit code</td></tr>
+            <tr><th scope="row">A fault that no assertion notices</th><td data-label="v2.0">Proven to escape at any depth, or listed as undecided</td><td data-label="v1.0">Survived up to a bounded depth</td></tr>
+            <tr><th scope="row">A fault that an assumption hides</th><td data-label="v2.0">Stays in the denominator, and the assumption is named</td><td data-label="v1.0">Was left out as equivalent</td></tr>
+            <tr><th scope="row">A full census</th><td data-label="v2.0">A count, without an interval</td><td data-label="v1.0">A Wilson interval</td></tr>
+            <tr><th scope="row">A sample</th><td data-label="v2.0">Must pass with an exact lower bound, at 5% for the whole record</td><td data-label="v1.0">Passed with its rate</td></tr>
+            <tr><th scope="row">Open points</th><td data-label="v2.0">Blocking or advisory</td><td data-label="v1.0">A list</td></tr>
+            <tr><th scope="row">State and output coverage</th><td data-label="v2.0">Measured</td><td data-label="v1.0">Not measured</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note mt"><strong>The public records of third-party RTL on this site hold no LVEF disposition.</strong> They were made by releases before v0.9.0. Where we show a disposition or a mode for one, it is our reading of its figures, and the recorded verdict stands beside it.</p>
-      <p class="small text-2 mt">Our reading differs from the defaults of the engine in two places. We count every escaped fault as an open point, and the default policy does so only for the three CWE classes. We call <code>rv_timer</code> and <code>xbar_main</code> a predeclared holdout because the hashes of their faults were committed to the public repository before the first prompt. Their records have no field for that, so the engine alone would call them development assessments.</p>
+      <p class="note mt"><strong>The defaults of v2.0 are stricter.</strong> A suite that passed under v1.0 can fail now although nobody touched it. To get a v2.0 disposition for an older record, the block has to be graded again. Records of releases before v0.9.0 hold no disposition of any version, and where we show one on this site, it is marked as our reading.</p>
     </div>
   </section>
 
@@ -344,8 +414,8 @@
         <div>
           <p class="kicker">Open technical review</p>
           <h2 id="review-title">Tell us where this is wrong.</h2>
-          <p>LVEF v1.0 has had no external review yet. We invite verification engineers, formal specialists and researchers to challenge a definition, a rule or a limit that is missing. We answer each review in writing, and a correction that we accept is published in the next version, with your name if you agree.</p>
-          <div class="btn-row"><a class="btn btn--primary" href="mailto:founder@lemmasilicon.dev?subject=LVEF%20v1.0%20technical%20review">Send a review</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/issues" rel="noopener">Open a public issue</a></div>
+          <p>LVEF v2.0 has had no external review yet. We invite verification engineers, formal specialists and researchers to challenge a definition, a rule or a limit that is missing. We answer each review in writing, and a correction that we accept is published in the next version, with your name if you agree.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="mailto:founder@lemmasilicon.dev?subject=LVEF%20v2.0%20technical%20review">Send a review</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/issues" rel="noopener">Open a public issue</a></div>
         </div>
         <ul>
           <li><strong>Definitions.</strong> Is a dimension ambiguous, or can it be gamed?</li>
@@ -354,7 +424,7 @@
           <li><strong>Comparison.</strong> Which change should reset a baseline?</li>
         </ul>
       </div>
-      <p class="small text-2 mt"><strong>Version history.</strong> 1.0, 26 December 2026: first publication. © 2026 Lemma Silicon. You may read, print, quote and cite this document with its version.</p>
+      <p class="small text-2 mt"><strong>Version history.</strong> 2.0, December 2026: proven escapes, masked faults in the denominator, bounds for samples, policy profiles, mapping to standards. <a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/docs/LVEF_v1_0.md" rel="noopener">1.0</a>, 26 December 2026: first publication. © 2026 Lemma Silicon. You may read, print, quote and cite this document with its version.</p>
     </div>
   </section>
   </main>
@@ -380,7 +450,7 @@
             <li><a href="/engagements.html#lemma-gate">Lemma Gate</a></li>
             <li><a href="/engagements.html#lemma-audit">Lemma Audit</a></li>
             <li><a href="/engagements.html#lemma-assurance">Lemma Assurance</a></li>
-            <li><a href="/methodology.html">LVEF v1.0</a></li>
+            <li><a href="/methodology.html">LVEF v2.0</a></li>
             <li><a href="/demos/opentitan-rv-timer-executive.html">Sample report</a></li>
           </ul>
         </div>

@@ -528,6 +528,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 tbody th { font-weight: 600; }
 td.num, th.num { text-align: right; white-space: nowrap; }
 td.num { font-family: var(--font-mono); font-size: 0.82rem; }
+tbody th .delta { display: block; margin-top: 2px; color: var(--label); font-size: 0.75rem; font-weight: 400; }
 td .delta { display: block; color: var(--label); font-size: 0.75rem; }
 th.design, .design { font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; }
 tr.group-start > * { border-top: 1px solid var(--border-strong); }
@@ -1037,7 +1038,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 /* lemma-gate ---------------------------------------------------------------- */
 
 .gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-.gate-grid > * { min-width: 0; }
+.gate-grid > *, .grid > * { min-width: 0; }
 .gate-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .gate-stats .stat { padding: 16px 18px; }
 .gate-stats .stat-label { margin-bottom: 8px; }
@@ -1322,6 +1323,8 @@ html:not(.js) [data-print] { display: none; }
 .assess-dims > div { padding: 9px 0 10px; border-bottom: 1px solid var(--border); }
 .assess-dims b { font-size: 0.88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .assess-dims dd span { display: block; }
+.assess .snippet { margin: 14px 0 4px; }
+.assess .snippet pre { padding: 12px 14px; font-size: 0.72rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .assess .assess-foot { margin: 0; padding: 12px 22px 14px; border-top: 1px solid var(--border); background: var(--surface-2); font-size: 0.76rem; line-height: 1.6; color: var(--text-2); max-width: none; }
 
 /* A laptop window: both buttons, the trust row and the links of the card stay above the fold. */
@@ -1367,7 +1370,6 @@ html:not(.js) [data-print] { display: none; }
 .results .half + .half { margin-top: 6px; }
 .results td b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .results .status { white-space: nowrap; }
-.results td:nth-child(4) { white-space: nowrap; }
 td .status + .delta { margin-top: 5px; line-height: 1.5; }
 .founder-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .founder-bar p { margin: 0; color: var(--text-2); font-size: 0.94rem; max-width: none; }
@@ -1440,7 +1442,7 @@ td .status + .delta { margin-top: 5px; line-height: 1.5; }
 .profile h2 { font-size: 1.35rem; margin-bottom: 6px; }
 .more summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .more summary::-webkit-details-marker { display: none; }
-.more summary h2 { margin: 0; font-size: 1.15rem; }
+.more summary h2, .more summary h3 { margin: 0; font-size: 1.15rem; }
 .more summary::after { content: "+"; color: var(--accent); font: 500 1.4rem/1 var(--font-mono); }
 .more[open] summary::after { content: "\2212"; }
 .more[open] summary { margin-bottom: 18px; }

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/styles.css?v=1f0877af26">
+  <link rel="stylesheet" href="/assets/styles.css?v=b066b5a113">
   <script src="/assets/app.js?v=4513cccbf6"></script>
 </head>
 <body class="has-factsheet">
@@ -310,11 +310,11 @@
           <thead><tr><th scope="col">Topic</th><th scope="col">Answer</th><th scope="col">Where to check it</th></tr></thead>
           <tbody>
             <tr><th scope="row">Telemetry</th><td data-label="Answer">None. The software does not report use, errors or results to us or to anyone else.</td><td data-label="Check">Open source; CI runs it without a network</td></tr>
-            <tr><th scope="row">External dependencies at run time</th><td data-label="Answer">None. There is no licence server, account, API key, update check or cloud service.</td><td data-label="Check"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/docs/APPLIANCE_SUPPORT.md" rel="noopener">Appliance manual</a></td></tr>
+            <tr><th scope="row">External dependencies at run time</th><td data-label="Answer">None. There is no licence server, account, API key, update check or cloud service.</td><td data-label="Check"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/docs/APPLIANCE_SUPPORT.md" rel="noopener">Appliance manual</a></td></tr>
             <tr><th scope="row">Software components</th><td data-label="Answer">Lemma Gate is MIT-licensed. The container adds third-party tools under their own licences. A manifest pins the tools by version and SHA-256, and a public CycloneDX 1.6 SBOM lists the components of the x64 image.</td><td data-label="Check"><a href="#licences">SBOM and licences</a></td></tr>
             <tr><th scope="row">Your reports after the term ends</th><td data-label="Answer">They stay readable. Each report is one self-contained HTML file and each record is JSON. Both open offline and never expire.</td><td data-label="Check"><a href="/demos/opentitan-rv-timer-executive.html">A sample report</a></td></tr>
             <tr><th scope="row">Leaving</th><td data-label="Answer">The image that you have keeps running after the term. No key is revoked and no data has to be exported from us. What ends is maintenance and support.</td><td data-label="Check">MIT licence; statement of work</td></tr>
-            <tr><th scope="row">If Lemma Silicon stops</th><td data-label="Answer">The engine and the methodology are public, and your team or another supplier can continue. Lemma Silicon is led by one founder today, so please weigh this row accordingly.</td><td data-label="Check"><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Source</a>, <a href="/methodology.html">LVEF v1.0</a></td></tr>
+            <tr><th scope="row">If Lemma Silicon stops</th><td data-label="Answer">The engine and the methodology are public, and your team or another supplier can continue. Lemma Silicon is led by one founder today, so please weigh this row accordingly.</td><td data-label="Check"><a href="https://github.com/lemma-silicon/lemma-gate" rel="noopener">Source</a>, <a href="/methodology.html">LVEF v2.0</a></td></tr>
             <tr><th scope="row">Certifications</th><td data-label="Answer">Lemma Silicon holds no SOC 2 report and no ISO 27001 certificate. The controls on this page are contractual and have not been audited by a third party.</td><td data-label="Check">This page and the statement of work</td></tr>
             <tr><th scope="row">Legal form</th><td data-label="Answer">You contract with S. B. Mahafuj Bondhon, Dhaka, Bangladesh. Registration of a company is scheduled for Q1 2027.</td><td data-label="Check"><a href="/legal.html">Terms</a></td></tr>
           </tbody>
@@ -337,24 +337,27 @@
           <tbody>
             <tr><th scope="row">Lemma Gate</th><td data-label="Used for">The assessment engine</td><td data-label="Licence">MIT</td></tr>
             <tr><th scope="row">Yosys and SymbiYosys</th><td data-label="Used for">Elaboration and proof control</td><td data-label="Licence">ISC</td></tr>
-            <tr><th scope="row">yosys-slang and Slang</th><td data-label="Used for">SystemVerilog front end</td><td data-label="Licence">ISC and MIT</td></tr>
+            <tr><th scope="row">yosys-slang and Slang</th><td data-label="Used for">SystemVerilog front end, and the syntax tree for the faults</td><td data-label="Licence">ISC and MIT</td></tr>
             <tr><th scope="row">ABC</th><td data-label="Used for">Unbounded proofs</td><td data-label="Licence">Permissive licence of the University of California</td></tr>
-            <tr><th scope="row">Verilator</th><td data-label="Used for">Lint and second parser</td><td data-label="Licence">LGPL-3.0-only or Artistic-2.0</td></tr>
+            <tr><th scope="row">Verilator</th><td data-label="Used for">Lint, second parser and simulation of the faults</td><td data-label="Licence">LGPL-3.0-only or Artistic-2.0</td></tr>
+            <tr><th scope="row">GNU C++ compiler, from Ubuntu</th><td data-label="Used for">Builds that simulation</td><td data-label="Licence">GPL-3.0, with an exception for its runtime libraries</td></tr>
+            <tr><th scope="row">rIC3</th><td data-label="Used for">A second opinion on proofs. It never decides a result, and <code>effort.ric3: off</code> turns it off</td><td data-label="Licence">GPL-3.0</td></tr>
             <tr><th scope="row">Bitwuzla and Z3</th><td data-label="Used for">Solvers</td><td data-label="Licence">MIT</td></tr>
             <tr><th scope="row">PyYAML</th><td data-label="Used for">Reading the configuration</td><td data-label="Licence">MIT</td></tr>
             <tr><th scope="row">Ubuntu 24.04 base and Python 3.12</th><td data-label="Used for">Operating system layer</td><td data-label="Licence">Various, many of them GPL or LGPL. Listed package by package in the inventory</td></tr>
-            <tr><th scope="row">Further programs of OSS CAD Suite</th><td data-label="Used for">In the image, not used by the default configuration</td><td data-label="Licence">Various. Some are GPL, such as Icarus Verilog (GPL-2.0)</td></tr>
+            <tr><th scope="row">Further programs of OSS CAD Suite</th><td data-label="Used for">In the image, not used by the default configuration</td><td data-label="Licence">Various. Some of these are GPL too, such as Icarus Verilog (GPL-2.0)</td></tr>
           </tbody>
         </table>
       </div>
       <div class="card mt">
         <h3>For your licence compliance review</h3>
-        <p>The public <strong>CycloneDX 1.6 SBOM</strong> lists every component found in the x64 container image of v0.9.0, 468 in all. The <strong>third-party licence inventory</strong> presents the same image for a person, with the licence and the source of each package. Both include the GPL-licensed base packages and tools, so that your team can review them before you accept the image.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/sbom.cdx.json" rel="noopener">Open the SBOM</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/THIRD_PARTY_LICENSES.md" rel="noopener">Open the licence inventory</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/APPLIANCE_MANIFEST.json" rel="noopener">Component manifest</a></div>
+        <p>The public <strong>CycloneDX 1.6 SBOM</strong> lists every component found in the x64 container image of v1.0.0, 511 in all. The <strong>third-party licence inventory</strong> presents the same image for a person, with the licence and the source of each package. Both include the GPL-licensed base packages and tools, so that your team can review them before you accept the image. Lemma Gate starts these tools as separate programs. Only the simulation that it builds on your machine holds the runtime libraries of Verilator and of the compiler.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/appliance/sbom.cdx.json" rel="noopener">Open the SBOM</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/appliance/THIRD_PARTY_LICENSES.md" rel="noopener">Open the licence inventory</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/appliance/APPLIANCE_MANIFEST.json" rel="noopener">Component manifest</a></div>
         <ul class="mt">
           <li>The script that wrote both files reads the image itself, and our CI compares the SBOM with the image on every change.</li>
+          <li>Our CI signs the SBOM, the licence inventory and the Python package of the <a href="https://github.com/lemma-silicon/lemma-gate/releases/tag/v1.0.0" rel="noopener">release</a>. <code>gh attestation verify sbom.cdx.json --repo lemma-silicon/lemma-gate</code> checks the copy that you downloaded there. The packed container image is not signed. Its SHA-256 stands in the offline validation record.</li>
           <li>250 shared libraries of the OSS CAD Suite come without a licence file. The inventory gives their number, and the SBOM lists each one with its SHA-256.</li>
-          <li>The Ubuntu packages are not pinned, so an image that is built later can hold newer ones. The arm64 image has no published SBOM. For either, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v0.9.0/appliance/sbom.py" rel="noopener">the same script</a> writes both files for the image that you have.</li>
+          <li>The Ubuntu packages are not pinned, so an image that is built later can hold newer ones. The arm64 image has no published SBOM. For either, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/appliance/sbom.py" rel="noopener">the same script</a> writes both files for the image that you have.</li>
           <li>If you pass the image on, you pass these programs on too, under their licences.</li>
         </ul>
         <p class="small text-2">The inventory is no legal advice. There is no SPDX file. If your process needs one, ask during procurement and we prepare it for the image that you receive.</p>
@@ -512,7 +515,7 @@
             <li><a href="/engagements.html#lemma-gate">Lemma Gate</a></li>
             <li><a href="/engagements.html#lemma-audit">Lemma Audit</a></li>
             <li><a href="/engagements.html#lemma-assurance">Lemma Assurance</a></li>
-            <li><a href="/methodology.html">LVEF v1.0</a></li>
+            <li><a href="/methodology.html">LVEF v2.0</a></li>
             <li><a href="/demos/opentitan-rv-timer-executive.html">Sample report</a></li>
           </ul>
         </div>

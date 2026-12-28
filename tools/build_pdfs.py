@@ -17,6 +17,8 @@ import tempfile
 SITE = pathlib.Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = {
+    "demos/opentitan-xbar-main-lvef2-executive.html": ("demos/opentitan-xbar-main-lvef2-executive.pdf", 2),
+    "demos/opentitan-esc-timer-lvef2-executive.html": ("demos/opentitan-esc-timer-lvef2-executive.pdf", 2),
     "demos/opentitan-rv-timer-executive.html": ("demos/opentitan-rv-timer-executive.pdf", 2),
     "demos/opentitan-xbar-main-executive.html": ("demos/opentitan-xbar-main-executive.pdf", 2),
     "tools/worksheet.html": ("assets/docs/lemma-audit-eligibility-worksheet.pdf", 1),
