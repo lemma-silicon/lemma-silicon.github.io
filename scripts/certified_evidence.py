@@ -253,7 +253,7 @@ def card(found, main):
     panels = "".join(panel(n, one, main) for n, one in enumerate(chosen, 1))
     return f"""          <div class="assess" data-tabs>
             <div class="assess-head"><p>LVEF v2.0 Assessment Summary</p><div class="assess-tabs" role="tablist" aria-label="Assessed block">{tabs}</div></div>
-{panels}            <p class="assess-foot"><strong>Signed records of third-party RTL.</strong> Lemma Gate {main.RELEASE} wrote each disposition, and our public CI signed it. The faults are planted, and no defect in OpenTitan is claimed. The rate of a full census is a count, so it has no interval.</p>
+{panels}            <p class="assess-foot"><strong>Signed records of third-party RTL.</strong> Lemma Gate {main.GRADED} wrote each disposition. Our public CI repeated it with {main.RELEASE} and signed that copy. The faults are planted, and no defect in OpenTitan is claimed. The rate of a full census is a count, so it has no interval.</p>
           </div>
 """
 
@@ -278,7 +278,7 @@ def table(found, main):
     head = "".join(f'<th scope="col">{label}</th>' for label in heads)
     return f"""      <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack results">
-          <caption>Native LVEF v2.0 records, graded by Lemma Gate {main.RELEASE} with the policy profile “milestone”: at least 90% certified in each half. Raw counts every fault. Certified leaves out only the faults that are proven to change no output in any environment. The two halves are never added up.</caption>
+          <caption>Native LVEF v2.0 records, graded by Lemma Gate {main.GRADED} with the policy profile “milestone”: at least 90% certified in each half. Raw counts every fault. Certified leaves out only the faults that are proven to change no output in any environment. The two halves are never added up.</caption>
           <thead><tr>{head}</tr></thead>
           <tbody>
 {rows}          </tbody>
@@ -426,11 +426,13 @@ def performance(found, example, main):
     alone, measured = "", pathlib.Path(__file__).with_name("one_machine.json")
     if measured.exists():  # what the job "speed (xbar_main, one machine)" of our CI measured
         one = json.loads(measured.read_text(encoding="utf-8"))
-        now, then = 60 * one["faults"] / one["grading_s"], old["telemetry"]["mutants_per_minute"]
+        then = old["telemetry"]["mutants_per_minute"]
         if one["faults"] != total(new, "total"):
             raise main.Refused("one_machine.json is about another number of faults")
-        alone = (f'<p><strong>On one machine</strong>, the check of all {one["faults"]} faults of <code>xbar_main</code> runs at {now:.1f} faults per minute with {one["workers"]} workers. '
-                 f'v{old["tools"]["lemma-gate"]} had {then:g} there with {old["telemetry"]["workers"]} workers, so this is {now / then:.1f} times that. <a href="{one["run"]}" rel="noopener">The CI run</a></p>\n          ')
+        rates = sorted(60 * one["faults"] / run["grading_s"] for run in one["runs"])
+        links = ", ".join(f'<a href="{run["run"]}" rel="noopener">{run["what"]}</a>' for run in one["runs"])
+        alone = (f'<p><strong>On one machine</strong>, the check of all {one["faults"]} faults of <code>xbar_main</code> ran at {rates[0]:.1f} to {rates[-1]:.1f} faults per minute with {one["workers"]} workers, in {len(rates)} CI runs of the same step. '
+                 f'v{old["tools"]["lemma-gate"]} had {then:g} there with {old["telemetry"]["workers"]} workers, so this is {rates[0] / then:.1f} to {rates[-1] / then:.1f} times that, with one worker more. The step holds the search for kills and the comparisons that give the simulation its traces. The proofs that a fault escapes come after it and are not in this rate. Runs: {links}</p>\n          ')
     return f"""      <div class="table-wrap table-wrap--stack" data-reveal>
         <table class="table-stack results">
           <caption>Full census under LVEF v2.0, measured by the tool. Faults per minute covers the check of the faults against the assertions, in both releases. Peak memory is that of the largest tool process.</caption>

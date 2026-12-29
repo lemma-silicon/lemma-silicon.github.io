@@ -27,7 +27,7 @@ Does your block qualify for a fixed price? The [eligibility worksheet](https://l
 ## Try Lemma Gate on your own assertions
 
 ```sh
-pip install git+https://github.com/lemma-silicon/lemma-gate@v1.0.0
+pip install git+https://github.com/lemma-silicon/lemma-gate@v1.0.1
 lemma-gate mirror rtl/ --sva sva/ --top my_block --out-dir grade/
 ```
 
@@ -35,7 +35,7 @@ It proves your assertions, plants faults in a copy of the design, proves which o
 
 Each record states its LVEF 2.0 disposition with every criterion behind it, `lemma-gate compare` says whether two results may be compared, and `lemma-gate portfolio` puts all modules on one page.
 
-You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v1.0.0/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences), some of them GPL. A [CycloneDX 1.6 SBOM](https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/appliance/sbom.cdx.json) and a [licence inventory](https://github.com/lemma-silicon/lemma-gate/blob/v1.0.0/appliance/THIRD_PARTY_LICENSES.md) describe the x64 image.
+You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v1.0.1/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences), some of them GPL. A [CycloneDX 1.6 SBOM](https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/appliance/sbom.cdx.json) and a [licence inventory](https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/appliance/THIRD_PARTY_LICENSES.md) describe the x64 image.
 
 ## Results on third-party RTL
 
@@ -51,7 +51,7 @@ Each record holds its own LVEF v2.0 disposition, under the policy profile “mil
 The hash of each hidden half was public before the first run, and no assertion was changed after a result. The record of `xbar_main` is from its second complete run, which was not blind; the first one had the same class for every fault. Our public CI repeats each grade on x64 Linux and signs its record:
 
 ```sh
-gh release download v1.0.0 --repo lemma-silicon/lemma-gate --pattern '*.attestation.json'
+gh release download v1.0.1 --repo lemma-silicon/lemma-gate --pattern '*.attestation.json'
 gh attestation verify xbar_main.attestation.json --repo lemma-silicon/lemma-gate
 ```
 

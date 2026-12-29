@@ -57,7 +57,8 @@ DIGEST = "attestation_sha256"
 GATE = pathlib.Path.home() / "dev" / "lemma-gate"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v1.0.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v1.0.1"  # the tag that the links go to; it holds every record on these pages
+GRADED = "v1.0.0"  # the release that wrote the certified records; v1.0.1 changed none of them
 DEMOS = {
     "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",
     "opentitan_rv_timer": "opentitan-rv-timer-report.html",
@@ -1147,8 +1148,8 @@ def update(args):
     for one in certified.values():
         for kind, page in zip(("report", "executive"), one["pages"], strict=True):
             demos[args.site / "demos" / f"{one['demo']}-{kind}.html"] = page
-    if any(one["data"]["tools"]["lemma-gate"] != RELEASE.removeprefix("v") for one in certified.values()):
-        raise Refused(f"a certified record was not graded by {RELEASE}")
+    if any(one["data"]["tools"]["lemma-gate"] != GRADED.removeprefix("v") for one in certified.values()):
+        raise Refused(f"a certified record was not graded by {GRADED}")
     example = {"data": load(args.benchmarks.parent / "tests" / "data" / "lvef_2_0" / "axil_regs.json")}
     table = certified_evidence.table(certified, this)
     leads = {"CERTIFIED_UPSTREAM": UPSTREAM, "CERTIFIED_CLOCKS": CLOCKS, "CERTIFIED_TIMER": "opentitan_rv_timer", "CERTIFIED_CROSSBAR": "opentitan_xbar_main"}

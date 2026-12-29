@@ -1,8 +1,25 @@
 {
-  "what": "The CI job 'speed (xbar_main, one machine)' of lemma-gate at the commit of v1.0.0",
+  "what": "The CI job 'speed (xbar_main, one machine)' of lemma-gate, once for each release or commit",
   "faults": 951,
-  "grading_s": 13544.989035396,
   "workers": 3,
-  "peak_rss_mb": 1710.796875,
-  "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52345882096/job/161911850481"
+  "runs": [
+    {
+      "what": "v1.0.0",
+      "grading_s": 13544.989035396,
+      "peak_rss_mb": 1710.796875,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52345882096/job/161911850481"
+    },
+    {
+      "what": "the fix before v1.0.1",
+      "grading_s": 10623.583674736,
+      "peak_rss_mb": 1740.5625,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52396479950"
+    },
+    {
+      "what": "v1.0.1",
+      "grading_s": 13056.745681623,
+      "peak_rss_mb": 1815.9921875,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52433187196/job/162205161057"
+    }
+  ]
 }
