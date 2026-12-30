@@ -501,6 +501,7 @@ def before_and_after(main):
       <div class="card mt" data-reveal>
         <h3>{"The crossbar on 8 GB" if sim else "The whole grade of the crossbar"}</h3>
         {small}<p><strong>One simulation for all machines.</strong> {names[0]} repeated the simulation on each of {old["machines"]} machines. Since {names[1]}, one machine does it once, and {new["machines"] - 1} others start from its file. {cost["note"]}</p>
+        <p><strong>Two fast filters save seconds, not minutes.</strong> {cost["filters"]}</p>
       </div>
 """
 

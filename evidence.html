@@ -206,6 +206,7 @@
         <h3>The crossbar on 8 GB</h3>
         <p>The simulation phase of <code>xbar_main</code>, from the first elaboration to the list of survivors, took 18 min on the same laptop. It ran all 951 faults in 9 parts of at most 128 and killed 791 of them. The peak was 1,336 MB for all processes together, and 1,229 MB for the largest one. The proofs for the faults that are left take hours, and they ran on CI machines.</p>
         <p><strong>One simulation for all machines.</strong> v1.0.1 repeated the simulation on each of 26 machines. Since v1.1.0, one machine does it once, and 17 others start from its file. The whole grade does not end sooner, because the long proofs that a fault escapes take most of the time. The runners differ: another run just before v1.1.0 took 20.3 h of machine time.</p>
+        <p><strong>Two fast filters save seconds, not minutes.</strong> Before a proof of equivalence, a second simulation (the falsifier) and a small SAT question sort out faults that still look like the design. The falsifier showed a difference for 6 of 18 on alert_handler_esc_timer, 0 of 49 on rv_timer, 0 of 35 on xbar_main and 0 of 1 on cc_cdc_fifo_gray. The SAT question proved 1, 7, 3 and 1 of them equal. On the laptop this saved about 13 s, 3 s and 23 s of solver time on the three small blocks. On xbar_main we did not measure it.</p>
       </div>
       <!-- /PERFORMANCE_SLOT -->
     </div>
