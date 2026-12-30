@@ -13,8 +13,8 @@ We measure the effectiveness of human- and AI-generated RTL assertions. You get 
 | | What it is | Fee (USD) |
 | --- | --- | --- |
 | **[Lemma Gate](https://github.com/lemma-silicon/lemma-gate)** | Free Local Evaluation. The command line tool and engine, MIT-licensed | $0 |
-| **[Lemma Audit](https://lemmasilicon.dev/engagements.html#lemma-audit)** | Independent Module & Multi-Block Assessment | From $2,500 for one module. $6,500 – $12,000 for 3–5 blocks that share one build environment |
-| **[Lemma Assurance](https://lemmasilicon.dev/engagements.html#lemma-assurance)** | Continuous Enterprise Verification Assurance | From $18,000 per year for a team. $36,000 – $50,000 per year for an enterprise |
+| **[Lemma Audit](https://lemmasilicon.dev/engagements.html#lemma-audit)** | Independent Assessment, 50% at kickoff and 50% on verified handoff | Single module from $2,500. Subsystem / Multi-Block Pilot $7,500 – $15,000 |
+| **[Lemma Assurance](https://lemmasilicon.dev/engagements.html#lemma-assurance)** | Continuous Enterprise Verification Assurance | Team from $18,000 per year. Enterprise $60,000+ per year. Priced by assessed scope and service level, not per seat |
 
 All three follow **[LVEF v2.0](https://lemmasilicon.dev/methodology.html)**, the Lemma Verification Effectiveness Framework. It is our own documented methodology and not an industry standard. It reports each dimension separately, gives an engineering disposition in place of a letter grade, and is open for technical review.
 
@@ -27,15 +27,15 @@ Does your block qualify for a fixed price? The [eligibility worksheet](https://l
 ## Try Lemma Gate on your own assertions
 
 ```sh
-pip install git+https://github.com/lemma-silicon/lemma-gate@v1.1.0
+pip install git+https://github.com/lemma-silicon/lemma-gate@v1.1.1
 lemma-gate mirror rtl/ --sva sva/ --top my_block --out-dir grade/
 ```
 
 It proves your assertions, plants faults in a copy of the design, proves which of them no assertion can see, reviews the assertions that pass, and writes a 2-page report and a full one with waveforms. It writes no assertion, changes no file of yours and calls no language model.
 
-Since v1.1.0 it reads sequences over several cycles, and liveness with `s_eventually`. Each record states its LVEF 2.0 disposition with every criterion behind it, `lemma-gate compare` says whether two results may be compared, and `lemma-gate portfolio` puts all modules on one page.
+X and Z values are out of scope and fail-closed: each record says `semantic_model: two_state_formal_only`. Since v1.1.0 it reads sequences over several cycles, and liveness with `s_eventually`. Each record states its LVEF 2.0 disposition with every criterion behind it, `lemma-gate compare` says whether two results may be compared, and `lemma-gate portfolio` puts all modules on one page.
 
-You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v1.1.0/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences), some of them GPL. A [CycloneDX 1.6 SBOM](https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/appliance/sbom.cdx.json) and a [licence inventory](https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/appliance/THIRD_PARTY_LICENSES.md) describe the x64 image.
+You need Python 3.12 and [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-09). It also runs as a [GitHub Action](https://github.com/lemma-silicon/lemma-gate#github-action) and as an [offline container](https://github.com/lemma-silicon/lemma-gate/blob/v1.1.1/docs/APPLIANCE_SUPPORT.md), and there are [templates for GitLab CI and Jenkins](https://github.com/lemma-silicon/lemma-gate/tree/v1.1.1/templates/ci). The container also holds third-party tools under [their own licences](https://lemmasilicon.dev/security.html#licences), some of them GPL. Our CI signs the x64 archive and its manifest, and `gh attestation verify` checks them. A [CycloneDX 1.6 SBOM](https://github.com/lemma-silicon/lemma-gate/blob/v1.1.1/appliance/sbom.cdx.json) and a [licence inventory](https://github.com/lemma-silicon/lemma-gate/blob/v1.1.1/appliance/THIRD_PARTY_LICENSES.md) describe the x64 image.
 
 ## Results on third-party RTL
 
@@ -51,11 +51,11 @@ Each record holds its own LVEF v2.0 disposition, under the policy profile “mil
 The hash of each hidden half was public before the first run, and no assertion was changed after a result. The record of `xbar_main` is from its second complete run, which was not blind; the first one had the same class for every fault. Our public CI repeats each grade on x64 Linux and signs its record:
 
 ```sh
-gh release download v1.1.0 --repo lemma-silicon/lemma-gate --pattern '*.attestation.json'
+gh release download v1.1.1 --repo lemma-silicon/lemma-gate --pattern '*.attestation.json'
 gh attestation verify xbar_main.attestation.json --repo lemma-silicon/lemma-gate
 ```
 
-**Real bugs, blind.** A script chose seven historical bugs from open-source projects, and an AI model wrote the assertions without seeing them. The suites [found four of the seven](https://github.com/lemma-silicon/lemma-gate/tree/v1.1.0/benchmarks/blind_defects), and the kill rate did not say which. Seven small modules are no sample.
+**Real bugs, blind.** A script chose seven historical bugs from open-source projects, and an AI model wrote the assertions without seeing them. The suites [found four of the seven](https://github.com/lemma-silicon/lemma-gate/tree/v1.1.1/benchmarks/blind_defects), and the kill rate did not say which. Seven small modules are no sample.
 
 OpenTitan is public, so an AI model may have seen this RTL in training. The faults are planted, and no defect in OpenTitan or pulp-platform is claimed. The table is no ranking, because some blocks are easier to check than others. [All records, with earlier and failed grades](https://lemmasilicon.dev/evidence.html)
 
