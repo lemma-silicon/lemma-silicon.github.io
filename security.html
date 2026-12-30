@@ -126,7 +126,7 @@
   <section class="sheet-head">
     <div class="container">
       <p class="sheet-title">Vendor Security Fact Sheet</p>
-      <p>Lemma Silicon · lemmasilicon.dev/security.html · Version 26 December 2026</p>
+      <p>Lemma Silicon · lemmasilicon.dev/security.html · Version 30 December 2026</p>
       <dl>
         <div><dt>Service</dt><dd>Independent Verification Assurance: Lemma Gate, Lemma Audit and Lemma Assurance</dd></div>
         <div><dt>Contracting party</dt><dd>S. B. Mahafuj Bondhon, Founder &amp; Verification Engineer, Dhaka, Bangladesh. Corporate registration is scheduled for Q1 2027.</dd></div>
@@ -310,7 +310,7 @@
           <thead><tr><th scope="col">Topic</th><th scope="col">Answer</th><th scope="col">Where to check it</th></tr></thead>
           <tbody>
             <tr><th scope="row">Telemetry</th><td data-label="Answer">None. The software does not report use, errors or results to us or to anyone else.</td><td data-label="Check">Open source; CI runs it without a network</td></tr>
-            <tr><th scope="row">External dependencies at run time</th><td data-label="Answer">None. There is no licence server, account, API key, update check or cloud service.</td><td data-label="Check"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/docs/APPLIANCE_SUPPORT.md" rel="noopener">Appliance manual</a></td></tr>
+            <tr><th scope="row">External dependencies at run time</th><td data-label="Answer">None. There is no licence server, account, API key, update check or cloud service.</td><td data-label="Check"><a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/docs/APPLIANCE_SUPPORT.md" rel="noopener">Appliance manual</a></td></tr>
             <tr><th scope="row">Software components</th><td data-label="Answer">Lemma Gate is MIT-licensed. The container adds third-party tools under their own licences. A manifest pins the tools by version and SHA-256, and a public CycloneDX 1.6 SBOM lists the components of the x64 image.</td><td data-label="Check"><a href="#licences">SBOM and licences</a></td></tr>
             <tr><th scope="row">Your reports after the term ends</th><td data-label="Answer">They stay readable. Each report is one self-contained HTML file and each record is JSON. Both open offline and never expire.</td><td data-label="Check"><a href="/demos/opentitan-rv-timer-executive.html">A sample report</a></td></tr>
             <tr><th scope="row">Leaving</th><td data-label="Answer">The image that you have keeps running after the term. No key is revoked and no data has to be exported from us. What ends is maintenance and support.</td><td data-label="Check">MIT licence; statement of work</td></tr>
@@ -351,13 +351,13 @@
       </div>
       <div class="card mt">
         <h3>For your licence compliance review</h3>
-        <p>The public <strong>CycloneDX 1.6 SBOM</strong> lists every component found in the x64 container image of v1.0.1, 511 in all. The <strong>third-party licence inventory</strong> presents the same image for a person, with the licence and the source of each package. Both include the GPL-licensed base packages and tools, so that your team can review them before you accept the image. Lemma Gate starts these tools as separate programs. Only the simulation that it builds on your machine holds the runtime libraries of Verilator and of the compiler.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/appliance/sbom.cdx.json" rel="noopener">Open the SBOM</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/appliance/THIRD_PARTY_LICENSES.md" rel="noopener">Open the licence inventory</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/appliance/APPLIANCE_MANIFEST.json" rel="noopener">Component manifest</a></div>
+        <p>The public <strong>CycloneDX 1.6 SBOM</strong> lists every component found in the x64 container image of v1.1.0, 511 in all. The <strong>third-party licence inventory</strong> presents the same image for a person, with the licence and the source of each package. Both include the GPL-licensed base packages and tools, so that your team can review them before you accept the image. Lemma Gate starts these tools as separate programs. Only the simulation that it builds on your machine holds the runtime libraries of Verilator and of the compiler.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/appliance/sbom.cdx.json" rel="noopener">Open the SBOM</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/appliance/THIRD_PARTY_LICENSES.md" rel="noopener">Open the licence inventory</a> <a class="btn" href="https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/appliance/APPLIANCE_MANIFEST.json" rel="noopener">Component manifest</a></div>
         <ul class="mt">
           <li>The script that wrote both files reads the image itself, and our CI compares the SBOM with the image on every change.</li>
-          <li>Our CI signs the SBOM, the licence inventory and the Python package of the <a href="https://github.com/lemma-silicon/lemma-gate/releases/tag/v1.0.1" rel="noopener">release</a>. <code>gh attestation verify sbom.cdx.json --repo lemma-silicon/lemma-gate</code> checks the copy that you downloaded there. The packed container image is not signed. Its SHA-256 stands in the offline validation record.</li>
+          <li>Our CI signs the SBOM, the licence inventory and the Python package of the <a href="https://github.com/lemma-silicon/lemma-gate/releases/tag/v1.1.0" rel="noopener">release</a>. <code>gh attestation verify sbom.cdx.json --repo lemma-silicon/lemma-gate</code> checks the copy that you downloaded there. The packed container image is not signed. Its SHA-256 stands in the offline validation record.</li>
           <li>250 shared libraries of the OSS CAD Suite come without a licence file. The inventory gives their number, and the SBOM lists each one with its SHA-256.</li>
-          <li>The Ubuntu packages are not pinned, so an image that is built later can hold newer ones. The arm64 image has no published SBOM. For either, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.0.1/appliance/sbom.py" rel="noopener">the same script</a> writes both files for the image that you have.</li>
+          <li>The Ubuntu packages are not pinned, so an image that is built later can hold newer ones. The arm64 image has no published SBOM. For either, <a href="https://github.com/lemma-silicon/lemma-gate/blob/v1.1.0/appliance/sbom.py" rel="noopener">the same script</a> writes both files for the image that you have.</li>
           <li>If you pass the image on, you pass these programs on too, under their licences.</li>
         </ul>
         <p class="small text-2">The inventory is no legal advice. There is no SPDX file. If your process needs one, ask during procurement and we prepare it for the image that you receive.</p>

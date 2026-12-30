@@ -20,6 +20,18 @@
       "grading_s": 13056.745681623,
       "peak_rss_mb": 1815.9921875,
       "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52433187196/job/162205161057"
+    },
+    {
+      "what": "a run shortly before v1.1.0",
+      "grading_s": 8751.296447304,
+      "peak_rss_mb": 1155.046875,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52568907095/job/162687070779"
+    },
+    {
+      "what": "v1.1.0",
+      "grading_s": 9066.066826974,
+      "peak_rss_mb": 1154.9921875,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52611173468/job/162818534032"
     }
   ]
 }

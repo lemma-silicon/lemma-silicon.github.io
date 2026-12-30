@@ -430,7 +430,7 @@ def performance(found, example, main):
         if one["faults"] != total(new, "total"):
             raise main.Refused("one_machine.json is about another number of faults")
         rates = sorted(60 * one["faults"] / run["grading_s"] for run in one["runs"])
-        links = ", ".join(f'<a href="{run["run"]}" rel="noopener">{run["what"]}</a>' for run in one["runs"])
+        links = ", ".join(f'<a href="{run["run"]}" rel="noopener">{run["what"]}</a> {60 * one["faults"] / run["grading_s"]:.1f}' for run in one["runs"])
         alone = (f'<p><strong>On one machine</strong>, the check of all {one["faults"]} faults of <code>xbar_main</code> ran at {rates[0]:.1f} to {rates[-1]:.1f} faults per minute with {one["workers"]} workers, in {len(rates)} CI runs of the same step. '
                  f'v{old["tools"]["lemma-gate"]} had {then:g} there with {old["telemetry"]["workers"]} workers, so this is {rates[0] / then:.1f} to {rates[-1] / then:.1f} times that, with one worker more. The step holds the search for kills and the comparisons that give the simulation its traces. The proofs that a fault escapes come after it and are not in this rate. Runs: {links}</p>\n          ')
     return f"""      <div class="table-wrap table-wrap--stack" data-reveal>
@@ -457,18 +457,70 @@ def performance(found, example, main):
           </ul>
         </div>
       </div>
+""" + before_and_after(main)
+
+
+def before_and_after(main):
+    """What v1.1.0 costs beside v1.0.1. Every number is from release_cost.json, which holds what was measured."""
+    cost = json.loads(pathlib.Path(__file__).with_name("release_cost.json").read_text(encoding="utf-8"))
+    names, shared = cost["releases"], cost["crossbar_ci"]
+    laptop, sim = cost.get("laptop"), cost.get("crossbar_simulation_laptop")  # None: not measured yet
+    if names[1] != main.RELEASE:
+        raise main.Refused(f"release_cost.json is about {names[1]}")
+
+    def pair(old, new, unit):
+        return "".join(f'<td data-label="{name}"><b>{unit(value)}</b></td>' for name, value in zip(names, (old, new), strict=True))
+
+    def times(old, new):
+        return f'<td data-label="Change"><b>{old / new:.1f}×</b></td>'
+
+    rows = ""
+    for row in laptop["rows"] if laptop else ():
+        old, new = row["old"], row["new"]
+        rows += (f'            <tr><th scope="row"><code>{row["block"]}</code><span class="delta">Laptop, whole grade, wall time</span></th>{pair(old["wall_s"], new["wall_s"], minutes)}{times(old["wall_s"], new["wall_s"])}</tr>\n'
+                 f'            <tr><th scope="row"><code>{row["block"]}</code><span class="delta">Laptop, peak memory of all processes together</span></th>{pair(old["tree_mb"], new["tree_mb"], lambda v: f"{v:,.0f} MB")}{times(old["tree_mb"], new["tree_mb"])}</tr>\n')
+    alone = {run["what"]: run for run in json.loads(pathlib.Path(__file__).with_name("one_machine.json").read_text(encoding="utf-8"))["runs"]}
+    old, new = (alone[name] for name in names)
+    for words, key, unit in (("x64 CI, one machine, check of the faults without the unbounded proofs", "grading_s", minutes),
+                             ("x64 CI, one machine, peak memory of the largest process in that step", "peak_rss_mb", lambda v: f"{v:,.0f} MB")):
+        rows += f'            <tr><th scope="row"><code>xbar_main</code><span class="delta">{words}</span></th>{pair(old[key], new[key], unit)}{times(old[key], new[key])}</tr>\n'
+    old, new = shared["old"], shared["new"]
+    for words, key, unit in (("x64 CI, whole grade with all proofs, machine time added up", "machine_s", minutes), ("x64 CI, whole grade with all proofs, from start to end", "elapsed_s", minutes),
+                             ("x64 CI, whole grade with all proofs, peak memory of the largest process", "peak_rss_mb", lambda v: f"{v:,.0f} MB")):
+        rows += f'            <tr><th scope="row"><code>xbar_main</code><span class="delta">{words}</span></th>{pair(old[key], new[key], unit)}{times(old[key], new[key])}</tr>\n'
+    host = f' Laptop: {laptop["host"]}, {laptop["workers"]} workers, both releases one after the other' if laptop else ""
+    small = (f'<p>The simulation phase of <code>xbar_main</code>, from the first elaboration to the list of survivors, took {minutes(sim["wall_s"])} on the same laptop. It ran all {sim["faults"]} faults in {sim["parts"]} parts of at most {sim["chunk"]} and killed {sim["killed"]} of them. The peak was {sim["tree_mb"]:,} MB for all processes together, and {sim["largest_mb"]:,} MB for the largest one. The proofs for the faults that are left take hours, and they ran on CI machines.</p>\n        ' if sim else "")
+    return f"""      <div class="table-wrap table-wrap--stack mt" data-reveal>
+        <table class="table-stack results">
+          <caption>{names[1]} beside {names[0]}: the same blocks, the same class for every fault.{host}</caption>
+          <thead><tr><th scope="col">Block</th><th scope="col">{names[0]}</th><th scope="col">{names[1]}</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+      </div>
+      <div class="card mt" data-reveal>
+        <h3>{"The crossbar on 8 GB" if sim else "The whole grade of the crossbar"}</h3>
+        {small}<p><strong>One simulation for all machines.</strong> {names[0]} repeated the simulation on each of {old["machines"]} machines. Since {names[1]}, one machine does it once, and {new["machines"] - 1} others start from its file. {cost["note"]}</p>
+      </div>
 """
 
 
 def real_defects(folder, main):
-    """Bugs that upstream really had: does the suite notice the old file?"""
-    record = json.loads((folder / "real_defects" / "real_defects.json").read_text(encoding="utf-8"))
-    recall = record["recall"]
+    """Bugs that upstream really had: does the suite notice the old file? The blind suites come first."""
+    blind = defect_table(folder, main, "blind_defects")
+    return blind + defect_table(folder, main, "real_defects")
+
+
+def defect_table(folder, main, name):
+    record = json.loads((folder / name / "real_defects.json").read_text(encoding="utf-8"))
+    recall, blind = record["recall"], name == "blind_defects"
+    if blind != ("a script chose the defects" in recall["basis"]):
+        raise main.Refused(f"{name}: the record says something else about how the suites were written")
     rows = ""
     for row in record["defects"]:
         found, planted = row["historical_defect"], row["planted_faults"]
         outcome = ("Refused by the front end" if found["class"] == "REFUSED_BY_FRONT_END" else
-                   f"<code>{escape(found['assertions'][0])}</code><span class=\"delta\">cycle {found['depth']}</span>" if found["found"] else "Not noticed")
+                   f"<code>{escape(found['assertions'][0])}</code><span class=\"delta\">cycle {found['depth']}</span>" if found["found"] else "<b>Missed</b>")
         rates_ = "".join(f'<span class="half"><b>{rate(planted[s]["killed"], planted[s]["of"])}</b><span class="delta">{words}, {planted[s]["killed"]} of {planted[s]["of"]}</span></span>'
                          for words, s in SPLITS)
         project = row["upstream"].removeprefix("https://github.com/")
@@ -476,18 +528,28 @@ def real_defects(folder, main):
         rows += (f'            <tr><th scope="row"><code>{row["id"]}</code></th>'
                  + "".join(f'<td data-label="{label}">{cell}</td>' for label, cell in zip(("Defect", "Corrected upstream", "Found by", "Certified, planted faults"), cells, strict=True)) + "</tr>\n")
     apart = recall["refused_by_front_end"]
-    return f"""      <div class="card" data-reveal>
-        <h3>Real-defect recall: {recall["found"]} of {recall["of"]}{f", and {apart} more that the front end refused" if apart else ""}</h3>
+    count = f'{recall["found"]} of {recall["of"]}{f", and {apart} more that the front end refused" if apart else ""}'
+    if blind:
+        text = f"""        <h3>Blind recall: {count}</h3>
+        <p>A script chose the bugs from 158 public commits. An AI model then wrote each suite from the ports and the comments of the module alone, and the suites were sealed with their hashes before anybody looked at a bug, at its correction or at the body of a module. <a href="{main.REPOSITORY}/blob/{main.RELEASE}/benchmarks/blind_defects/PROTOCOL.md" rel="noopener">Protocol</a></p>
+        <p><strong>Limits.</strong> The modules are small, and {recall["of"]} is no sample from which a rate for other designs follows, so there is no interval. The repositories are public, so the model may have seen them in training. An assertion that was wrong about the corrected module was taken out by rule, and each one is listed. A time limit stopped checks in {sum("stopped_by_the_clock" in r["planted_faults"] for r in record["defects"])} of these grades, so their rates can only be too low.</p>
+        <p><strong>The kill rate did not say which bug would be found.</strong> The suite of <code>axi_ram_wr_if</code> notices 32 of 38 planted faults of the held-out half and misses its bug. The suite of <code>ptp_perout</code> notices 5 of 38 and finds it.</p>"""
+        caption = "Blind suites: historical defects that a script chose, with the misses"
+    else:
+        text = f"""        <h3>Suites written with the corrections in sight: {count}</h3>
         <p>Each suite is proven on the corrected file of the project. Then the whole file from before the correction takes its place, and we check whether an assertion fails.</p>
-        <p><strong>Limits.</strong> The suites are ours, and their author knew the corrections. So this shows that the method carries over from planted faults to real bugs, and not how many unknown bugs a suite finds. The defects were chosen by hand, so the count has no interval. The suites were committed before any of them met a defective file.</p>
+        <p><strong>Limits.</strong> The suites are ours, and their author knew the corrections. So this shows that the method carries over from planted faults to real bugs, and not how many unknown bugs a suite finds. The defects were chosen by hand, so the count has no interval. The suites were committed before any of them met a defective file.</p>"""
+        caption = "Historical defects of open-source projects that their authors have corrected"
+    return f"""      <div class="card{"" if blind else " mt"}" data-reveal>
+{text}
       </div>
       <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack results">
-          <caption>Historical defects of open-source projects that their authors have corrected</caption>
+          <caption>{caption}</caption>
           <thead><tr><th scope="col">Module</th><th scope="col">Defect</th><th scope="col">Corrected upstream</th><th scope="col">Found by</th><th scope="col">Certified, planted faults</th></tr></thead>
           <tbody>
 {rows}          </tbody>
         </table>
       </div>
-      <p class="small text-2 mt"><a href="{main.REPOSITORY}/tree/{main.RELEASE}/benchmarks/real_defects" rel="noopener">Sources, licences and the replay</a></p>
+      <p class="small text-2 mt"><a href="{main.REPOSITORY}/tree/{main.RELEASE}/benchmarks/{name}" rel="noopener">Sources, licences and the replay</a></p>
 """

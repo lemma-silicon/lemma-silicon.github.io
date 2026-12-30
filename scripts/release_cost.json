@@ -1,0 +1,26 @@
+{
+  "what": "What lemma-gate v1.1.0 costs beside v1.0.1, as measured. A part that is null was not measured yet",
+  "releases": [
+    "v1.0.1",
+    "v1.1.0"
+  ],
+  "laptop": null,
+  "crossbar_ci": {
+    "old": {
+      "machine_s": 74322.0,
+      "elapsed_s": 12079.0,
+      "peak_rss_mb": 2700.0,
+      "machines": 26,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52433187196"
+    },
+    "new": {
+      "machine_s": 63880.0,
+      "elapsed_s": 12375.0,
+      "peak_rss_mb": 2699.8,
+      "machines": 18,
+      "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52611173468"
+    }
+  },
+  "crossbar_simulation_laptop": null,
+  "note": "The whole grade does not end sooner, because the long proofs that a fault escapes take most of the time. The runners differ: another run just before v1.1.0 took 20.3 h of machine time."
+}
