@@ -57,7 +57,8 @@ DIGEST = "attestation_sha256"
 GATE = pathlib.Path.home() / "dev" / "lemma-gate"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/lemma-silicon/lemma-gate"
-RELEASE = "v1.1.0"  # the tag that the links go to; it holds every record on these pages
+RELEASE = "v1.1.1"  # the tag that the links go to; it holds every record on these pages
+MEASURED = "v1.1.0"  # the release in release_cost.json; 1.1.1 changed no engine and was not measured again
 GRADED = "v1.0.0"  # the release that wrote the certified records; no later one changed any of them
 DEMOS = {
     "cleanroom_secure_ctrl": "cleanroom-secure-ctrl-report.html",

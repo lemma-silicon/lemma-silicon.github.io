@@ -305,7 +305,7 @@
     function subject() {
       var block = value("block");
       var short = {
-        module: "Single-Module Assessment", multi: "Multi-Block Assessment", subsystem: "Integrated Subsystem Assessment",
+        module: "Single-Module Assessment", multi: "Subsystem / Multi-Block Pilot", subsystem: "Larger scope",
         assurance: "Lemma Assurance", founding: "Founding Design Partner", partner: "Consultancy partnership", additional: "Additional capability"
       }[trackSelect.value] || "Not sure yet";
       return "Request: " + short + (block ? " (" + block.slice(0, 80) + ")" : "");
@@ -415,7 +415,7 @@
       ["Requires Technical Scoping", "status--gate"],
       ["Outside Current Scope", "status--fail"]
     ];
-    var PRICES = { one: "Single-Module Assessment, from $2,500", multi: "Multi-Block Assessment, $6,500 – $12,000" };
+    var PRICES = { one: "Single-Module Assessment, from $2,500", multi: "Subsystem / Multi-Block Pilot, $7,500 – $15,000" };
     var use = $("#w-use");
     var status = $("#w-status");
 

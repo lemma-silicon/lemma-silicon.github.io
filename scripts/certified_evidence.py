@@ -465,7 +465,7 @@ def before_and_after(main):
     cost = json.loads(pathlib.Path(__file__).with_name("release_cost.json").read_text(encoding="utf-8"))
     names, shared = cost["releases"], cost["crossbar_ci"]
     laptop, sim = cost.get("laptop"), cost.get("crossbar_simulation_laptop")  # None: not measured yet
-    if names[1] != main.RELEASE:
+    if names[1] != main.MEASURED:
         raise main.Refused(f"release_cost.json is about {names[1]}")
 
     def pair(old, new, unit):
