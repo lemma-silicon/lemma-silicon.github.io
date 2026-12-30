@@ -146,7 +146,7 @@
           <h3>How one assessment runs</h3>
           <ol>
             <li>Every input and every tool version is recorded, the inputs by SHA-256.</li>
-            <li>The assertions are proven on the unchanged design for unbounded time, and each trigger is shown to be reachable.</li>
+            <li>The assertions are proven on the unchanged design for unbounded time, and each trigger is shown to be reachable. Since Lemma Gate v1.1.0 this includes liveness with <code>s_eventually</code>: if a request can wait for ever, the record shows the loop.</li>
             <li>A catalogue of small faults is declared, with what it includes and what it leaves out.</li>
             <li>A simulation of all faults in one netlist finds the easy ones. Solvers take each fault that is left, until it has a class.</li>
             <li>A versioned record is written. Another machine can repeat it and compare.</li>

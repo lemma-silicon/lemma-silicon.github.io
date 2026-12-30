@@ -183,7 +183,7 @@ def stamp(text, page):
 
 
 def synced(path):
-    text, page = path.read_text(encoding="utf-8"), path.name
+    text, page = path.read_text(encoding="utf-8"), str(path.relative_to(SITE))
     text = replace(text, r'<header class="site-header">.*?</header>', header(page), page)
     text = replace(text, r'<div class="drawer" id="nav-drawer".*?</nav>.*?</a>\s*</div>', drawer(page), page)
     text = replace(text, r'<footer class="site-footer">.*?</footer>', footer(page), page)
@@ -195,10 +195,10 @@ def synced(path):
 
 def main():
     stale = []
-    for path in sorted(SITE.glob("*.html")):
+    for path in (*sorted(SITE.glob("*.html")), SITE / "demos/index.html"):
         text = synced(path)
         if text != path.read_text(encoding="utf-8"):
-            stale.append(path.name)
+            stale.append(str(path.relative_to(SITE)))
             if "--check" not in sys.argv[1:]:
                 path.write_text(text, encoding="utf-8")
     print(("out of date: " if "--check" in sys.argv[1:] else "updated: ") + (", ".join(stale) or "none"))
