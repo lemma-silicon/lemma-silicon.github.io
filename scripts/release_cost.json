@@ -4,7 +4,45 @@
     "v1.0.1",
     "v1.1.0"
   ],
-  "laptop": null,
+  "laptop": {
+    "host": "Apple M2 with 8 GB, in normal use",
+    "workers": 3,
+    "rows": [
+      {
+        "block": "cc_cdc_fifo_gray",
+        "old": {
+          "wall_s": 123.7,
+          "tree_mb": 630.4
+        },
+        "new": {
+          "wall_s": 104.1,
+          "tree_mb": 631.8
+        }
+      },
+      {
+        "block": "alert_handler_esc_timer",
+        "old": {
+          "wall_s": 471.6,
+          "tree_mb": 864.1
+        },
+        "new": {
+          "wall_s": 481.8,
+          "tree_mb": 868.5
+        }
+      },
+      {
+        "block": "rv_timer",
+        "old": {
+          "wall_s": 466.9,
+          "tree_mb": 1469.7
+        },
+        "new": {
+          "wall_s": 465.7,
+          "tree_mb": 1446.9
+        }
+      }
+    ]
+  },
   "crossbar_ci": {
     "old": {
       "machine_s": 74322.0,
@@ -21,6 +59,14 @@
       "run": "https://github.com/lemma-silicon/lemma-gate/actions/runs/52611173468"
     }
   },
-  "crossbar_simulation_laptop": null,
+  "crossbar_simulation_laptop": {
+    "wall_s": 1068.4,
+    "faults": 951,
+    "parts": 9,
+    "chunk": 128,
+    "killed": 791,
+    "tree_mb": 1336.0,
+    "largest_mb": 1229.0
+  },
   "note": "The whole grade does not end sooner, because the long proofs that a fault escapes take most of the time. The runners differ: another run just before v1.1.0 took 20.3 h of machine time."
 }

@@ -185,9 +185,15 @@
       </div>
       <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack results">
-          <caption>v1.1.0 beside v1.0.1: the same blocks, the same class for every fault.</caption>
+          <caption>v1.1.0 beside v1.0.1: the same blocks, the same class for every fault. Laptop: Apple M2 with 8 GB, in normal use, 3 workers, both releases one after the other</caption>
           <thead><tr><th scope="col">Block</th><th scope="col">v1.0.1</th><th scope="col">v1.1.0</th><th scope="col">Change</th></tr></thead>
           <tbody>
+            <tr><th scope="row"><code>cc_cdc_fifo_gray</code><span class="delta">Laptop, whole grade, wall time</span></th><td data-label="v1.0.1"><b>124 s</b></td><td data-label="v1.1.0"><b>104 s</b></td><td data-label="Change"><b>1.2×</b></td></tr>
+            <tr><th scope="row"><code>cc_cdc_fifo_gray</code><span class="delta">Laptop, peak memory of all processes together</span></th><td data-label="v1.0.1"><b>630 MB</b></td><td data-label="v1.1.0"><b>632 MB</b></td><td data-label="Change"><b>1.0×</b></td></tr>
+            <tr><th scope="row"><code>alert_handler_esc_timer</code><span class="delta">Laptop, whole grade, wall time</span></th><td data-label="v1.0.1"><b>472 s</b></td><td data-label="v1.1.0"><b>482 s</b></td><td data-label="Change"><b>1.0×</b></td></tr>
+            <tr><th scope="row"><code>alert_handler_esc_timer</code><span class="delta">Laptop, peak memory of all processes together</span></th><td data-label="v1.0.1"><b>864 MB</b></td><td data-label="v1.1.0"><b>869 MB</b></td><td data-label="Change"><b>1.0×</b></td></tr>
+            <tr><th scope="row"><code>rv_timer</code><span class="delta">Laptop, whole grade, wall time</span></th><td data-label="v1.0.1"><b>467 s</b></td><td data-label="v1.1.0"><b>466 s</b></td><td data-label="Change"><b>1.0×</b></td></tr>
+            <tr><th scope="row"><code>rv_timer</code><span class="delta">Laptop, peak memory of all processes together</span></th><td data-label="v1.0.1"><b>1,470 MB</b></td><td data-label="v1.1.0"><b>1,447 MB</b></td><td data-label="Change"><b>1.0×</b></td></tr>
             <tr><th scope="row"><code>xbar_main</code><span class="delta">x64 CI, one machine, check of the faults without the unbounded proofs</span></th><td data-label="v1.0.1"><b>3.6 h</b></td><td data-label="v1.1.0"><b>2.5 h</b></td><td data-label="Change"><b>1.4×</b></td></tr>
             <tr><th scope="row"><code>xbar_main</code><span class="delta">x64 CI, one machine, peak memory of the largest process in that step</span></th><td data-label="v1.0.1"><b>1,816 MB</b></td><td data-label="v1.1.0"><b>1,155 MB</b></td><td data-label="Change"><b>1.6×</b></td></tr>
             <tr><th scope="row"><code>xbar_main</code><span class="delta">x64 CI, whole grade with all proofs, machine time added up</span></th><td data-label="v1.0.1"><b>20.6 h</b></td><td data-label="v1.1.0"><b>17.7 h</b></td><td data-label="Change"><b>1.2×</b></td></tr>
@@ -197,7 +203,8 @@
         </table>
       </div>
       <div class="card mt" data-reveal>
-        <h3>The whole grade of the crossbar</h3>
+        <h3>The crossbar on 8 GB</h3>
+        <p>The simulation phase of <code>xbar_main</code>, from the first elaboration to the list of survivors, took 18 min on the same laptop. It ran all 951 faults in 9 parts of at most 128 and killed 791 of them. The peak was 1,336 MB for all processes together, and 1,229 MB for the largest one. The proofs for the faults that are left take hours, and they ran on CI machines.</p>
         <p><strong>One simulation for all machines.</strong> v1.0.1 repeated the simulation on each of 26 machines. Since v1.1.0, one machine does it once, and 17 others start from its file. The whole grade does not end sooner, because the long proofs that a fault escapes take most of the time. The runners differ: another run just before v1.1.0 took 20.3 h of machine time.</p>
       </div>
       <!-- /PERFORMANCE_SLOT -->

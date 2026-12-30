@@ -477,8 +477,8 @@ def before_and_after(main):
     rows = ""
     for row in laptop["rows"] if laptop else ():
         old, new = row["old"], row["new"]
-        rows += (f'            <tr><th scope="row"><code>{row["block"]}</code><span class="delta">Laptop, whole grade, wall time</span></th>{pair(old["wall_s"], new["wall_s"], minutes)}{times(old["wall_s"], new["wall_s"])}</tr>\n'
-                 f'            <tr><th scope="row"><code>{row["block"]}</code><span class="delta">Laptop, peak memory of all processes together</span></th>{pair(old["tree_mb"], new["tree_mb"], lambda v: f"{v:,.0f} MB")}{times(old["tree_mb"], new["tree_mb"])}</tr>\n')
+        rows += (f'            <tr><th scope="row"><code>{row["block"]}</code><span class="delta">Laptop, whole grade, wall time</span></th>{pair(old["wall_s"], new["wall_s"], lambda v: f"{v:,.0f} s")}{times(old["wall_s"], new["wall_s"])}</tr>\n'
+                 f'            <tr><th scope="row"><code>{row["block"]}</code><span class="delta">Laptop, peak memory of all processes together</span></th>{pair(old["tree_mb"], new["tree_mb"], lambda v: f"{int(v + 0.5):,} MB")}{times(old["tree_mb"], new["tree_mb"])}</tr>\n')
     alone = {run["what"]: run for run in json.loads(pathlib.Path(__file__).with_name("one_machine.json").read_text(encoding="utf-8"))["runs"]}
     old, new = (alone[name] for name in names)
     for words, key, unit in (("x64 CI, one machine, check of the faults without the unbounded proofs", "grading_s", minutes),
@@ -489,7 +489,7 @@ def before_and_after(main):
                              ("x64 CI, whole grade with all proofs, peak memory of the largest process", "peak_rss_mb", lambda v: f"{v:,.0f} MB")):
         rows += f'            <tr><th scope="row"><code>xbar_main</code><span class="delta">{words}</span></th>{pair(old[key], new[key], unit)}{times(old[key], new[key])}</tr>\n'
     host = f' Laptop: {laptop["host"]}, {laptop["workers"]} workers, both releases one after the other' if laptop else ""
-    small = (f'<p>The simulation phase of <code>xbar_main</code>, from the first elaboration to the list of survivors, took {minutes(sim["wall_s"])} on the same laptop. It ran all {sim["faults"]} faults in {sim["parts"]} parts of at most {sim["chunk"]} and killed {sim["killed"]} of them. The peak was {sim["tree_mb"]:,} MB for all processes together, and {sim["largest_mb"]:,} MB for the largest one. The proofs for the faults that are left take hours, and they ran on CI machines.</p>\n        ' if sim else "")
+    small = (f'<p>The simulation phase of <code>xbar_main</code>, from the first elaboration to the list of survivors, took {minutes(sim["wall_s"])} on the same laptop. It ran all {sim["faults"]} faults in {sim["parts"]} parts of at most {sim["chunk"]} and killed {sim["killed"]} of them. The peak was {sim["tree_mb"]:,.0f} MB for all processes together, and {sim["largest_mb"]:,.0f} MB for the largest one. The proofs for the faults that are left take hours, and they ran on CI machines.</p>\n        ' if sim else "")
     return f"""      <div class="table-wrap table-wrap--stack mt" data-reveal>
         <table class="table-stack results">
           <caption>{names[1]} beside {names[0]}: the same blocks, the same class for every fault.{host}</caption>
